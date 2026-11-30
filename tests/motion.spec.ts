@@ -8,16 +8,23 @@ test.use({ reducedMotion: 'no-preference' })
 const frames = (page: Page) =>
   page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 
-/** Coloca la página de modo que el borde superior de `el` quede a `fromTop` píxeles de la parte alta de la ventana. */
+/**
+ * Coloca la página de modo que el borde superior de `el` quede a `fromTop` píxeles de la parte alta de la ventana.
+ * Las secciones usan content-visibility con alturas estimadas: al saltar, las que quedan cerca se pintan, cambian de
+ * alto y lo que buscamos se mueve. Por eso se vuelve a medir y corregir hasta que la maquetación se estabiliza
+ * (el desvío depende de las fuentes de cada sistema: en Linux es distinto que en Windows).
+ */
 async function scrollTo(page: Page, el: Locator, fromTop: number) {
-  await el.evaluate(
-    (node, offset) => {
-      const y = node.getBoundingClientRect().top + window.scrollY - offset
-      window.scrollTo({ top: y, behavior: 'instant' })
-    },
-    fromTop,
-  )
-  await frames(page)
+  let offBy = Infinity
+  for (let i = 0; i < 8 && Math.abs(offBy) > 1; i++) {
+    offBy = await el.evaluate((node, offset) => {
+      const d = node.getBoundingClientRect().top - offset
+      if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' })
+      return d
+    }, fromTop)
+    await frames(page)
+  }
+  if (Math.abs(offBy) > 1) throw new Error(`La maquetación no se estabiliza: faltan ${Math.round(offBy)} px para colocar el elemento`)
 }
 
 const opacityOf = (el: Locator) => el.evaluate((node) => Number(getComputedStyle(node).opacity))
