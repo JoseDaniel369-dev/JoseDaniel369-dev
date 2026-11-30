@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { QuoteLink } from '../components/QuoteLink'
 import { SectionHead } from '../components/SectionHead'
@@ -17,10 +16,7 @@ export function NotFoundPage() {
           <a className="btn btn--primary btn--lg" href={href('home')}>
             {n.home}
           </a>
-          <QuoteLink className="btn btn--outline btn--lg">
-            {n.talk}
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </QuoteLink>
+          <QuoteLink className="btn btn--outline btn--lg">{n.talk}</QuoteLink>
         </div>
       </div>
     </section>

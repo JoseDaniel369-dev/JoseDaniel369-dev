@@ -1,11 +1,10 @@
-import { ArrowUpRight, Download, Globe } from 'lucide-react'
+import { Download, Globe } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { profile } from '../data/profile'
 import { projects, type Project } from '../data/projects'
 import { BrowserFrame } from './BrowserFrame'
 import { GithubIcon } from './BrandIcons'
 import { Phone } from './Phone'
-import { QuoteLink } from './QuoteLink'
 import { SectionHead } from './SectionHead'
 import { Shot } from './Shot'
 import { Screen } from './screens/Screens'
@@ -60,7 +59,7 @@ export function Projects() {
   return (
     <section className="section" id="proyectos" aria-labelledby="projects-title">
       <div className="wrap">
-        <SectionHead n={4} eyebrow={p.eyebrow} title={p.title} lead={p.lead} id="projects-title" />
+        <SectionHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} id="projects-title" />
 
         <ul className="projects">
           {projects.map((pr, i) => {
@@ -104,7 +103,6 @@ export function Projects() {
                       {pr.casePage && (
                         <a className="btn btn--primary" href={href(pr.casePage)}>
                           {p.caseStudy}
-                          <ArrowUpRight size={18} aria-hidden="true" />
                         </a>
                       )}
                       {pr.site && (
@@ -131,17 +129,6 @@ export function Projects() {
               </li>
             )
           })}
-
-          <li className="project project--next">
-            <article className="project__card project__card--next">
-              <h3>{p.nextTitle}</h3>
-              <p>{p.nextText}</p>
-              <QuoteLink className="btn btn--primary">
-                {p.nextCta}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </QuoteLink>
-            </article>
-          </li>
         </ul>
       </div>
     </section>

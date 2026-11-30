@@ -1,6 +1,5 @@
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
-import { useNetwork } from '../context/NetworkContext'
 import { profile } from '../data/profile'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
 import { whatsappHref } from '../lib/contact'
@@ -8,7 +7,6 @@ import './Footer.css'
 
 export function Footer() {
   const { t, href, sec } = useI18n()
-  const { offline } = useNetwork()
   const f = t.footer
 
   const explore = [
@@ -73,15 +71,11 @@ export function Footer() {
       <div className="wrap">
         <div className="footer__bar">
           <p>
-            <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}. {f.built}{' '}
+            <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}.{' '}
             <a className="footer__legal" href={href('legal')}>
               {f.legal}
             </a>
           </p>
-          <span className={`footer__status${offline ? ' is-off' : ''}`}>
-            <i aria-hidden="true" />
-            {offline ? t.hero.offline : t.hero.online}
-          </span>
           <a className="footer__up" href="#contenido">
             <ArrowUp size={16} aria-hidden="true" />
             {f.up}

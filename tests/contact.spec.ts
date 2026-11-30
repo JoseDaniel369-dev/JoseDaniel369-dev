@@ -30,7 +30,7 @@ async function openContact(page: Page, url = '/') {
 test.describe('Contacto', () => {
   test('mensaje vacío: error accesible', async ({ page }) => {
     await openContact(page)
-    await page.getByRole('button', { name: 'Enviar' }).click()
+    await page.getByRole('button', { name: 'Enviar mensaje' }).click()
     await expect(page.getByRole('alert')).toContainText('Escribe un mensaje')
   })
 
@@ -56,9 +56,9 @@ test.describe('Contacto', () => {
       let sent = 0
       await page.route('https://api.web3forms.com/submit', (r) => (sent++, json(r, 200, ok)))
       await openContact(page)
-      await page.getByPlaceholder('Tu email').fill('esto-no-es-un-email')
-      await page.getByPlaceholder(/Cuéntame en qué consiste/).fill('Hola')
-      await page.getByRole('button', { name: 'Enviar' }).click()
+      await page.getByLabel('Tu email').fill('esto-no-es-un-email')
+      await page.getByLabel('Tu mensaje').fill('Hola')
+      await page.getByRole('button', { name: 'Enviar mensaje' }).click()
       await expect(page.getByRole('alert')).toContainText('email válido')
       expect(sent).toBe(0)
     })
@@ -73,14 +73,14 @@ test.describe('Contacto', () => {
 
       await page.getByRole('radio', { name: 'Una primera conversación' }).check()
       await page.getByRole('radio', { name: 'Web corporativa' }).check()
-      await page.getByPlaceholder('Tu nombre').fill('Ana Gómez')
-      await page.getByPlaceholder('Tu email').fill('ana@acme.es')
-      await page.getByPlaceholder('Empresa (opcional)').fill('Acme S.L.')
+      await page.getByLabel('Tu nombre').fill('Ana Gómez')
+      await page.getByLabel('Tu email').fill('ana@acme.es')
+      await page.getByLabel('Empresa (opcional)').fill('Acme S.L.')
       await expect(page.getByRole('combobox', { name: /Presupuesto/ })).toHaveCount(0)
-      await page.getByPlaceholder(/Cuéntame en qué consiste/).fill('Necesito una web nueva para mi empresa.')
-      await page.getByRole('button', { name: 'Enviar' }).click()
+      await page.getByLabel('Tu mensaje').fill('Necesito una web nueva para mi empresa.')
+      await page.getByRole('button', { name: 'Enviar mensaje' }).click()
 
-      await expect(page.locator('.bubble__state', { hasText: 'Enviado' })).toBeVisible()
+      await expect(page.locator('.outbox__state', { hasText: 'Enviado' })).toBeVisible()
       await expect(page.getByText('Recibido. Te respondo en 24 h laborables')).toBeVisible()
 
       expect(field(body, 'access_key')).toBe(process.env.VITE_WEB3FORMS_KEY)
@@ -98,14 +98,14 @@ test.describe('Contacto', () => {
       let fail = true
       await page.route('https://api.web3forms.com/submit', (r) => (fail ? json(r, 500, { success: false, message: 'boom' }) : json(r, 200, ok)))
       await openContact(page)
-      await page.getByPlaceholder('Tu email').fill('ana@acme.es')
-      await page.getByPlaceholder(/Cuéntame en qué consiste/).fill('Mensaje de prueba')
-      await page.getByRole('button', { name: 'Enviar' }).click()
+      await page.getByLabel('Tu email').fill('ana@acme.es')
+      await page.getByLabel('Tu mensaje').fill('Mensaje de prueba')
+      await page.getByRole('button', { name: 'Enviar mensaje' }).click()
 
       await expect(page.getByText('No se pudo enviar.')).toBeVisible()
       fail = false
       await page.getByRole('button', { name: 'Reintentar' }).click()
-      await expect(page.locator('.bubble__state', { hasText: 'Enviado' })).toBeVisible()
+      await expect(page.locator('.outbox__state', { hasText: 'Enviado' })).toBeVisible()
       await expect(page.getByText('Recibido. Te respondo en 24 h laborables')).toBeVisible()
     })
 
@@ -118,9 +118,9 @@ test.describe('Contacto', () => {
       await openContact(page, '/?offline=1')
       await expect(page.locator('html')).toHaveAttribute('data-offline', 'true')
 
-      await page.getByPlaceholder('Tu email').fill('ana@acme.es')
-      await page.getByPlaceholder(/Cuéntame en qué consiste/).fill('Mensaje escrito sin red')
-      await page.getByRole('button', { name: 'Enviar' }).click()
+      await page.getByLabel('Tu email').fill('ana@acme.es')
+      await page.getByLabel('Tu mensaje').fill('Mensaje escrito sin red')
+      await page.getByRole('button', { name: 'Enviar mensaje' }).click()
       await expect(page.getByText('En cola. Se enviará al desactivar el modo avión.')).toBeVisible()
       expect(bodies).toHaveLength(0)
 
@@ -131,19 +131,19 @@ test.describe('Contacto', () => {
       await expect(page.locator('html')).toHaveAttribute('data-offline', 'false')
       await expect.poll(() => bodies.length).toBe(1)
       expect(field(bodies[0], 'message')).toBe('Mensaje escrito sin red')
-      await expect(page.locator('.bubble__state', { hasText: 'Enviado' })).toBeVisible()
+      await expect(page.locator('.outbox__state', { hasText: 'Enviado' })).toBeVisible()
     })
 
     test('el campo trampa para bots impide el envío', async ({ page }) => {
       let sent = 0
       await page.route('https://api.web3forms.com/submit', (r) => (sent++, json(r, 200, ok)))
       await openContact(page)
-      await page.getByPlaceholder('Tu email').fill('ana@acme.es')
-      await page.getByPlaceholder(/Cuéntame en qué consiste/).fill('Soy un bot')
+      await page.getByLabel('Tu email').fill('ana@acme.es')
+      await page.getByLabel('Tu mensaje').fill('Soy un bot')
       await page.locator('input[name="botcheck"]').evaluate((el: HTMLInputElement) => {
         el.value = 'spam'
       })
-      await page.getByRole('button', { name: 'Enviar' }).click()
+      await page.getByRole('button', { name: 'Enviar mensaje' }).click()
       await page.waitForTimeout(300)
       expect(sent).toBe(0)
     })

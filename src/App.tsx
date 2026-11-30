@@ -1,7 +1,7 @@
+import { useEffect } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { useTheme } from './hooks/useTheme'
 import { useI18n } from './i18n/I18nContext'
-import { useSpotlight } from './hooks/useSpotlight'
 import { StatusBar } from './components/StatusBar'
 import { CommandPalette } from './components/CommandPalette'
 import { Footer } from './components/Footer'
@@ -19,7 +19,11 @@ const loadFeatures = () => import('./motionFeatures').then((mod) => mod.default)
 export default function App() {
   const { theme, toggle } = useTheme()
   const { t, page } = useI18n()
-  useSpotlight()
+
+  // Señal de que React ya hidrató la página: las pruebas automáticas la esperan antes de interactuar.
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = 'true'
+  }, [])
 
   return (
     <MotionConfig reducedMotion="user">

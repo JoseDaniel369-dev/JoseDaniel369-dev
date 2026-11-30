@@ -1,32 +1,27 @@
-import { m } from 'motion/react'
 import { useI18n } from '../i18n/I18nContext'
-import { CountUp } from './JfoodNumbers'
 import './JfoodNumbers.css'
 import './Se7enNumbers.css'
 
 /** Anillo tipo Lighthouse: verde, con el valor en el centro. */
 function ScoreRing({ value, label }: { value: number; label: string }) {
   const r = 34
+  const circumference = 2 * Math.PI * r
   return (
     <li className="score">
       <div className="score__ring">
         <svg viewBox="0 0 80 80" aria-hidden="true">
           <circle cx="40" cy="40" r={r} fill="none" stroke="var(--line)" strokeWidth="7" />
-          <g transform="rotate(-90 40 40)">
-            <m.circle
-              cx="40"
-              cy="40"
-              r={r}
-              fill="none"
-              stroke="var(--mint)"
-              strokeWidth="7"
-              strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: value / 100 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.3, ease: [0.2, 0.8, 0.2, 1] }}
-            />
-          </g>
+          <circle
+            cx="40"
+            cy="40"
+            r={r}
+            fill="none"
+            stroke="var(--mint)"
+            strokeWidth="7"
+            strokeLinecap="round"
+            strokeDasharray={`${(circumference * value) / 100} ${circumference}`}
+            transform="rotate(-90 40 40)"
+          />
         </svg>
         <strong>{value}</strong>
       </div>
@@ -46,7 +41,7 @@ export function Se7enNumbers() {
 
   return (
     <section className="bento" aria-label={s.numbersLabel}>
-      <article className="tile tile--free card spot">
+      <article className="tile tile--free card">
         <h3>{s.lighthouseTitle}</h3>
         <ul className="scores">
           <ScoreRing value={96} label={s.perf} />
@@ -56,21 +51,17 @@ export function Se7enNumbers() {
         <p className="tile__note">{s.lighthouseNote}</p>
       </article>
 
-      <article className="tile card spot">
-        <strong className="tile__big">
-          <CountUp to={16} />
-        </strong>
+      <article className="tile card">
+        <strong className="tile__big">16</strong>
         <p>{s.pages}</p>
       </article>
 
-      <article className="tile card spot">
-        <strong className="tile__big">
-          <CountUp to={140} />
-        </strong>
+      <article className="tile card">
+        <strong className="tile__big">140</strong>
         <p>{s.tests}</p>
       </article>
 
-      <article className="tile tile--wide card spot">
+      <article className="tile tile--wide card">
         <strong className="tile__big">0</strong>
         <p>{s.cookies}</p>
       </article>

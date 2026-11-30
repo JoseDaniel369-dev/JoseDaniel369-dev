@@ -12,9 +12,9 @@ export const sitePages = [
   { key: 'legal', path: '/en/legal/', lang: 'en', h1: 'Legal notice and privacy' },
 ] as const
 
-/** Espera a que React haya hidratado (la barra pinta la hora solo en el cliente). */
+/** Espera a que React haya hidratado (App marca `data-hydrated` en <html> al montarse en el cliente). */
 export async function ready(page: Page) {
-  await expect(page.locator('.bar__time')).not.toBeEmpty()
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true')
 }
 
 /** Recorre la página entera para que todas las secciones se pinten (content-visibility las salta fuera de pantalla). */

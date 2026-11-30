@@ -1,8 +1,7 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import type { BriefPreset } from '../lib/brief'
 import type { IndexablePage } from '../routes'
-import { Magnetic } from './Magnetic'
 import { QuoteLink } from './QuoteLink'
 import './Case.css'
 
@@ -11,10 +10,12 @@ interface Props {
   preset: BriefPreset
   /** El otro caso de estudio, para seguir leyendo. */
   next: Extract<IndexablePage, 'se7en' | 'jfood'>
+  /** Texto del botón principal, propio de cada caso («Quiero una web así»…). */
+  cta: string
 }
 
 /** Cierre de cada caso: invita a pedir algo parecido y lleva al otro caso. */
-export function CaseCta({ preset, next }: Props) {
+export function CaseCta({ preset, next, cta }: Props) {
   const { t, href, sec } = useI18n()
   const c = t.caseCta
 
@@ -25,12 +26,9 @@ export function CaseCta({ preset, next }: Props) {
           <h2 id="casecta-title">{c.title}</h2>
           <p>{c.text}</p>
           <div className="casecta__btns">
-            <Magnetic>
-              <QuoteLink className="btn btn--primary btn--lg" preset={preset}>
-                {c.cta}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </QuoteLink>
-            </Magnetic>
+            <QuoteLink className="btn btn--primary btn--lg" preset={preset}>
+              {cta}
+            </QuoteLink>
             <a className="btn btn--outline btn--lg" href={sec('proyectos')}>
               {c.all}
             </a>

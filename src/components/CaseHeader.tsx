@@ -11,15 +11,13 @@ interface Props {
   body: string
   /** Ficha del proyecto: tipo, mi papel, estado y tecnologías. */
   facts: { label: string; value: ReactNode }[]
-  /** Etiqueta de estado opcional (p. ej. «Versión previa en línea»), junto a la insignia del caso. */
-  status?: { text: string; live?: boolean }
   /** Botones de la cabecera: ver la web, ver el código… */
   actions: ReactNode
   note?: string
 }
 
 /** Cabecera común de los casos de estudio: migas, título, ficha del proyecto y enlaces. */
-export function CaseHeader({ id, chip, title, tagline, body, facts, status, actions, note }: Props) {
+export function CaseHeader({ id, chip, title, tagline, body, facts, actions, note }: Props) {
   const { t, href, sec } = useI18n()
 
   return (
@@ -38,11 +36,6 @@ export function CaseHeader({ id, chip, title, tagline, body, facts, status, acti
 
       <SectionHead as="h1" eyebrow={chip} title={title} lead={tagline} id={id} />
 
-      {status && (
-        <p className="case__chips">
-          <span className={`chip ${status.live ? 'chip--mint' : 'chip--amber'}`}>{status.text}</span>
-        </p>
-      )}
       <p className="case__body">{body}</p>
 
       <dl className="case__facts">

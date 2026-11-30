@@ -6,10 +6,9 @@ import { Clients } from '../components/Clients'
 import { Projects } from '../components/Projects'
 import { Process } from '../components/Process'
 import { Principles } from '../components/Principles'
-import { Marquee } from '../components/Marquee'
 import { HomeScreenStack } from '../components/HomeScreenStack'
 import { Faq } from '../components/Faq'
-import { ContactChat } from '../components/ContactChat'
+import { ContactForm } from '../components/ContactForm'
 
 /**
  * Portada: orientada a que una empresa entienda qué ofrezco, vea pruebas y contacte.
@@ -38,7 +37,6 @@ export function HomePage() {
       <Suspense>
         <Principles />
       </Suspense>
-      <Marquee />
       <Suspense>
         <HomeScreenStack />
       </Suspense>
@@ -46,7 +44,7 @@ export function HomePage() {
         <Faq />
       </Suspense>
       <Suspense>
-        <ContactChat />
+        <ContactForm />
       </Suspense>
     </>
   )

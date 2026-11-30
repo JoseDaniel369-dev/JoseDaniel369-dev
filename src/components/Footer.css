@@ -94,30 +94,6 @@
   font-size: 0.92rem;
 }
 
-.footer__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-left: auto;
-  font-weight: 600;
-  color: var(--mint-ink);
-}
-
-.footer__status i {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--mint);
-}
-
-.footer__status.is-off {
-  color: var(--accent-text);
-}
-
-.footer__status.is-off i {
-  background: var(--accent);
-}
-
 .footer__up {
   display: inline-flex;
   align-items: center;

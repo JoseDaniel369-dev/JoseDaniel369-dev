@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Download } from 'lucide-react'
+import { ArrowUpRight, Download } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
 import { profile } from '../data/profile'
@@ -87,10 +87,7 @@ export function JfoodPage() {
             <h2 className="cs__h">{p.valueTitle}</h2>
             <ul className="value">
               {p.value.map((v) => (
-                <li key={v}>
-                  <Check size={18} aria-hidden="true" />
-                  <span>{v}</span>
-                </li>
+                <li key={v}>{v}</li>
               ))}
             </ul>
           </div>
@@ -107,7 +104,7 @@ export function JfoodPage() {
         </div>
       </section>
 
-      <CaseCta preset={{ type: 'software' }} next="se7en" />
+      <CaseCta preset={{ type: 'software' }} next="se7en" cta={p.want} />
     </>
   )
 }

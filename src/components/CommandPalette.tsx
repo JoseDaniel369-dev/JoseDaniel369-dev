@@ -10,9 +10,6 @@ import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
 import { Toast } from './Toast'
 import './CommandPalette.css'
 
-/** Evento que abre la paleta desde cualquier botón (p. ej. el de la barra) sin acoplar componentes. */
-export const OPEN_PALETTE = 'open-palette'
-
 type Group = 'go' | 'actions' | 'projects'
 
 interface Item {
@@ -65,7 +62,7 @@ export function CommandPalette() {
     if (!open && d.open) d.close()
   }, [open])
 
-  // Atajos globales y evento de apertura desde la barra.
+  // Atajos globales: Ctrl/⌘+K y «/».
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       const typing = (e.target as HTMLElement | null)?.closest('input, textarea, select, [contenteditable]')
@@ -77,12 +74,9 @@ export function CommandPalette() {
         setOpen(true)
       }
     }
-    const onOpen = () => setOpen(true)
     window.addEventListener('keydown', onKey)
-    window.addEventListener(OPEN_PALETTE, onOpen)
     return () => {
       window.removeEventListener('keydown', onKey)
-      window.removeEventListener(OPEN_PALETTE, onOpen)
       window.clearTimeout(toastTimer.current)
     }
   }, [])

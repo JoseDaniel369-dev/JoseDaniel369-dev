@@ -12,7 +12,7 @@ export interface BriefPreset {
   intent?: Intent
 }
 
-/** Evento que rellena el formulario desde cualquier botón de la misma página (como OPEN_PALETTE). */
+/** Evento que rellena el formulario desde cualquier botón de la misma página. */
 export const PRESET_BRIEF = 'preset-brief'
 
 export function presetBrief(detail: BriefPreset) {

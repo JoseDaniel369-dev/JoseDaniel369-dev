@@ -1,0 +1,294 @@
+.contact {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr) 30rem;
+    gap: 4rem;
+  }
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1.8rem;
+}
+
+.contact__email {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+/* Formulario */
+.cform {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.cform__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cform fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cform legend,
+.field > span {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  gap: 0;
+}
+
+.cform input:not([type='radio']),
+.cform textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.cform textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.cform input:not([type='radio']):focus,
+.cform textarea:focus {
+  border-color: var(--accent);
+}
+
+.cform textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.cform [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.cform__pair {
+  display: grid;
+  gap: 1.1rem;
+}
+
+@media (min-width: 480px) {
+  .cform__pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+}
+
+/* Campo trampa para bots: fuera de pantalla, no es display:none para que los bots lo vean. */
+.cform__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cform__error {
+  color: var(--danger);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cform__submit {
+  justify-self: start;
+  cursor: pointer;
+}
+
+/* Intención (presupuesto o llamada) como control segmentado. */
+.seg > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.seg__opt,
+.tchip {
+  position: relative;
+  cursor: pointer;
+}
+
+.seg__opt input,
+.tchip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.seg__opt span {
+  display: block;
+  padding: 0.55rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.seg__opt input:checked + span {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Tipo de proyecto: chips con el mismo gesto que un botón de opción. */
+.types div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tchip span {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.tchip:hover span {
+  border-color: var(--accent);
+}
+
+.tchip input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.seg__opt input:focus-visible + span,
+.tchip input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Estado de cada mensaje enviado. Sin mensajes la lista no ocupa sitio (se resta el hueco de la rejilla). */
+.outbox {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.outbox:empty {
+  margin-top: -1.1rem;
+}
+
+.outbox__item {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.outbox__text {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.outbox__meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.outbox__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.outbox__state.is-queued {
+  color: var(--accent-text);
+}
+
+.outbox__state.is-sent {
+  color: var(--mint-ink);
+}
+
+.outbox__state.is-error {
+  color: var(--danger);
+}
+
+.outbox__retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.outbox__reply {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.cform__privacy {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cform__privacy summary {
+  width: max-content;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cform__privacy p {
+  margin-top: 0.4rem;
+  line-height: 1.4;
+}
+
+.cform__privacy a {
+  color: inherit;
+  text-underline-offset: 2px;
+}

@@ -20,6 +20,24 @@ test.describe('HTML prerenderizado de la portada (lo que ven Google y WhatsApp s
   }
 })
 
+test.describe('Sin adornos de plantilla', () => {
+  test('la portada no lleva pastillas de estado «en línea» ni «disponible»', async ({ request }) => {
+    for (const path of ['/', '/en/']) {
+      const text = visibleText(await (await request.get(path)).text())
+      for (const banned of ['En línea', 'Online', 'Disponible para nuevos proyectos', 'Available for new projects']) {
+        expect(text, `${path}: «${banned}»`).not.toContain(banned)
+      }
+    }
+  })
+
+  test('las secciones no llevan numeración «01 —» ni la barra imita un móvil', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    await expect(page.locator('.eyebrow span')).toHaveCount(0)
+    await expect(page.locator('.bar__time, .bar__signal, .bar__progress, .marquee')).toHaveCount(0)
+  })
+})
+
 test.describe('Carga limpia', () => {
   for (const p of sitePages) {
     test(`${p.path}: sin errores de consola, sin hidratación fallida y sin peticiones rotas`, async ({ page }) => {
@@ -56,12 +74,12 @@ test.describe('Carga limpia', () => {
 
 test.describe('Accesibilidad (axe: WCAG 2.2 AA + buenas prácticas)', () => {
   const tags = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']
-  // Axe mide el contraste por geometría. El botón fijo del móvil y la barra de progreso (del color de acento) solapan texto y
-  // content-visibility (una optimización de rendimiento) va pintando secciones mientras axe recorre la página: todo eso
-  // falsea el fondo que ve axe. Se desactiva en la medición (el botón fijo se mide aparte, sobre sí mismo).
+  // Axe mide el contraste por geometría. El botón fijo del móvil solapa texto y content-visibility (una optimización de
+  // rendimiento) va pintando secciones mientras axe recorre la página: las dos cosas falsean el fondo que ve axe.
+  // Se desactivan en la medición (el botón fijo se mide aparte, sobre sí mismo).
   const withoutFloating = (page: Page) =>
     page.addStyleTag({
-      content: '.mcta, .bar__progress { display: none !important; } .section { content-visibility: visible !important; }',
+      content: '.mcta { display: none !important; } .section { content-visibility: visible !important; }',
     })
   const report = (violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violations']) =>
     violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')} — ${(n.any[0]?.message ?? n.all[0]?.message ?? '').slice(0, 110)}`))
@@ -170,15 +188,32 @@ test.describe('Idioma y tema', () => {
 })
 
 test.describe('Modo avión', () => {
-  test('desconecta la web: banner, ámbar y botón de Se7en deshabilitado', async ({ page }) => {
+  test('sin red: banner con interruptor, ámbar y botón de Se7en deshabilitado; el interruptor reconecta', async ({ page }) => {
     await page.goto('/proyectos/se7en/')
     await ready(page)
     await expect(page.getByRole('link', { name: /Ver la web/ }).first()).toBeVisible()
-    await page.getByRole('switch', { name: 'Modo avión' }).first().click()
+    // En línea no hay interruptor suelto en la barra: el modo avión se activa con ?offline=1 o con la paleta (Ctrl+K).
+    await expect(page.getByRole('switch', { name: 'Modo avión' })).toHaveCount(0)
+
+    await page.goto('/proyectos/se7en/?offline=1')
+    await ready(page)
     await expect(page.locator('html')).toHaveAttribute('data-offline', 'true')
+    await expect(page.getByRole('status').filter({ hasText: 'Sin conexión' })).toBeVisible()
     await expect(page.getByRole('button', { name: /Necesitas conexión/ })).toBeDisabled()
-    await page.getByRole('switch', { name: 'Modo avión' }).first().click()
+    await page.getByRole('switch', { name: 'Modo avión' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-offline', 'false')
+    await expect(page.getByRole('link', { name: /Ver la web/ }).first()).toBeVisible()
+  })
+
+  test('la paleta activa el modo avión', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'Atajos de teclado: solo escritorio')
+    await page.goto('/')
+    await ready(page)
+    await page.keyboard.press('Control+k')
+    const dialog = page.getByRole('dialog', { name: 'Buscar en la web' })
+    await dialog.getByRole('combobox').fill('avion')
+    await page.keyboard.press('Enter')
+    await expect(page.locator('html')).toHaveAttribute('data-offline', 'true')
   })
 
   test('el caso de JfooD enseña la arquitectura sin red', async ({ page }) => {
@@ -187,7 +222,7 @@ test.describe('Modo avión', () => {
     await ready(page)
     await expect(page.locator('html')).toHaveAttribute('data-offline', 'true')
     await expect(page.getByText('Sin red, la conexión con la API se corta')).toBeVisible()
-    // El interruptor de la demostración y el de la barra están en el mismo estado.
+    // El interruptor de la demostración y el del aviso de sin conexión están en el mismo estado.
     await expect(page.getByRole('switch', { name: 'Modo avión' })).toHaveCount(2)
   })
 })

@@ -46,8 +46,6 @@ export const es = {
     lang: 'Change language to English',
     langShort: 'EN',
     airplane: 'Modo avión',
-    connected: 'Conectado',
-    disconnected: 'Sin conexión',
     offlineBanner: 'Sin conexión. Esta web sigue funcionando entera.',
   },
   nav: {
@@ -61,7 +59,6 @@ export const es = {
     quote: 'Pedir presupuesto',
   },
   hero: {
-    available: 'Disponible para nuevos proyectos',
     place: 'Málaga · en remoto',
     title: 'Webs, apps y automatizaciones a medida, hablando directamente con quien las programa.',
     name: 'Jose Daniel García León',
@@ -70,14 +67,11 @@ export const es = {
     ctaTalk: 'Hablemos de tu proyecto',
     ctaProjects: 'Ver proyectos',
     response: 'Respuesta en 24 h laborables · Valoración inicial sin compromiso',
-    proofLabel: 'Pruebas',
+    proofLabel: 'Trabajo publicado',
     proof: [
-      { label: 'Web real: Se7en Antequera', page: 'se7en' as const },
-      { label: 'Lighthouse móvil 96 · 100 · 100', page: 'se7en' as const },
-      { label: 'JfooD: app de código abierto', page: 'jfood' as const },
+      { label: 'Se7en Antequera: web de un cliente, 96 sobre 100 en velocidad móvil', page: 'se7en' as const },
+      { label: 'JfooD: app propia de código abierto', page: 'jfood' as const },
     ],
-    online: 'En línea',
-    offline: 'Sin conexión',
     photoAlt: 'Foto de Jose Daniel',
     screensLabel: 'Elegir la maqueta del teléfono',
     screenJfood: 'JfooD',
@@ -86,7 +80,6 @@ export const es = {
     captionReal: 'Captura real de la web de un cliente',
     captionMock: 'Maqueta ilustrativa de mi app',
   },
-  marquee: { label: 'Tecnologías con las que trabajo' },
   why: {
     eyebrow: 'Por qué una web',
     title: 'Tus clientes ya te están buscando. ¿Qué encuentran?',
@@ -126,33 +119,14 @@ export const es = {
       {
         id: 'measure',
         t: 'Sabes qué funciona',
-        d: 'Con una analítica sencilla y sin cookies ves cuánta gente entra, desde dónde y qué busca. Decides con datos, no a ojo.',
+        d: 'Con una analítica sencilla y sin cookies ves cuánta gente entra, desde dónde y qué busca, y decides con esos datos.',
         example: 'Sabes si te llegan más clientes por Google, por Instagram o por recomendación.',
       },
     ],
     seeCase: 'Ver el caso',
-    objectionsTitle: 'Lo que suelen decirme',
-    objections: [
-      {
-        q: '«Ya tengo Instagram.»',
-        a: 'Perfecto, sigue con él. Instagram atrae; la web convence y convierte. Pon el enlace en tu biografía y trabajan juntas.',
-      },
-      {
-        q: '«Mi negocio es de toda la vida, ya me conocen.»',
-        a: 'Los de siempre, sí. Pero los vecinos nuevos, los turistas y la gente joven te buscan en el móvil antes de entrar.',
-      },
-      {
-        q: '«Una web es cara.»',
-        a: 'No hace falta una web enorme. Una página clara con lo esencial ya trabaja por ti. Te digo con sinceridad qué necesitas y qué te puedes ahorrar.',
-      },
-      {
-        q: '«No tengo tiempo de mantenerla.»',
-        a: 'No tienes que hacerlo tú. Puedo encargarme de los cambios y las actualizaciones para que tu web siempre esté al día.',
-      },
-    ],
     cta: {
       title: '¿Tu negocio aún no tiene web, o la que tiene no te trae clientes?',
-      text: 'Cuéntame a qué te dedicas y te digo, sin compromiso, qué haría yo en tu lugar.',
+      text: 'Cuéntame a qué te dedicas y te digo qué haría yo en tu lugar.',
       primary: 'Quiero mi web',
       secondary: 'Ver un ejemplo real',
     },
@@ -178,7 +152,7 @@ export const es = {
           'Web corporativa o landing page a medida, pensada primero para el móvil',
           'SEO técnico y local: títulos, datos estructurados, sitemap y velocidad',
           'Alta en Google Search Console y ficha de Google Business Profile',
-          'Formulario de contacto que funciona de verdad y analítica sin cookies',
+          'Formulario de contacto que te llega al correo y analítica sin cookies',
           'Entrega con código y accesos, para que la web sea tuya',
         ],
         proof: { label: 'Se7en Antequera', page: 'se7en' as const },
@@ -268,9 +242,6 @@ export const es = {
     badges: { client: 'Cliente', own: 'Proyecto propio', oss: 'Código abierto', preview: 'Versión previa' },
     shotAlt: 'Captura real de la portada de la web de Se7en Antequera en un ordenador',
     mockLabel: 'Maqueta ilustrativa de la app JfooD en un móvil',
-    nextTitle: '¿El siguiente es el tuyo?',
-    nextText: 'Cuéntame qué necesitas y te digo cómo lo abordaría.',
-    nextCta: 'Hablemos de tu proyecto',
     items: {
       se7en: {
         name: 'Se7en Antequera',
@@ -285,7 +256,7 @@ export const es = {
         kind: 'App Android',
         summary:
           'Contador de nutrición gratuito y offline-first. Sin anuncios, sin suscripción y sin cuenta, con reconocimiento de comida por IA.',
-        goal: 'Una app de nutrición que funcione sin conexión, sin cuentas y con la IA como ayuda, no como requisito.',
+        goal: 'Una app de nutrición que funcione sin conexión y sin cuentas, y que use la IA como ayuda opcional.',
         role: 'Todo: diseño, app, API, base de datos y publicación.',
       },
       portfolio: {
@@ -334,33 +305,24 @@ export const es = {
   about: {
     eyebrow: 'Sobre mí',
     title: 'Quién está al otro lado',
-    lead: 'Trabajas conmigo, no con un equipo comercial.',
-    bio: 'Soy Jose Daniel, desarrollador independiente de Málaga. Me ocupo de tu proyecto de principio a fin, de la primera conversación a la entrega, sin intermediarios entre lo que necesitas y quien lo programa. Me interesan la tecnología y los productos bien hechos: webs rápidas, apps que funcionan sin red y automatizaciones que ahorran tiempo de verdad.',
+    lead: 'Hablas con la persona que programa tu proyecto.',
+    bio: 'Soy Jose Daniel, desarrollador independiente de Málaga. Me ocupo de tu proyecto de principio a fin, de la primera conversación a la entrega, sin intermediarios entre lo que necesitas y quien lo programa. Me interesan la tecnología y los productos bien hechos: webs rápidas, apps que funcionan sin red y automatizaciones que ahorran tiempo.',
     items: [
       {
-        app: 'Directo',
         t: 'Trato directo',
-        d: 'Hablas conmigo de principio a fin. Sin comerciales ni intermediarios, y sin tener que traducir lo que necesitas.',
+        d: 'Hablas conmigo de principio a fin, sin comerciales ni intermediarios y sin tener que traducir lo que necesitas.',
       },
       {
-        app: 'Claro',
         t: 'Comunicación clara',
         d: 'Te explico las decisiones sin jerga y te aviso de los avances y de cualquier cambio de alcance antes de que ocurra.',
       },
       {
-        app: 'A medida',
         t: 'Soluciones a medida',
-        d: 'Parto de tu caso, no de una plantilla. Elijo la herramienta después de entender el problema, no antes.',
+        d: 'Primero entiendo tu caso y después elijo la herramienta que mejor encaja con él.',
       },
       {
-        app: 'Detalle',
         t: 'Implicado en el resultado',
         d: 'Pruebo en móvil y escritorio, mido velocidad y accesibilidad y documento lo que entrego.',
-      },
-      {
-        app: 'IA',
-        t: 'La IA ayuda, la persona decide',
-        d: 'Uso IA donde aporta y siempre con una revisión antes de guardar. Las claves se quedan en el servidor.',
       },
     ],
   },
@@ -369,8 +331,6 @@ export const es = {
     caseStudyChip: 'Caso de estudio · Cliente',
     tagline: 'La web de un centro de artes marciales de Antequera, y su marketing.',
     body: 'Diseñé y construí la web de Se7en, y llevo su marketing web: que aparezca en Google, que su ficha de Maps esté al día y que quien llegue pueda reservar su primera clase gratis en un toque.',
-    statusPreview: 'Versión previa en línea',
-    statusLive: 'En línea',
     visit: 'Ver la web',
     visitOffline: 'Necesitas conexión para abrirla',
     want: 'Quiero una web así',
@@ -383,9 +343,11 @@ export const es = {
       horariosDesktop: 'Página de horarios de Se7en con filtro por disciplina y calendario semanal',
       claseDesktop: 'Página para reservar la primera clase gratis de Se7en, con formulario y contacto por WhatsApp',
     },
-    facts: { type: 'Tipo', role: 'Mi papel', stack: 'Tecnologías' },
+    facts: { type: 'Tipo', role: 'Mi papel', status: 'Estado', stack: 'Tecnologías' },
     typeValue: 'Cliente · Web de negocio',
     roleValue: 'Diseño, desarrollo, SEO y puesta en marcha',
+    statusValue: 'Publicada',
+    statusPreviewValue: 'Versión previa',
     numbersLabel: 'Se7en en cifras',
     lighthouseTitle: 'Lighthouse en móvil',
     lighthouseNote: 'Medido en laboratorio sobre la web publicada, en la portada.',
@@ -464,7 +426,7 @@ export const es = {
   },
   numbers: {
     label: 'JfooD en cifras',
-    freeTitle: 'Gratis de verdad',
+    freeTitle: 'Gratuita',
     ads: 'anuncios',
     accounts: 'cuentas',
     subs: 'suscripciones',
@@ -475,7 +437,8 @@ export const es = {
   project: {
     title: 'JfooD',
     caseStudyChip: 'Caso de estudio · Proyecto propio',
-    tagline: 'La app de nutrición para Android que es gratis de verdad.',
+    tagline: 'Una app de nutrición para Android que funciona sin conexión.',
+    want: 'Quiero una app así',
     body: 'JfooD guarda todo en una base de datos SQLite dentro de tu móvil: sin cuenta, sin anuncios y sin suscripción. Solo el reconocimiento de comida con IA necesita internet.',
     repo: 'Ver código',
     download: 'Descargar APK',
@@ -536,10 +499,6 @@ export const es = {
         t: 'Copias de seguridad versionadas',
         d: 'Las copias se exportan en JSON con número de versión, para que tus datos no queden atrapados en la app.',
       },
-      {
-        t: 'La IA propone, la persona decide',
-        d: 'Nada que sugiere la IA se guarda sin que lo revises antes. La app sigue entera si no hay red.',
-      },
     ],
     valueTitle: 'Qué demuestra para tu empresa',
     value: [
@@ -586,7 +545,6 @@ export const es = {
   caseCta: {
     title: '¿Necesitas algo parecido?',
     text: 'Cuéntame tu caso y te digo cómo lo abordaría. La primera conversación no te compromete a nada.',
-    cta: 'Hablemos de tu proyecto',
     nextLabel: 'Siguiente caso de estudio',
     all: 'Todos los proyectos',
     crumbHome: 'Inicio',
@@ -638,7 +596,6 @@ export const es = {
     } as Record<string, { name: string; where: string }>,
   },
   palette: {
-    trigger: 'Buscar',
     title: 'Buscar en la web',
     placeholder: 'Busca una sección o una acción…',
     empty: 'Nada coincide con tu búsqueda.',
@@ -665,11 +622,19 @@ export const es = {
     items: [
       {
         q: '¿Cuánto cuesta?',
-        a: 'Depende del alcance: una landing page no cuesta lo mismo que una aplicación a medida. Tras una primera conversación sin compromiso te envío una propuesta por escrito con alcance, plazos y precio.',
+        a: 'Depende del alcance: una landing page no cuesta lo mismo que una aplicación a medida. No hace falta una web enorme, porque una página clara con lo esencial ya trabaja por ti, y te digo qué necesitas y qué puedes ahorrarte. Tras una primera conversación te envío una propuesta por escrito con alcance, plazos y precio.',
       },
       {
         q: '¿Cuánto se tarda?',
         a: 'Una landing o una web corporativa suele ser cuestión de semanas; una aplicación a medida depende de su tamaño. En la propuesta fijamos los plazos por fases.',
+      },
+      {
+        q: 'Ya tengo Instagram, ¿necesito una web?',
+        a: 'Sigue con él. Instagram atrae a la gente y la web es donde decide: tiene tus horarios, tus servicios y un botón para contactar. Pon el enlace en tu biografía y trabajan juntas.',
+      },
+      {
+        q: 'Mi negocio lleva años abierto y ya me conocen. ¿Me hace falta?',
+        a: 'Tus clientes de siempre ya te conocen. Los vecinos nuevos, los turistas y la gente joven te buscan en el móvil antes de entrar, y lo que encuentran decide si llegan.',
       },
       {
         q: '¿Trabajas con agencias o en marca blanca?',
@@ -681,7 +646,7 @@ export const es = {
       },
       {
         q: '¿Qué pasa después de la entrega?',
-        a: 'Resuelvo los errores que aparezcan tras la entrega y, si quieres, sigo con el mantenimiento: cambios de contenido, actualizaciones y mejoras.',
+        a: 'Resuelvo los errores que aparezcan tras la entrega. Y si no quieres ocuparte tú de la web, me encargo yo del mantenimiento: cambios de contenido, actualizaciones y mejoras.',
       },
       {
         q: '¿Trabajas en remoto?',
@@ -692,14 +657,9 @@ export const es = {
   contact: {
     eyebrow: 'Contacto',
     title: 'Cuéntame tu proyecto',
-    statusOnline: 'en línea',
-    statusOffline: 'sin conexión',
-    lead: 'Cuéntame qué necesitas. Te respondo en 24 h laborables y, si encaja, quedamos para una primera conversación sin compromiso.',
-    bubbles: [
-      'Hola, soy Jose Daniel.',
-      'Hago webs, apps y automatizaciones a medida para empresas y agencias.',
-      'Cuéntame tu proyecto y te respondo en 24 h laborables.',
-    ],
+    lead: 'Cuéntame qué necesitas. Te respondo en 24 h laborables y, si encaja, quedamos para una primera conversación.',
+    formTitle: 'Envíame un mensaje',
+    outboxLabel: 'Estado de tus mensajes',
     intentLabel: '¿Qué prefieres?',
     intents: { quote: 'Pedir presupuesto', call: 'Una primera conversación' },
     typeLabel: '¿Qué necesitas?',
@@ -717,7 +677,7 @@ export const es = {
     companyLabel: 'Empresa (opcional)',
     messageLabel: 'Tu mensaje',
     messagePlaceholder: 'Cuéntame en qué consiste tu proyecto, para quién es y para cuándo lo necesitas.',
-    send: 'Enviar',
+    send: 'Enviar mensaje',
     empty: 'Escribe un mensaje antes de enviar.',
     emailInvalid: 'Escribe un email válido para poder responderte.',
     sending: 'Enviando…',
@@ -751,7 +711,6 @@ export const es = {
     explore: 'Explorar',
     follow: 'Contacto',
     legal: 'Aviso legal y privacidad',
-    built: 'Hecho con React y Vite.',
     up: 'Volver arriba',
     nav: 'Enlaces del pie',
   },
@@ -819,7 +778,7 @@ export const es = {
     title: 'Esta página no existe',
     text: 'La dirección que has abierto no existe o ha cambiado de sitio.',
     home: 'Ir al inicio',
-    talk: 'Hablemos de tu proyecto',
+    talk: 'Pedir presupuesto',
   },
   time: { unknown: 'Sin datos' },
 }

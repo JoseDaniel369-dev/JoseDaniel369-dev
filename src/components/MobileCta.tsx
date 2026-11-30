@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { QuoteLink } from './QuoteLink'
 import './MobileCta.css'
@@ -35,7 +34,6 @@ export function MobileCta() {
     <div className="mcta" data-on={on}>
       <QuoteLink className="btn btn--primary btn--lg" aria-label={t.mobileCta.aria}>
         {t.mobileCta.label}
-        <ArrowUpRight size={18} aria-hidden="true" />
       </QuoteLink>
     </div>
   )

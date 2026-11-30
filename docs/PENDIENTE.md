@@ -31,7 +31,17 @@ Hoy el email es de Gmail y la web cuelga de una subruta de `github.io`. Una empr
 Quedan en `src/i18n/es.ts` y `en.ts`. Si alguno no es verdad para ti, cámbialo o quítalo: **no inventes nada**.
 
 - [ ] **«Respuesta en 24 h laborables»** (`hero.response`, `contact.lead`, `contact.reply`, `contact.bubbles`).
-- [ ] **«Disponible para nuevos proyectos»** (`hero.available`). Quítalo cuando no lo estés.
+- [x] **«Disponible para nuevos proyectos»:** quitado en el rediseño del 30 de noviembre (era una pastilla con punto
+  verde, típica de plantilla). Si quieres volver a indicar disponibilidad, que sea una frase normal en el hero y no un
+  indicador de estado.
+- [ ] **Textos reescritos el 30 de noviembre** (quitar muletillas «de verdad» y «sin compromiso», fórmulas «no X, sino Y» y
+  repeticiones). Léelos y confirma que suenan a ti: `hero.proof` (ahora «Se7en Antequera: web de un cliente, 96 sobre 100
+  en velocidad móvil» y «JfooD: app propia de código abierto»), `about` (4 principios; sale el de la IA, que ya está en
+  Servicios y en JfooD), `faq` (8 preguntas: las dudas de «Ya tengo Instagram» y «Mi negocio lleva años abierto» pasan
+  aquí desde «¿Por qué una web?»; «Una web es cara» se fundió con «¿Cuánto cuesta?» y «No tengo tiempo de mantenerla» con
+  «¿Qué pasa después de la entrega?»), `project.tagline` («Una app de nutrición para Android que funciona sin
+  conexión») y los botones de cierre de cada caso («Quiero una web así» / «Quiero una app así»). No cambió ningún dato
+  ni compromiso.
 - [ ] **Valoración inicial de unos 30 minutos, sin compromiso, y propuesta por escrito con alcance, plazos y precio**
   (`services.assessment`, `faq`). Es la oferta gratuita de la web: confirma que quieres ofrecerla así.
 - [ ] **Entrega del código y los accesos** (`services.lead`, `services.items[].includes`, `faq`): «el código y la web son
@@ -90,7 +100,7 @@ La web funciona sin esto: cada bloque simplemente no aparece hasta que exista.
 
 - [ ] **Formulario de contacto, envío real.** Escribe un mensaje de prueba en la web publicada, con tu email, y comprueba
   que llega al correo con el que registraste la clave de Web3Forms (mira spam la primera vez). Ahora el formulario
-  envía también empresa, tipo de proyecto, presupuesto e intención: comprueba que se ven bien en el correo.
+  envía también empresa, tipo de proyecto e intención: comprueba que se ven bien en el correo.
   Mis pruebas automáticas **simulan** la respuesta de Web3Forms (comprueban lo que sale del navegador y cómo reacciona la
   web), pero no pasan la protección de Cloudflare de Web3Forms, así que el envío real no está verificado.
   - Si sale «No se pudo enviar»: F12 → pestaña Network → petición a `api.web3forms.com` → estado y respuesta.
@@ -147,7 +157,11 @@ actualizados.
   un caso en `buildGraph` de `scripts/seo-data.mjs`, su `meta` en los diccionarios, su URL en `lighthouserc.json` y
   en `sitePages` de `tests/helpers.ts`.
 - **Textos:** `es.ts` define la forma y `en.ts` está tipado contra ella: si falta una clave en un idioma, `tsc` falla.
-- **Formulario:** `src/components/ContactChat.tsx` y `src/lib/contact.ts` (envío) / `src/lib/brief.ts` (tipos,
+- **Modo avión:** ya no hay interruptor en la barra. Se activa con `?offline=1`, desde la paleta (Ctrl/⌘+K →
+  «Activar el modo avión») o con la demostración del caso de JfooD; mientras está activo, el aviso bajo la barra lleva un
+  interruptor para volver a conectar. Las pruebas esperan a `html[data-hydrated]` (lo pone `App.tsx`), ya no a la hora de
+  la barra.
+- **Formulario:** `src/components/ContactForm.tsx` y `src/lib/contact.ts` (envío) / `src/lib/brief.ts` (tipos,
   intenciones y presupuestos). Los botones de «Pedir presupuesto» usan `QuoteLink` para dejarlo preparado.
 - **Imágenes (scripts puntuales, no forman parte del build):** `node scripts/capture-se7en.mjs` (capturas de Se7en, WebP)
   y `node scripts/og-image.mjs` (imagen para compartir en ES y EN). Necesitan Chrome instalado.

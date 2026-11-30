@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarDays, Check, Clock, Globe, Image as ImageIcon, MapPin, Send, WifiOff, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, WifiOff } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
 import { profile } from '../data/profile'
@@ -12,14 +12,6 @@ import { Se7enNumbers } from '../components/Se7enNumbers'
 import { Shot } from '../components/Shot'
 import { Testimonials } from '../components/Testimonials'
 import '../components/Case.css'
-
-const builtIcons: Record<string, LucideIcon> = {
-  clock: Clock,
-  calendar: CalendarDays,
-  gallery: ImageIcon,
-  form: Send,
-  map: MapPin,
-}
 
 /** Caso de estudio de Se7en: un trabajo real para un cliente, con capturas reales y cifras medidas. */
 export function Se7enPage() {
@@ -39,10 +31,10 @@ export function Se7enPage() {
             title={s.title}
             tagline={s.tagline}
             body={s.body}
-            status={{ text: profile.se7en.launched ? s.statusLive : s.statusPreview, live: profile.se7en.launched }}
             facts={[
               { label: s.facts.type, value: s.typeValue },
               { label: s.facts.role, value: s.roleValue },
+              { label: s.facts.status, value: profile.se7en.launched ? s.statusValue : s.statusPreviewValue },
               {
                 label: s.facts.stack,
                 value: (
@@ -63,7 +55,6 @@ export function Se7enPage() {
                   </button>
                 ) : (
                   <a className="btn btn--ink" href={profile.se7en.siteUrl} target="_blank" rel="noreferrer">
-                    <Globe size={18} aria-hidden="true" />
                     {s.visit}
                     <ArrowUpRight size={18} aria-hidden="true" />
                   </a>
@@ -122,18 +113,12 @@ export function Se7enPage() {
           <div className="cs__block">
             <h2 className="cs__h">{s.builtTitle}</h2>
             <ul className="cs__grid">
-              {s.built.map((b) => {
-                const Icon = builtIcons[b.id]
-                return (
-                  <li key={b.id} className="card">
-                    <span className="cs__icon" aria-hidden="true">
-                      <Icon size={20} />
-                    </span>
-                    <h3>{b.t}</h3>
-                    <p>{b.d}</p>
-                  </li>
-                )
-              })}
+              {s.built.map((b) => (
+                <li key={b.id} className="card">
+                  <h3>{b.t}</h3>
+                  <p>{b.d}</p>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -155,10 +140,7 @@ export function Se7enPage() {
                   <h3>{col.title}</h3>
                   <ul>
                     {col.items.map((it) => (
-                      <li key={it}>
-                        <Check size={18} aria-hidden="true" />
-                        <span>{it}</span>
-                      </li>
+                      <li key={it}>{it}</li>
                     ))}
                   </ul>
                 </div>
@@ -168,7 +150,7 @@ export function Se7enPage() {
         </div>
       </section>
 
-      <CaseCta preset={{ type: 'web' }} next="jfood" />
+      <CaseCta preset={{ type: 'web' }} next="jfood" cta={s.want} />
     </>
   )
 }

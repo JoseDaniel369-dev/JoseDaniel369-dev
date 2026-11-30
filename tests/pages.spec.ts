@@ -184,19 +184,27 @@ test.describe('Conversión: de cada servicio al formulario', () => {
     await stubGithub(page)
     await page.goto('/proyectos/jfood/')
     await ready(page)
-    await page.locator('.casecta').getByRole('link', { name: 'Hablemos de tu proyecto' }).click()
+    await page.locator('.casecta').getByRole('link', { name: 'Quiero una app así' }).click()
     await expect(page).toHaveURL(/\/\?tipo=software#contacto$/)
     await ready(page)
     await expect(page.getByRole('radio', { name: 'Software a medida' })).toBeChecked()
   })
 
-  test('«¿Por qué una web?»: seis motivos, dudas típicas y CTAs que funcionan', async ({ page }) => {
+  test('el FAQ trae las 8 preguntas, incluidas las dudas típicas de quien aún no tiene web', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    const faq = page.locator('#faq')
+    await expect(faq.locator('details')).toHaveCount(8)
+    await expect(faq.getByText('Ya tengo Instagram, ¿necesito una web?')).toBeVisible()
+    await expect(faq.getByText(/Mi negocio lleva años abierto/)).toBeVisible()
+  })
+
+  test('«¿Por qué una web?»: seis motivos y CTAs que funcionan', async ({ page }) => {
     await page.goto('/')
     await ready(page)
     const why = page.locator('#por-que-una-web')
     await expect(why.getByRole('heading', { level: 2 })).toContainText('Tus clientes ya te están buscando')
     await expect(why.locator('.why__item')).toHaveCount(6)
-    await expect(why.locator('.why__objections dt')).toHaveCount(4)
     // «Quiero mi web» deja el formulario preparado con «Web corporativa».
     await why.getByRole('link', { name: /Quiero mi web/ }).click()
     await expect(page).toHaveURL(/#contacto$/)

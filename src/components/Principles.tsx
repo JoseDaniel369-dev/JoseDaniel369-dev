@@ -5,7 +5,7 @@ import { Avatar } from './Avatar'
 import { SectionHead } from './SectionHead'
 import './Principles.css'
 
-/** Sobre mí: quién soy y cómo trabajo, con tarjetas tipo notificación que se apilan con el scroll (sticky, sin JS). */
+/** Sobre mí: quién soy, a la izquierda, y cómo trabajo, a la derecha, en una lista sencilla. */
 export function Principles() {
   const { t } = useI18n()
   const a = t.about
@@ -14,7 +14,7 @@ export function Principles() {
     <section className="section" id="sobre-mi" aria-labelledby="about-title">
       <div className="wrap approach">
         <div className="approach__head">
-          <SectionHead n={6} eyebrow={a.eyebrow} title={a.title} lead={a.lead} id="about-title" />
+          <SectionHead eyebrow={a.eyebrow} title={a.title} lead={a.lead} id="about-title" />
           <div className="about">
             <Avatar alt={t.hero.photoAlt} size={88} />
             <p>{a.bio}</p>
@@ -26,17 +26,14 @@ export function Principles() {
             )}
           </div>
         </div>
-        <ol className="notifs">
-          {a.items.map((it, i) => (
-            <li className="notif" key={it.t} style={{ ['--i' as string]: i }}>
-              <div className="notif__card card">
-                <span className="notif__app">{it.app}</span>
-                <h3>{it.t}</h3>
-                <p>{it.d}</p>
-              </div>
+        <ul className="principles">
+          {a.items.map((it) => (
+            <li key={it.t}>
+              <h3>{it.t}</h3>
+              <p>{it.d}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   )

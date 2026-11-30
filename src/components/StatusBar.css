@@ -5,26 +5,9 @@
 }
 
 .bar__main {
-  background: color-mix(in srgb, var(--cloud) 80%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  background: var(--cloud);
   border-bottom: 1px solid var(--line);
-}
-
-/* Progreso de lectura: una línea que se llena con el scroll. */
-.bar__progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 3px;
-  background: var(--accent);
-  transform-origin: left;
   transition: background-color 0.4s ease;
-}
-
-.bar__main {
-  position: relative;
 }
 
 .bar__inner {
@@ -32,12 +15,6 @@
   align-items: center;
   gap: 1rem;
   height: var(--bar-h);
-}
-
-.bar__time {
-  min-width: 3rem;
-  font-weight: 700;
-  font-size: 0.95rem;
 }
 
 .bar__logo {
@@ -58,7 +35,7 @@
 .bar__links {
   display: none;
   gap: 0.25rem;
-  margin-left: 1rem;
+  margin-left: auto;
 }
 
 .bar__links a {
@@ -84,12 +61,14 @@
   margin-left: auto;
 }
 
-.bar__signal {
-  display: none;
-  align-items: center;
-  gap: 0.4rem;
-  margin-right: 0.4rem;
-  color: var(--muted);
+@media (min-width: 960px) {
+  .bar__links {
+    display: flex;
+  }
+
+  .bar__right {
+    margin-left: 0.5rem;
+  }
 }
 
 .icon-btn {
@@ -119,24 +98,24 @@ a.icon-btn {
   font-size: 0.85rem;
 }
 
-.bar__menu {
-  display: inline-grid;
-}
-
+/* Va después de .icon-btn (que fija display) para poder ocultar el botón del menú en pantallas anchas. */
 @media (min-width: 960px) {
-  .bar__links {
-    display: flex;
-  }
   .bar__menu {
     display: none;
   }
 }
 
-/* Con cinco enlaces, el indicador de señal solo cabe en pantallas anchas. */
-@media (min-width: 1100px) {
-  .bar__signal {
-    display: inline-flex;
-  }
+/* «Pedir presupuesto» siempre a la vista como llamada a la acción. */
+.bar__links a.bar__cta {
+  margin-left: 0.4rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bar__links a.bar__cta:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  filter: brightness(0.92);
 }
 
 .sheet {
@@ -166,12 +145,20 @@ a.icon-btn {
   background: var(--accent-soft);
 }
 
+.sheet a.sheet__cta {
+  margin-top: 0.3rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: center;
+}
+
 @media (min-width: 960px) {
   .sheet {
     display: none;
   }
 }
 
+/* Aviso de modo avión: la web sigue funcionando y el interruptor permite volver a conectarla. */
 .banner {
   overflow: hidden;
   background: var(--accent);
@@ -180,58 +167,35 @@ a.icon-btn {
   font-size: 0.92rem;
 }
 
+.banner__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
 .banner p {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding-top: 0.45rem;
-  padding-bottom: 0.45rem;
 }
 
-/* «Contacto» siempre a la vista como llamada a la acción. */
-.bar__links a.bar__cta {
-  margin-left: 0.4rem;
-  background: var(--accent);
-  color: var(--accent-ink);
+.banner__switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.bar__links a.bar__cta:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
-  filter: brightness(1.08);
+/* El interruptor activado tiene el mismo color que el aviso: un borde oscuro lo separa del fondo. */
+.banner .plane-switch[aria-checked='true'] {
+  border-color: var(--accent-ink);
 }
 
-.sheet a.sheet__cta {
-  margin-top: 0.3rem;
-  background: var(--accent);
-  color: var(--accent-ink);
-  text-align: center;
-}
-
-/* Botón de búsqueda (abre la paleta de comandos): solo en pantallas con sitio para él. */
-.bar__search {
-  display: none;
-  gap: 0.45rem;
-  border-radius: var(--r-pill);
-  font-weight: 600;
-  font-size: 0.82rem;
-}
-
-.bar__search kbd {
-  font-family: inherit;
-  color: var(--muted);
-}
-
-@media (min-width: 640px) {
-  .bar__search {
-    display: inline-flex;
-    align-items: center;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1239px) {
-  /* En anchos intermedios solo el icono, para no apretar la barra. */
-  .bar__search kbd {
+@media (max-width: 559px) {
+  .banner__switch > span {
     display: none;
   }
 }

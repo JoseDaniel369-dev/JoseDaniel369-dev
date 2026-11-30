@@ -1,23 +1,5 @@
 .hero {
-  position: relative;
-  isolation: isolate;
   padding: clamp(1.2rem, 3vw, 2.2rem) 0 clamp(3rem, 7vw, 5.5rem);
-  /* Un solo brillo de acento: da profundidad sin competir con el titular. */
-  background: radial-gradient(52rem 34rem at 88% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
-  transition: background 0.5s ease;
-}
-
-/* Rejilla de puntos que se desvanece: da textura sin competir con el titular. */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 18%, transparent) 1px, transparent 1.3px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(75% 65% at 72% 28%, #000, transparent 78%);
-  mask-image: radial-gradient(75% 65% at 72% 28%, #000, transparent 78%);
-  pointer-events: none;
 }
 
 .hero__inner {
@@ -34,14 +16,13 @@
 
 .hero__id {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 0.75rem;
+  gap: 0.75rem;
 }
 
 .hero__id p {
   display: grid;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .hero__name {
@@ -56,71 +37,19 @@
   font-size: 0.92rem;
 }
 
-/* Disponibilidad: en verde con red; en ámbar en modo avión (cambia con el acento). */
-.hero__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-left: 0.4rem;
-  padding: 0.25rem 0.7rem;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--mint) 18%, transparent);
-  color: var(--mint-ink);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.hero__status i {
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--mint);
-}
-
-.hero__status.is-off {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-
-.hero__status.is-off i {
-  background: var(--accent);
-}
-
-/* En pantallas estrechas la pastilla baja a su propia línea. */
-@media (max-width: 560px) {
-  .hero__status {
-    margin-left: 0;
-  }
-}
-
 .hero__title {
   max-width: 21ch;
-  margin-top: 1.1rem;
+  margin-top: 1.4rem;
   font-weight: 800;
   font-stretch: 92%;
   font-size: clamp(2.3rem, 4.9vw, 3.7rem);
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -0.032em;
-}
-
-/* Máscara de la subida de palabras; el padding evita recortar los descendentes (g, p, y). */
-.word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-
-.word__in {
-  display: inline-block;
 }
 
 .hero__lead {
   max-width: 34rem;
-  margin-top: 1rem;
+  margin-top: 1.1rem;
   color: var(--muted);
   font-size: 1.15rem;
 }
@@ -129,21 +58,46 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-top: 1.4rem;
+  margin-top: 1.6rem;
 }
 
 .hero__response {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
   margin-top: 0.9rem;
   color: var(--muted);
   font-size: 0.92rem;
 }
 
-.hero__response svg {
-  flex: none;
+/* Trabajo publicado: dos enlaces de texto bajo un filete, sin pastillas. */
+.hero__proof {
+  max-width: 40rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero__proof p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.hero__proof ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.hero__proof a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.hero__proof a:hover {
   color: var(--accent-text);
+  text-decoration-color: currentColor;
 }
 
 .hero__phone {
@@ -187,58 +141,9 @@
   opacity: 0.5;
 }
 
-/* En pantallas estrechas las capturas están justo debajo, en Proyectos: no se repiten. */
-@media (max-width: 899px) {
+/* Por debajo de las dos columnas el teléfono se oculta: las capturas están justo debajo, en Proyectos. */
+@media (max-width: 959px) {
   .hero__phone {
     display: none;
   }
-}
-
-/* Entrada con CSS puro: no espera a JS y no retrasa el LCP. El total no pasa de ~0,9 s. */
-.rise {
-  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
-}
-
-.word__in {
-  animation: word-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(60ms + var(--i, 0) * 35ms);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes word-up {
-  from {
-    transform: translateY(110%);
-  }
-}
-
-/* Tira de pruebas: visible también en móvil, donde el teléfono se oculta. */
-.hero__proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 1.4rem;
-}
-
-.hero__proof a {
-  display: inline-block;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.hero__proof a:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
 }

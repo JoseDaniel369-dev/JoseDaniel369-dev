@@ -27,7 +27,7 @@ export function LivePanel() {
   const hasData = at !== null
 
   return (
-    <section ref={ref} className="live card spot" aria-label={p.liveTitle}>
+    <section ref={ref} className="live card" aria-label={p.liveTitle}>
       <header className="live__head">
         <h2>{p.liveTitle}</h2>
         {hasData && (

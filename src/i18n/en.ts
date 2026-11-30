@@ -47,8 +47,6 @@ export const en: Dict = {
     lang: 'Cambiar idioma a español',
     langShort: 'ES',
     airplane: 'Airplane mode',
-    connected: 'Connected',
-    disconnected: 'Offline',
     offlineBanner: 'You are offline. This site keeps working.',
   },
   nav: {
@@ -62,7 +60,6 @@ export const en: Dict = {
     quote: 'Get a quote',
   },
   hero: {
-    available: 'Available for new projects',
     place: 'Málaga, Spain · remote',
     title: 'Custom websites, apps and automation, working directly with the person who builds them.',
     name: 'Jose Daniel García León',
@@ -71,14 +68,11 @@ export const en: Dict = {
     ctaTalk: "Let's talk about your project",
     ctaProjects: 'See projects',
     response: 'Reply within 24 working hours · No-obligation initial assessment',
-    proofLabel: 'Proof',
+    proofLabel: 'Published work',
     proof: [
-      { label: 'Real site: Se7en Antequera', page: 'se7en' as const },
-      { label: 'Mobile Lighthouse 96 · 100 · 100', page: 'se7en' as const },
-      { label: 'JfooD: open-source app', page: 'jfood' as const },
+      { label: 'Se7en Antequera: a client’s website, 96 out of 100 for mobile speed', page: 'se7en' as const },
+      { label: 'JfooD: my own open-source app', page: 'jfood' as const },
     ],
-    online: 'Online',
-    offline: 'Offline',
     photoAlt: 'Photo of Jose Daniel',
     screensLabel: 'Choose the phone mockup',
     screenJfood: 'JfooD',
@@ -87,7 +81,6 @@ export const en: Dict = {
     captionReal: "Real screenshot of a client's website",
     captionMock: 'Illustrative mockup of my app',
   },
-  marquee: { label: 'Technologies I work with' },
   why: {
     eyebrow: 'Why a website',
     title: 'Your customers are already looking for you. What do they find?',
@@ -127,33 +120,14 @@ export const en: Dict = {
       {
         id: 'measure',
         t: 'You know what works',
-        d: 'With simple, cookie-free analytics you see how many people visit, where from and what they look for. You decide with data, not by guesswork.',
+        d: 'With simple, cookie-free analytics you see how many people visit, where from and what they look for, and you decide based on that data.',
         example: 'You know whether more customers come from Google, Instagram or word of mouth.',
       },
     ],
     seeCase: 'See the case',
-    objectionsTitle: 'What people often tell me',
-    objections: [
-      {
-        q: '“I already have Instagram.”',
-        a: 'Great, keep it. Instagram attracts; the website convinces and converts. Put the link in your bio and they work together.',
-      },
-      {
-        q: '“My business has been here forever, people know me.”',
-        a: 'The regulars do. But new neighbours, tourists and young people look you up on their phone before they walk in.',
-      },
-      {
-        q: '“A website is expensive.”',
-        a: 'You do not need a huge website. A clear page with the essentials already works for you. I will tell you honestly what you need and what you can skip.',
-      },
-      {
-        q: '“I do not have time to maintain it.”',
-        a: 'You do not have to. I can take care of the changes and updates so your website is always up to date.',
-      },
-    ],
     cta: {
       title: 'Does your business still have no website, or does the one it has bring no customers?',
-      text: 'Tell me what you do and I will tell you, with no commitment, what I would do in your place.',
+      text: 'Tell me what you do and I will tell you what I would do in your place.',
       primary: 'I want my website',
       secondary: 'See a real example',
     },
@@ -179,7 +153,7 @@ export const en: Dict = {
           'Custom corporate website or landing page, designed mobile-first',
           'Technical and local SEO: titles, structured data, sitemap and speed',
           'Google Search Console set-up and Google Business Profile',
-          'A contact form that really works, and cookie-free analytics',
+          'A contact form that lands in your inbox, and cookie-free analytics',
           'Delivered with the code and the access, so the site is yours',
         ],
         proof: { label: 'Se7en Antequera', page: 'se7en' as const },
@@ -269,9 +243,6 @@ export const en: Dict = {
     badges: { client: 'Client', own: 'Personal project', oss: 'Open source', preview: 'Preview version' },
     shotAlt: 'Real screenshot of the Se7en Antequera website home page on a computer',
     mockLabel: 'Illustrative mockup of the JfooD app on a phone',
-    nextTitle: 'Is the next one yours?',
-    nextText: 'Tell me what you need and I will tell you how I would approach it.',
-    nextCta: "Let's talk about your project",
     items: {
       se7en: {
         name: 'Se7en Antequera',
@@ -286,7 +257,7 @@ export const en: Dict = {
         kind: 'Android app',
         summary:
           'A free, offline-first nutrition tracker. No ads, no subscription and no account, with AI food recognition.',
-        goal: 'A nutrition app that works offline, with no accounts, and with AI as a help rather than a requirement.',
+        goal: 'A nutrition app that works offline and without accounts, and that uses AI as an optional help.',
         role: 'Everything: design, app, API, database and release.',
       },
       portfolio: {
@@ -335,33 +306,24 @@ export const en: Dict = {
   about: {
     eyebrow: 'About me',
     title: 'Who is on the other side',
-    lead: 'You work with me, not with a sales team.',
-    bio: 'I am Jose Daniel, an independent developer from Málaga. I take care of your project from start to finish, from the first conversation to delivery, with no middlemen between what you need and the person who builds it. I care about technology and well-made products: fast websites, apps that work without a network, and automation that really saves time.',
+    lead: 'You talk to the person who builds your project.',
+    bio: 'I am Jose Daniel, an independent developer from Málaga. I take care of your project from start to finish, from the first conversation to delivery, with no middlemen between what you need and the person who builds it. I care about technology and well-made products: fast websites, apps that work without a network, and automation that saves time.',
     items: [
       {
-        app: 'Direct',
         t: 'Direct contact',
-        d: 'You talk to me from start to finish. No salespeople or middlemen, and no need to translate what you need.',
+        d: 'You talk to me from start to finish, with no salespeople or middlemen and no need to translate what you need.',
       },
       {
-        app: 'Clear',
         t: 'Clear communication',
         d: 'I explain decisions without jargon and tell you about progress, and about any change of scope, before it happens.',
       },
       {
-        app: 'Tailored',
         t: 'Tailor-made solutions',
-        d: 'I start from your case, not from a template. I choose the tool after understanding the problem, not before.',
+        d: 'I first understand your case and then pick the tool that fits it best.',
       },
       {
-        app: 'Detail',
         t: 'Invested in the result',
         d: 'I test on mobile and desktop, measure speed and accessibility, and document what I deliver.',
-      },
-      {
-        app: 'AI',
-        t: 'AI helps, the person decides',
-        d: 'I use AI where it adds value and always with a review step before saving. Keys stay on the server.',
       },
     ],
   },
@@ -370,8 +332,6 @@ export const en: Dict = {
     caseStudyChip: 'Case study · Client',
     tagline: 'The website of a martial arts center in Antequera, and its marketing.',
     body: 'I designed and built the Se7en website, and I run its web marketing: showing up on Google, keeping its Maps profile up to date, and letting visitors book their free first class in one tap.',
-    statusPreview: 'Preview version online',
-    statusLive: 'Online',
     visit: 'Visit the site',
     visitOffline: 'You need a connection to open it',
     want: 'I want a site like this',
@@ -384,9 +344,11 @@ export const en: Dict = {
       horariosDesktop: 'Se7en schedule page with a discipline filter and a weekly calendar',
       claseDesktop: 'Page to book the first free class at Se7en, with a form and WhatsApp contact',
     },
-    facts: { type: 'Type', role: 'My role', stack: 'Technologies' },
+    facts: { type: 'Type', role: 'My role', status: 'Status', stack: 'Technologies' },
     typeValue: 'Client · Business website',
     roleValue: 'Design, development, SEO and launch',
+    statusValue: 'Published',
+    statusPreviewValue: 'Preview version',
     numbersLabel: 'Se7en in numbers',
     lighthouseTitle: 'Lighthouse on mobile',
     lighthouseNote: 'Lab-measured on the published website, on the home page.',
@@ -465,7 +427,7 @@ export const en: Dict = {
   },
   numbers: {
     label: 'JfooD in numbers',
-    freeTitle: 'Actually free',
+    freeTitle: 'Free',
     ads: 'ads',
     accounts: 'accounts',
     subs: 'subscriptions',
@@ -476,7 +438,8 @@ export const en: Dict = {
   project: {
     title: 'JfooD',
     caseStudyChip: 'Case study · Personal project',
-    tagline: 'The nutrition app for Android that is actually free.',
+    tagline: 'A nutrition app for Android that works without a connection.',
+    want: 'I want an app like this',
     body: 'JfooD keeps everything in a SQLite database on your phone: no account, no ads and no subscription. Only the AI food recognition needs the internet.',
     repo: 'View code',
     download: 'Download APK',
@@ -537,10 +500,6 @@ export const en: Dict = {
         t: 'Versioned backups',
         d: 'Backups are exported as JSON with a version number, so your data is not locked inside the app.',
       },
-      {
-        t: 'AI proposes, the person decides',
-        d: 'Nothing the AI suggests is saved until you review it. The app keeps working whole if there is no network.',
-      },
     ],
     valueTitle: 'What it shows for your company',
     value: [
@@ -587,7 +546,6 @@ export const en: Dict = {
   caseCta: {
     title: 'Need something similar?',
     text: 'Tell me your case and I will tell you how I would approach it. The first conversation commits you to nothing.',
-    cta: "Let's talk about your project",
     nextLabel: 'Next case study',
     all: 'All projects',
     crumbHome: 'Home',
@@ -639,7 +597,6 @@ export const en: Dict = {
     },
   },
   palette: {
-    trigger: 'Search',
     title: 'Search this site',
     placeholder: 'Search for a section or an action…',
     empty: 'Nothing matches your search.',
@@ -666,11 +623,19 @@ export const en: Dict = {
     items: [
       {
         q: 'How much does it cost?',
-        a: 'It depends on the scope: a landing page does not cost the same as a custom application. After a no-obligation first conversation I send you a written proposal with scope, timeline and price.',
+        a: 'It depends on the scope: a landing page does not cost the same as a custom application. You do not need a huge website, because a clear page with the essentials already works for you, and I will tell you what you need and what you can skip. After a first conversation I send you a written proposal with scope, timeline and price.',
       },
       {
         q: 'How long does it take?',
         a: 'A landing page or a corporate website usually takes a matter of weeks; a custom application depends on its size. In the proposal we agree on the timeline in phases.',
+      },
+      {
+        q: 'I already have Instagram. Do I need a website?',
+        a: 'Keep it. Instagram attracts people and the website is where they decide: it has your hours, your services and a button to get in touch. Put the link in your bio and they work together.',
+      },
+      {
+        q: 'My business has been open for years and people know me. Do I need one?',
+        a: 'Your regulars already know you. New neighbours, tourists and young people look you up on their phone before they walk in, and what they find decides whether they come.',
       },
       {
         q: 'Do you work with agencies or white-label?',
@@ -682,7 +647,7 @@ export const en: Dict = {
       },
       {
         q: 'What happens after delivery?',
-        a: 'I fix any bugs that show up after delivery and, if you want, I continue with maintenance: content changes, updates and improvements.',
+        a: 'I fix any bugs that show up after delivery. And if you would rather not look after the website yourself, I take care of the maintenance: content changes, updates and improvements.',
       },
       {
         q: 'Do you work remotely?',
@@ -693,14 +658,9 @@ export const en: Dict = {
   contact: {
     eyebrow: 'Contact',
     title: 'Tell me about your project',
-    statusOnline: 'online',
-    statusOffline: 'offline',
-    lead: 'Tell me what you need. I reply within 24 working hours and, if it is a fit, we set up a no-obligation first conversation.',
-    bubbles: [
-      "Hi, I'm Jose Daniel.",
-      'I build custom websites, apps and automation for companies and agencies.',
-      'Tell me about your project and I will reply within 24 working hours.',
-    ],
+    lead: 'Tell me what you need. I reply within 24 working hours and, if it is a fit, we set up a first conversation.',
+    formTitle: 'Send me a message',
+    outboxLabel: 'Status of your messages',
     intentLabel: 'What would you prefer?',
     intents: { quote: 'Get a quote', call: 'A first conversation' },
     typeLabel: 'What do you need?',
@@ -718,7 +678,7 @@ export const en: Dict = {
     companyLabel: 'Company (optional)',
     messageLabel: 'Your message',
     messagePlaceholder: 'Tell me what your project is about, who it is for and when you need it.',
-    send: 'Send',
+    send: 'Send message',
     empty: 'Write a message before sending.',
     emailInvalid: 'Enter a valid email so I can reply.',
     sending: 'Sending…',
@@ -752,7 +712,6 @@ export const en: Dict = {
     explore: 'Explore',
     follow: 'Contact',
     legal: 'Legal notice and privacy',
-    built: 'Built with React and Vite.',
     up: 'Back to top',
     nav: 'Footer links',
   },
@@ -820,7 +779,7 @@ export const en: Dict = {
     title: 'This page does not exist',
     text: 'The address you opened does not exist or has moved.',
     home: 'Go to the home page',
-    talk: "Let's talk about your project",
+    talk: 'Get a quote',
   },
   time: { unknown: 'No data' },
 }

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { AnimatePresence, m } from 'motion/react'
 import { AlertCircle, ArrowUpRight, CalendarCheck, Check, Clock, Copy, FileDown, Loader, Phone, Send } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
@@ -14,11 +13,10 @@ import {
   type ProjectType,
 } from '../lib/brief'
 import { hasForm, loadQueue, openMail, saveQueue, sendMessage, subjectFor, whatsappHref, type Outgoing } from '../lib/contact'
-import { Avatar } from './Avatar'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
 import { SectionHead } from './SectionHead'
 import { Toast } from './Toast'
-import './ContactChat.css'
+import './ContactForm.css'
 
 type Status = 'sent' | 'queued' | 'sending' | 'error'
 interface Msg extends Outgoing {
@@ -27,8 +25,8 @@ interface Msg extends Outgoing {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-/** Contacto: canales directos y un brief (tipo de proyecto, mensaje) con forma de conversación. */
-export function ContactChat() {
+/** Contacto: canales directos y un formulario de brief (tipo de proyecto y mensaje) con el estado de cada envío. */
+export function ContactForm() {
   const { t, href } = useI18n()
   const { offline } = useNetwork()
   const c = t.contact
@@ -43,7 +41,6 @@ export function ContactChat() {
   const [toast, setToast] = useState('')
   const toastTimer = useRef(0)
   const wasOffline = useRef(offline)
-  const thread = useRef<HTMLDivElement>(null)
   const honeypot = useRef<HTMLInputElement>(null)
   // Copia síncrona de los mensajes para los envíos (evita cierres con datos viejos).
   const msgsRef = useRef<Msg[]>([])
@@ -149,10 +146,6 @@ export function ContactChat() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [offline])
 
-  useEffect(() => {
-    thread.current?.scrollTo({ top: thread.current.scrollHeight, behavior: 'smooth' })
-  }, [msgs])
-
   function onSubmit(e: FormEvent) {
     e.preventDefault()
     const clean = text.trim()
@@ -203,7 +196,7 @@ export function ContactChat() {
     <section className="section" id="contacto" aria-labelledby="contact-title">
       <div className="wrap contact">
         <div className="contact__intro">
-          <SectionHead n={9} eyebrow={c.eyebrow} title={c.title} lead={offline ? c.offlineHint : c.lead} id="contact-title" />
+          <SectionHead eyebrow={c.eyebrow} title={c.title} lead={offline ? c.offlineHint : c.lead} id="contact-title" />
 
           <div className="contact__actions">
             <a className="btn btn--primary btn--lg" href={whatsappHref(c.whatsappText)} target="_blank" rel="noreferrer">
@@ -243,171 +236,133 @@ export function ContactChat() {
           </ul>
         </div>
 
-        <div className="chat card">
-          <header className="chat__head">
-            <Avatar alt={t.hero.photoAlt} size={44} />
+        <form className="cform card" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
+          <h3 className="cform__title" id="cform-title">
+            {c.formTitle}
+          </h3>
+
+          <fieldset className="seg">
+            <legend>{c.intentLabel}</legend>
             <div>
-              <p className="chat__name">Jose Daniel</p>
-              <p className={`chat__status${offline ? ' is-off' : ''}`}>
-                <i aria-hidden="true" />
-                {offline ? c.statusOffline : c.statusOnline}
-              </p>
-            </div>
-          </header>
-
-          <div className="chat__thread" ref={thread} aria-live="polite">
-            {c.bubbles.map((b) => (
-              <p className="bubble bubble--in" key={b}>
-                {b}
-              </p>
-            ))}
-            <AnimatePresence initial={false}>
-              {msgs.map((msg) => (
-                <m.div
-                  key={msg.id}
-                  className="bubble-wrap"
-                  initial={{ opacity: 0, y: 14, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                >
-                  <p className="bubble bubble--out">{msg.text}</p>
-                  {(msg.intent || msg.type) && (
-                    <span className="bubble__meta">{[msg.intent, msg.type].filter(Boolean).join(' · ')}</span>
-                  )}
-                  <span className={`bubble__state${msg.status === 'queued' ? ' is-queued' : ''}${msg.status === 'error' ? ' is-error' : ''}`}>
-                    {msg.status === 'queued' && (
-                      <>
-                        <Clock size={13} aria-hidden="true" /> {c.queued}
-                      </>
-                    )}
-                    {msg.status === 'sending' && (
-                      <>
-                        <Loader size={13} aria-hidden="true" /> {c.sending}
-                      </>
-                    )}
-                    {msg.status === 'sent' && (
-                      <>
-                        <Check size={13} aria-hidden="true" /> {c.sent}
-                      </>
-                    )}
-                    {msg.status === 'error' && (
-                      <>
-                        <AlertCircle size={13} aria-hidden="true" /> {c.failed} {c.failedHint}{' '}
-                        <button type="button" className="bubble__retry" onClick={() => void deliver([msg])}>
-                          {c.retry}
-                        </button>
-                      </>
-                    )}
-                  </span>
-                  {msg.status === 'sent' && (
-                    <m.p
-                      className="bubble bubble--in bubble--reply"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.5, duration: 0.3 }}
-                    >
-                      {hasForm ? c.reply : c.replyMail}
-                    </m.p>
-                  )}
-                </m.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          <form className="chat__form" onSubmit={onSubmit} noValidate>
-            <fieldset className="seg">
-              <legend className="sr-only">{c.intentLabel}</legend>
               {intents.map((i) => (
                 <label key={i} className="seg__opt">
                   <input type="radio" name="intent" value={i} checked={intent === i} onChange={() => setIntent(i)} />
                   <span>{c.intents[i]}</span>
                 </label>
               ))}
-            </fieldset>
-
-            <fieldset className="types">
-              <legend>{c.typeLabel}</legend>
-              <div>
-                {projectTypes.map((tp) => (
-                  <label key={tp} className="tchip">
-                    <input type="radio" name="type" value={tp} checked={type === tp} onChange={() => setType(tp)} />
-                    <span>{c.types[tp]}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <div className="chat__pair">
-              <label>
-                <span className="sr-only">{c.nameLabel}</span>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={c.nameLabel}
-                  autoComplete="name"
-                />
-              </label>
-              <label>
-                <span className="sr-only">{c.emailLabel}</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value)
-                    if (error === 'email') setError(null)
-                  }}
-                  placeholder={c.emailLabel}
-                  autoComplete="email"
-                  aria-invalid={error === 'email'}
-                  aria-describedby={error === 'email' ? 'chat-error' : undefined}
-                />
-              </label>
             </div>
-            <label>
-              <span className="sr-only">{c.companyLabel}</span>
+          </fieldset>
+
+          <fieldset className="types">
+            <legend>{c.typeLabel}</legend>
+            <div>
+              {projectTypes.map((tp) => (
+                <label key={tp} className="tchip">
+                  <input type="radio" name="type" value={tp} checked={type === tp} onChange={() => setType(tp)} />
+                  <span>{c.types[tp]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="cform__pair">
+            <label className="field">
+              <span>{c.nameLabel}</span>
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+            </label>
+            <label className="field">
+              <span>{c.emailLabel}</span>
               <input
-                type="text"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder={c.companyLabel}
-                autoComplete="organization"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  if (error === 'email') setError(null)
+                }}
+                autoComplete="email"
+                aria-invalid={error === 'email'}
+                aria-describedby={error === 'email' ? 'cform-error' : undefined}
               />
             </label>
-            {/* Campo trampa para bots: oculto a la vista y al teclado. */}
-            <input ref={honeypot} className="chat__hp" type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <div className="chat__row">
-              <label>
-                <span className="sr-only">{c.messageLabel}</span>
-                <textarea
-                  rows={3}
-                  value={text}
-                  onChange={(e) => {
-                    setText(e.target.value)
-                    if (error === 'empty') setError(null)
-                  }}
-                  placeholder={c.messagePlaceholder}
-                  aria-invalid={error === 'empty'}
-                  aria-describedby={error === 'empty' ? 'chat-error' : undefined}
-                />
-              </label>
-              <button type="submit" className="chat__send" aria-label={c.send}>
-                <Send size={20} aria-hidden="true" />
-              </button>
-            </div>
-            {error && (
-              <p className="chat__error" id="chat-error" role="alert">
-                {error === 'email' ? c.emailInvalid : c.empty}
-              </p>
-            )}
-            <details className="chat__privacy">
-              <summary>{c.privacyTitle}</summary>
-              <p>
-                {c.privacy} <a href={href('legal')}>{c.privacyMore}</a>.
-              </p>
-            </details>
-          </form>
-        </div>
+          </div>
+
+          <label className="field">
+            <span>{c.companyLabel}</span>
+            <input type="text" value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
+          </label>
+
+          {/* Campo trampa para bots: oculto a la vista y al teclado. */}
+          <input ref={honeypot} className="cform__hp" type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+          <label className="field">
+            <span>{c.messageLabel}</span>
+            <textarea
+              rows={5}
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value)
+                if (error === 'empty') setError(null)
+              }}
+              placeholder={c.messagePlaceholder}
+              aria-invalid={error === 'empty'}
+              aria-describedby={error === 'empty' ? 'cform-error' : undefined}
+            />
+          </label>
+
+          {error && (
+            <p className="cform__error" id="cform-error" role="alert">
+              {error === 'email' ? c.emailInvalid : c.empty}
+            </p>
+          )}
+
+          <button type="submit" className="btn btn--primary btn--lg cform__submit">
+            <Send size={18} aria-hidden="true" />
+            {c.send}
+          </button>
+
+          {/* Estado de cada mensaje: enviando, enviado, en cola (sin red) o con error y opción de reintentar. */}
+          <ul className="outbox" aria-live="polite" aria-label={c.outboxLabel}>
+            {msgs.map((msg) => (
+              <li className="outbox__item" key={msg.id}>
+                <p className="outbox__text">{msg.text}</p>
+                {(msg.intent || msg.type) && <span className="outbox__meta">{[msg.intent, msg.type].filter(Boolean).join(' · ')}</span>}
+                <p className={`outbox__state is-${msg.status}`}>
+                  {msg.status === 'queued' && (
+                    <>
+                      <Clock size={14} aria-hidden="true" /> {c.queued}
+                    </>
+                  )}
+                  {msg.status === 'sending' && (
+                    <>
+                      <Loader size={14} aria-hidden="true" /> {c.sending}
+                    </>
+                  )}
+                  {msg.status === 'sent' && (
+                    <>
+                      <Check size={14} aria-hidden="true" /> {c.sent}
+                    </>
+                  )}
+                  {msg.status === 'error' && (
+                    <>
+                      <AlertCircle size={14} aria-hidden="true" /> {c.failed} {c.failedHint}{' '}
+                      <button type="button" className="outbox__retry" onClick={() => void deliver([msg])}>
+                        {c.retry}
+                      </button>
+                    </>
+                  )}
+                </p>
+                {msg.status === 'sent' && <p className="outbox__reply">{hasForm ? c.reply : c.replyMail}</p>}
+              </li>
+            ))}
+          </ul>
+
+          <details className="cform__privacy">
+            <summary>{c.privacyTitle}</summary>
+            <p>
+              {c.privacy} <a href={href('legal')}>{c.privacyMore}</a>.
+            </p>
+          </details>
+        </form>
       </div>
       <Toast message={toast} />
     </section>

@@ -4,16 +4,6 @@
   margin-top: clamp(2rem, 5vw, 3rem);
 }
 
-@media (min-width: 900px) {
-  .projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* Los destacados ocupan la fila entera; el portfolio y la invitación comparten la última. */
-  .project--featured {
-    grid-column: 1 / -1;
-  }
-}
-
 .project {
   display: flex;
 }
@@ -86,14 +76,15 @@
 
 .project__scores li {
   padding: 0.15rem 0.7rem;
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--mint) 18%, transparent);
-  color: var(--mint-ink);
+  color: var(--muted);
   font-size: 0.82rem;
   font-weight: 600;
 }
 
 .project__scores b {
+  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 800;
 }
@@ -112,24 +103,21 @@
   gap: 0.4rem;
 }
 
-.chip--solid {
+/* Con `.chip` delante: tokens.css se carga después y, con la misma especificidad, pisaría estas variantes. */
+.chip.chip--solid {
   background: var(--ink);
   color: var(--cloud);
 }
 
-.chip--outline {
+.chip.chip--outline {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
 }
 
-.chip--amber {
+.chip.chip--amber {
   background: color-mix(in srgb, var(--amber) 22%, transparent);
-  color: #8a5100;
-}
-
-:root[data-theme='dark'] .chip--amber {
-  color: #ffb340;
+  color: var(--warn-text);
 }
 
 .project__text h3 {
@@ -159,12 +147,19 @@
   border-top: 1px solid var(--line);
 }
 
+/* El portfolio ocupa la fila entera: sus datos van en dos columnas y la ficha no se estira. */
+@media (min-width: 760px) {
+  .project:not(.project--featured) .project__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    gap: 2rem;
+  }
+}
+
 .project__facts dt {
   color: var(--accent-text);
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .project__facts dd {
@@ -193,28 +188,4 @@
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 0.5rem;
-}
-
-/* Última fila: invitación a que el siguiente proyecto sea el del visitante. */
-.project__card--next {
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0.8rem;
-  padding: clamp(1.4rem, 3vw, 2rem);
-  border: 2px dashed var(--line);
-  border-radius: var(--r-card);
-}
-
-.project__card--next h3 {
-  font-size: 1.7rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.project__card--next p {
-  color: var(--muted);
-}
-
-.project__card--next .btn {
-  margin-top: 0.4rem;
 }
