@@ -15,7 +15,7 @@ export function WhyWeb() {
 
         <ul className="why">
           {w.items.map((it) => (
-            <li key={it.id} className="why__item">
+            <li key={it.id} className="why__item reveal">
               <h3>{it.t}</h3>
               <p>{it.d}</p>
               <p className="why__example">
@@ -32,7 +32,7 @@ export function WhyWeb() {
           ))}
         </ul>
 
-        <div className="why__cta">
+        <div className="why__cta reveal">
           <div>
             <h3>{w.cta.title}</h3>
             <p>{w.cta.text}</p>

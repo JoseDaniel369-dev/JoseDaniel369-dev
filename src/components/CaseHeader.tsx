@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react'
 import { useI18n } from '../i18n/I18nContext'
+import { caseTitleVT } from '../lib/viewTransition'
+import type { IndexablePage } from '../routes'
 import { SectionHead } from './SectionHead'
 import './Case.css'
 
 interface Props {
+  /** Caso de estudio al que pertenece: da nombre a la transición del título entre páginas. */
+  project: Extract<IndexablePage, 'se7en' | 'jfood'>
   id: string
   chip: string
   title: string
@@ -17,7 +21,7 @@ interface Props {
 }
 
 /** Cabecera común de los casos de estudio: migas, título, ficha del proyecto y enlaces. */
-export function CaseHeader({ id, chip, title, tagline, body, facts, actions, note }: Props) {
+export function CaseHeader({ project, id, chip, title, tagline, body, facts, actions, note }: Props) {
   const { t, href, sec } = useI18n()
 
   return (
@@ -34,7 +38,7 @@ export function CaseHeader({ id, chip, title, tagline, body, facts, actions, not
         </ol>
       </nav>
 
-      <SectionHead as="h1" eyebrow={chip} title={title} lead={tagline} id={id} />
+      <SectionHead as="h1" eyebrow={chip} title={title} lead={tagline} id={id} titleStyle={caseTitleVT(project)} />
 
       <p className="case__body">{body}</p>
 

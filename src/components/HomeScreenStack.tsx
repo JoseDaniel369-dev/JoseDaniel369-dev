@@ -48,7 +48,7 @@ export function HomeScreenStack() {
       <div className="wrap">
         <SectionHead eyebrow={s.eyebrow} title={s.title} lead={s.lead} id="stack-title" />
 
-        <div className="home">
+        <div className="home reveal">
           <div className="home__screen" role="group" aria-label={s.homeLabel}>
             <m.div
               className="home__pages"

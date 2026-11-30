@@ -161,6 +161,26 @@ actualizados.
   «Activar el modo avión») o con la demostración del caso de JfooD; mientras está activo, el aviso bajo la barra lleva un
   interruptor para volver a conectar. Las pruebas esperan a `html[data-hydrated]` (lo pone `App.tsx`), ya no a la hora de
   la barra.
+- **Movimiento (todo en CSS, sin JavaScript de animación):** vive en `tokens.css` (sección «Movimiento»), `Process.css` y
+  `Faq.css`, y solo existe con `prefers-reduced-motion: no-preference` y en navegadores que lo soportan; sin soporte la
+  web se ve estática y completa. Qué hay:
+  - **`.reveal`:** el elemento aparece al llegar a él al hacer scroll (línea de tiempo `view()`). `SectionHead` se la pone a
+    las cabeceras `h2`; para otros bloques, añade la clase. **No la pongas** en el hero, en el `h1`/cabecera de un caso ni en
+    la galería de Se7en (`priority`): pueden ser el LCP y no deben arrancar transparentes.
+  - **Transición entre páginas:** `@view-transition` (entre documentos) con un fundido corto; la barra (`.bar`) se queda
+    fija y el título de cada caso viaja de la tarjeta de la portada al `h1` y entre los dos casos (`caseTitleVT` en
+    `src/lib/viewTransition.ts`). **Cada `view-transition-name` debe ser único en su página**: si se repite, el navegador
+    cancela la transición sin avisar (lo vigila `tests/motion.spec.ts`).
+  - **Proceso:** el hilo se rellena y los números se «encienden» al avanzar. **FAQ:** `::details-content` despliega la
+    respuesta.
+  - **Pruebas:** `tests/motion.spec.ts` anula «reducir movimiento» (las demás lo mantienen para medir el estado final). No
+    uses `page.route`/`stubGithub` en las pruebas que comprueban transiciones: con la interceptación de Playwright, Chrome
+    las omite. Con `reducedMotion: 'no-preference'` el `html` tiene `scroll-behavior: smooth`: en las pruebas, scroll con
+    `behavior: 'instant'`.
+  - **Pendiente conocido (anterior a este cambio):** con scroll suave, los enlaces a anclas de la portada (p. ej. «Preguntas»)
+    pueden pasarse de largo en escritorio ancho (≈1440 px), porque las alturas estimadas de `content-visibility` en
+    `tokens.css` son mayores que las reales y el destino se mueve durante el desplazamiento. Habría que volver a medirlas
+    para anchos ≥ 1300 px.
 - **Formulario:** `src/components/ContactForm.tsx` y `src/lib/contact.ts` (envío) / `src/lib/brief.ts` (tipos,
   intenciones y presupuestos). Los botones de «Pedir presupuesto» usan `QuoteLink` para dejarlo preparado.
 - **Imágenes (scripts puntuales, no forman parte del build):** `node scripts/capture-se7en.mjs` (capturas de Se7en, WebP)

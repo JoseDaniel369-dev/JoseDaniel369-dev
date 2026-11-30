@@ -52,3 +52,25 @@
   padding: 0 1.3rem 1.2rem;
   color: var(--muted);
 }
+
+/* La respuesta se despliega en lugar de aparecer de golpe. Sigue siendo un <details> nativo (legible sin JavaScript);
+   en navegadores sin `::details-content` se abre al instante, como siempre. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) {
+    .faq__list {
+      interpolate-size: allow-keywords;
+    }
+
+    .faq__item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size 0.28s ease, opacity 0.28s ease, content-visibility 0.28s allow-discrete;
+    }
+
+    .faq__item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import type { BriefPreset } from '../lib/brief'
+import { caseTitleVT } from '../lib/viewTransition'
 import type { IndexablePage } from '../routes'
 import { QuoteLink } from './QuoteLink'
 import './Case.css'
@@ -22,7 +23,7 @@ export function CaseCta({ preset, next, cta }: Props) {
   return (
     <section className="section casecta" aria-labelledby="casecta-title">
       <div className="wrap">
-        <div className="casecta__card">
+        <div className="casecta__card reveal">
           <h2 id="casecta-title">{c.title}</h2>
           <p>{c.text}</p>
           <div className="casecta__btns">
@@ -37,7 +38,7 @@ export function CaseCta({ preset, next, cta }: Props) {
 
         <a className="casecta__next" href={href(next)}>
           <span>{c.nextLabel}</span>
-          <strong>{t.projects.items[next].name}</strong>
+          <strong style={caseTitleVT(next)}>{t.projects.items[next].name}</strong>
           <ArrowRight size={20} aria-hidden="true" />
         </a>
       </div>

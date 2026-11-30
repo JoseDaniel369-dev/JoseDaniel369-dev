@@ -12,7 +12,7 @@ export function Faq() {
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq">
         <SectionHead eyebrow={f.eyebrow} title={f.title} id="faq-title" />
-        <div className="faq__list">
+        <div className="faq__list reveal">
           {f.items.map((it) => (
             <details key={it.q} className="faq__item card">
               <summary>

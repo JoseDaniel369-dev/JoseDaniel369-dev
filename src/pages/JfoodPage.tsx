@@ -24,6 +24,7 @@ export function JfoodPage() {
       <section className="section case" id="jfood" aria-labelledby="project-title">
         <div className="wrap">
           <CaseHeader
+            project="jfood"
             id="project-title"
             chip={p.caseStudyChip}
             title={p.title}
@@ -73,7 +74,7 @@ export function JfoodPage() {
             <p className="cs__lead">{p.decisionsLead}</p>
             <ul className="cs__grid">
               {p.decisions.map((d) => (
-                <li key={d.t} className="card">
+                <li key={d.t} className="card reveal">
                   <h3>{d.t}</h3>
                   <p>{d.d}</p>
                 </li>

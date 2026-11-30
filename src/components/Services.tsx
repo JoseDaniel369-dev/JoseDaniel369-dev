@@ -16,7 +16,7 @@ export function Services() {
         <ul className="services">
           {s.items.map((it) => (
             <li key={it.id}>
-              <article className="service card">
+              <article className="service card reveal">
                 <h3>{it.t}</h3>
 
                 <dl className="service__facts">
@@ -52,7 +52,7 @@ export function Services() {
         </ul>
 
         <div className="extras">
-          <article className="extra card">
+          <article className="extra card reveal">
             <div>
               <h3>{s.maintenance.t}</h3>
               <p>{s.maintenance.d}</p>
@@ -62,7 +62,7 @@ export function Services() {
             </QuoteLink>
           </article>
 
-          <article className="assess">
+          <article className="assess reveal">
             <h3>{s.assessment.t}</h3>
             <p>{s.assessment.d}</p>
             <ul>

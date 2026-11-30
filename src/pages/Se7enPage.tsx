@@ -26,6 +26,7 @@ export function Se7enPage() {
       <section className="section case" id="se7en" aria-labelledby="se7en-title">
         <div className="wrap">
           <CaseHeader
+            project="se7en"
             id="se7en-title"
             chip={s.caseStudyChip}
             title={s.title}
@@ -102,7 +103,7 @@ export function Se7enPage() {
             <p className="cs__lead">{s.challenge}</p>
             <ul className="cs__grid cs__grid--2">
               {s.decisions.map((d) => (
-                <li key={d.t} className="card">
+                <li key={d.t} className="card reveal">
                   <h3>{d.t}</h3>
                   <p>{d.d}</p>
                 </li>
@@ -114,7 +115,7 @@ export function Se7enPage() {
             <h2 className="cs__h">{s.builtTitle}</h2>
             <ul className="cs__grid">
               {s.built.map((b) => (
-                <li key={b.id} className="card">
+                <li key={b.id} className="card reveal">
                   <h3>{b.t}</h3>
                   <p>{b.d}</p>
                 </li>
@@ -131,7 +132,7 @@ export function Se7enPage() {
 
           <div className="cs__block">
             <h2 className="cs__h">{s.marketingTitle}</h2>
-            <div className="s7__marketing card">
+            <div className="s7__marketing card reveal">
               {[
                 { title: s.marketingOnTitle, items: s.marketingOn },
                 { title: s.marketingOffTitle, items: s.marketingOff },

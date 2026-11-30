@@ -158,6 +158,64 @@ h4 {
   }
 }
 
+/* ───────── Movimiento ─────────
+   Todo el movimiento de la web vive en CSS y solo existe con «reducir movimiento» desactivado y en navegadores que
+   lo soportan. Sin soporte, o con la preferencia activa, no se aplica nada y la web es la estática de siempre:
+   ningún contenido empieza oculto. Solo se animan opacity y transform, que no mueven el resto de la página (CLS 0). */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Aparición al hacer scroll: la animación depende de la posición, no del tiempo. Por eso un salto a un ancla o una
+     búsqueda en la página nunca dejan nada a medio mostrar. El tramo es como mucho de 12 rem (un bloque alto no se
+     queda medio transparente) y, en bloques bajos, del 60 % de su altura. No se usa en el hero ni en la cabecera de
+     un caso: pueden ser el elemento más grande de la primera pantalla (LCP). */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(60%, 12rem);
+    }
+  }
+
+  /* Transición entre páginas (entre documentos): la portada, los casos y el aviso legal son HTML distinto, y el
+     navegador los une con un fundido corto. La barra superior se mantiene fija y los títulos de los casos viajan
+     de una página a otra (ver caseTitleVT). */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: 160ms ease-in both vt-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 260ms ease-out 60ms both vt-in;
+  }
+
+  .bar {
+    view-transition-name: site-bar;
+  }
+}
+
 /* ───────── Piezas comunes ───────── */
 .wrap {
   max-width: var(--maxw);

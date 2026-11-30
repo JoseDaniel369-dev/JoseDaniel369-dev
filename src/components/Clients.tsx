@@ -15,7 +15,7 @@ export function Clients() {
 
         <ul className="clients">
           {c.items.map((it) => (
-            <li key={it.t} className="client">
+            <li key={it.t} className="client reveal">
               <h3>{it.t}</h3>
               <p>{it.d}</p>
               <QuoteLink className="client__link" preset={{ type: it.type }}>

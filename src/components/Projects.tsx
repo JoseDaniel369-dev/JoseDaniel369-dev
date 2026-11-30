@@ -2,6 +2,7 @@ import { Download, Globe } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { profile } from '../data/profile'
 import { projects, type Project } from '../data/projects'
+import { caseTitleVT } from '../lib/viewTransition'
 import { BrowserFrame } from './BrowserFrame'
 import { GithubIcon } from './BrandIcons'
 import { Phone } from './Phone'
@@ -66,7 +67,7 @@ export function Projects() {
             const info = p.items[pr.id]
             return (
               <li key={pr.id} className={`project${pr.featured ? ' project--featured' : ''}${i % 2 ? ' project--flip' : ''}`}>
-                <article className="project__card card">
+                <article className="project__card card reveal">
                   {pr.featured && <Visual project={pr} />}
 
                   <div className="project__text">
@@ -79,7 +80,7 @@ export function Projects() {
                       {pr.preview && <span className="chip chip--amber">{p.badges.preview}</span>}
                     </div>
 
-                    <h3>{info.name}</h3>
+                    <h3 style={pr.casePage ? caseTitleVT(pr.casePage) : undefined}>{info.name}</h3>
                     <p className="project__summary">{info.summary}</p>
 
                     <dl className="project__facts">

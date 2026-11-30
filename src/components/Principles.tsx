@@ -28,7 +28,7 @@ export function Principles() {
         </div>
         <ul className="principles">
           {a.items.map((it) => (
-            <li key={it.t}>
+            <li key={it.t} className="reveal">
               <h3>{it.t}</h3>
               <p>{it.d}</p>
             </li>
