@@ -1,6 +1,6 @@
 # Pendiente de la web
 
-Estado a **26 de noviembre de 2026**. La web está publicada en
+Estado a **1 de diciembre de 2026** (rediseño «máximo impacto»). La web está publicada en
 <https://josedaniel369-dev.github.io/JoseDaniel369-dev/> (y `/en/` en inglés). Tras el rediseño comercial tiene
 **8 páginas indexables** (portada, caso de Se7en, caso de JfooD y aviso legal, cada una en ES y EN) y una 404.
 
@@ -42,6 +42,12 @@ Quedan en `src/i18n/es.ts` y `en.ts`. Si alguno no es verdad para ti, cámbialo 
   «¿Qué pasa después de la entrega?»), `project.tagline` («Una app de nutrición para Android que funciona sin
   conexión») y los botones de cierre de cada caso («Quiero una web así» / «Quiero una app así»). No cambió ningún dato
   ni compromiso.
+- [ ] **Textos nuevos del rediseño del 1 de diciembre** (todos salen de afirmaciones que ya estaban en la web, pero
+  confirma que los quieres): las **fichas del teléfono del hero** (`hero.chips`: «96 en velocidad móvil», «Reserva en un
+  toque», «Funciona sin conexión», «Sin cuenta ni anuncios», «IA con revisión humana», «Probado antes de usarlo»), la
+  **maqueta de automatización** (`hero.flow`: consulta recibida → la IA la clasifica → fila en la hoja → aviso por email;
+  es una maqueta ilustrativa, no un caso real), el selector **«Soy…»** de Clientes (`clients.pick`) y el titular gigante del
+  pie (`footer.giga`: «Hablemos.»).
 - [ ] **Valoración inicial de unos 30 minutos, sin compromiso, y propuesta por escrito con alcance, plazos y precio**
   (`services.assessment`, `faq`). Es la oferta gratuita de la web: confirma que quieres ofrecerla así.
 - [ ] **Entrega del código y los accesos** (`services.lead`, `services.items[].includes`, `faq`): «el código y la web son
@@ -161,26 +167,57 @@ actualizados.
   «Activar el modo avión») o con la demostración del caso de JfooD; mientras está activo, el aviso bajo la barra lleva un
   interruptor para volver a conectar. Las pruebas esperan a `html[data-hydrated]` (lo pone `App.tsx`), ya no a la hora de
   la barra.
-- **Movimiento (todo en CSS, sin JavaScript de animación):** vive en `tokens.css` (sección «Movimiento»), `Process.css` y
-  `Faq.css`, y solo existe con `prefers-reduced-motion: no-preference` y en navegadores que lo soportan; sin soporte la
-  web se ve estática y completa. Qué hay:
-  - **`.reveal`:** el elemento aparece al llegar a él al hacer scroll (línea de tiempo `view()`). `SectionHead` se la pone a
-    las cabeceras `h2`; para otros bloques, añade la clase. **No la pongas** en el hero, en el `h1`/cabecera de un caso ni en
-    la galería de Se7en (`priority`): pueden ser el LCP y no deben arrancar transparentes.
-  - **Transición entre páginas:** `@view-transition` (entre documentos) con un fundido corto; la barra (`.bar`) se queda
-    fija y el título de cada caso viaja de la tarjeta de la portada al `h1` y entre los dos casos (`caseTitleVT` en
-    `src/lib/viewTransition.ts`). **Cada `view-transition-name` debe ser único en su página**: si se repite, el navegador
-    cancela la transición sin avisar (lo vigila `tests/motion.spec.ts`).
-  - **Proceso:** el hilo se rellena y los números se «encienden» al avanzar. **FAQ:** `::details-content` despliega la
-    respuesta.
+- **Diseño y paleta (rediseño «máximo impacto» del 1 de diciembre):** «Málaga a pleno sol». Los colores viven en
+  `src/styles/tokens.css` (cal `--cal`, azul noche `--noche`, cobalto = información, bugambilla = acción, albero = realce) y
+  los nombres antiguos (`--cloud`, `--ink`, `--accent`…) siguen existiendo apuntando a ellos. `src/styles/fx.css` define las
+  **bandas** de color (`.band--noche|cobalto|albero|accion|tint`: pintan el fondo y recolocan las variables de sus hijos para
+  que el texto siga legible; `.bandvars--x` solo recoloca las variables, `.bg-noche` solo el fondo), el fondo animado
+  `.aurora`, la tipografía cinética y las cifras que cuentan. Contrastes comprobados con un script (todos ≥ 4,5:1);
+  en modo avión el cobalto y la acción pasan a ámbar. Los cambios de color de las pruebas de accesibilidad (axe) se
+  vigilan en `tests/site.spec.ts`.
+- **Movimiento:** casi todo es CSS y solo existe con `prefers-reduced-motion: no-preference` (y, lo que depende del scroll,
+  con soporte de `animation-timeline: view()`); sin eso la web se ve estática y completa. Qué hay y dónde vive:
+  - **Hero** (`Hero.tsx`/`Hero.css`): tres escenas en el teléfono (web de Se7en, app JfooD, maqueta de automatización
+    `Screen id="flow"`) sincronizadas con el titular (la palabra de la escena activa se ilumina; `hero.sceneWords` en los
+    textos). El «reloj» de la rotación es la barra de progreso de la pestaña activa: al terminar su animación CSS
+    (`onAnimationEnd`) pasa a la siguiente escena; el puntero encima la pausa y elegir una pestaña la detiene. En pantallas
+    de menos de 960 px el teléfono se oculta: con él, la captura (65 KB) competía con el CSS y las fuentes del primer
+    pintado y Lighthouse móvil bajaba de 91 a 89.
+  - **Cinta de tecnologías** (`Marquee.tsx`): dos filas en sentidos opuestos. Los trazos de los iconos se definen una vez
+    (`<defs>`, enlazados con `<use>`) para no duplicar decenas de KB en el HTML.
+  - **Tipografía cinética** (`Words.tsx`, `SectionHead.tsx`): cada palabra de un título lleva su máscara `.kw`; en los `h2`
+    sube ligada al scroll y en los `h1` al cargar (`.enter`). Solo transform: ningún texto empieza invisible.
+  - **Inclinación 3D e imán** (`src/lib/pointerFx.ts`, arrancado en `App.tsx`): un solo oyente que escribe `--rx/--ry` en
+    `[data-tilt]` y `--mx/--my` en `[data-magnetic]`. Solo con ratón; el CSS está en `fx.css` y `tokens.css`.
+  - **Por qué una web:** título fijo y motivos que se encienden al cruzar el centro (`WhyWeb.css`). **Servicios:** mini
+    demostraciones animadas (`ServiceDemos.tsx`). **Clientes:** selector «Soy…» (pestañas; los tres mensajes están siempre
+    en el HTML). **Proceso:** el hilo se rellena y los números se encienden.
+  - **Proyectos en pista horizontal fijada** (`Projects.tsx`/`Projects.css`): solo con ventana ≥ 1000 px de ancho y ≥ 700 px
+    de alto. La sección es alta, el contenido queda `sticky` y una animación `view()` mueve la pista de lado: la altura es
+    `--pin-h + --track-w - 100vw`, así que el scroll vertical y el horizontal van 1 a 1. Al enfocar con el teclado un enlace
+    de un panel fuera de pantalla, `followFocus` lleva la página a su posición. Si cambias el número de proyectos,
+    `--n` sale de `projects.length`; si cambias el ancho de panel, toca `--pw`. En otro caso queda el apilado.
+  - **Cifras que cuentan** (`Count.tsx`, `fx.css`): contador CSS (`@property --n` + `counter()`); el número real está siempre
+    en el HTML y el animado es decoración. Los anillos de Lighthouse usan `--k`.
+  - **Fondo animado** (`.aurora`): dos manchas con degradados radiales (sin filtros de desenfoque).
+  - **Transición entre páginas** (`@view-transition`) y **FAQ** (`::details-content`): como antes. **Cada
+    `view-transition-name` debe ser único en su página** o el navegador cancela la transición sin avisar (lo vigila
+    `tests/motion.spec.ts`).
+  - **`.reveal`** (aparición al hacer scroll) ya solo queda en unos pocos bloques; **no la pongas** en el hero ni en el
+    `h1`/cabecera de un caso (pueden ser el LCP).
   - **Pruebas:** `tests/motion.spec.ts` anula «reducir movimiento» (las demás lo mantienen para medir el estado final). No
     uses `page.route`/`stubGithub` en las pruebas que comprueban transiciones: con la interceptación de Playwright, Chrome
     las omite. Con `reducedMotion: 'no-preference'` el `html` tiene `scroll-behavior: smooth`: en las pruebas, scroll con
-    `behavior: 'instant'`.
-  - **Pendiente conocido (anterior a este cambio):** con scroll suave, los enlaces a anclas de la portada (p. ej. «Preguntas»)
-    pueden pasarse de largo en escritorio ancho (≈1440 px), porque las alturas estimadas de `content-visibility` en
-    `tokens.css` son mayores que las reales y el destino se mueve durante el desplazamiento. Habría que volver a medirlas
-    para anchos ≥ 1300 px.
+    `behavior: 'instant'`. El contador animado no se puede leer por `content` (devuelve `counter(cnt)`): se lee la propiedad
+    `--n` con `getComputedStyle`.
+  - **Rendimiento (Lighthouse móvil, 3 ejecuciones con el servidor de lhci, 1 de diciembre):** portada 90, 90 y 91 (la
+    versión anterior dio 91, 91 y 90), CLS 0, accesibilidad 100 en todas las páginas. Está en el límite del umbral (0,9): una
+    sola ejecución puede dar 89 y avisar (`numberOfRuns` es 1 en `lighthouserc.json`). Lo que más le costó fue el teléfono
+    del hero en móvil, la cinta (HTML) y el fondo animado; si baja, mira primero eso.
+  - **Alturas estimadas de `content-visibility`** (`tokens.css`): vueltas a medir el 1 de diciembre a 390, 768 y 1280 px de
+    ancho. La sección de proyectos en escritorio ya no usa estimación (siempre se pinta). Pendiente conocido (anterior): en
+    anchos ≥ 1300 px las estimaciones pueden quedarse algo cortas o largas y un enlace a un ancla con scroll suave puede
+    pasarse de largo; habría que añadir un corte propio para ese ancho.
 - **Formulario:** `src/components/ContactForm.tsx` y `src/lib/contact.ts` (envío) / `src/lib/brief.ts` (tipos,
   intenciones y presupuestos). Los botones de «Pedir presupuesto» usan `QuoteLink` para dejarlo preparado.
 - **Imágenes (scripts puntuales, no forman parte del build):** `node scripts/capture-se7en.mjs` (capturas de Se7en, WebP)

@@ -3,7 +3,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #0b1220;
+  background: #0f1035;
   box-shadow: var(--shadow);
 }
 
@@ -33,7 +33,7 @@
   padding: 0.2rem 0.8rem;
   overflow: hidden;
   border-radius: var(--r-pill);
-  background: #0b1220;
+  background: #0f1035;
   color: #9aa6bf;
   font-size: 0.75rem;
   text-overflow: ellipsis;

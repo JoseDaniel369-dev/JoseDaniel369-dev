@@ -1,8 +1,10 @@
+import type { CSSProperties } from 'react'
 import { m } from 'motion/react'
-import { CloudOff, Download, Upload } from 'lucide-react'
+import { CloudOff, Download, Inbox, Mail, Sheet, Sparkles, Upload } from 'lucide-react'
 import { useNetwork } from '../../context/NetworkContext'
+import { useI18n } from '../../i18n/I18nContext'
 
-export type ScreenId = 'diary' | 'ai' | 'scanner' | 'weight' | 'backup'
+export type ScreenId = 'diary' | 'ai' | 'scanner' | 'weight' | 'backup' | 'flow'
 
 // La interfaz real de JfooD está en español, así que la maqueta no se traduce.
 const MEALS = [
@@ -189,8 +191,37 @@ function Backup() {
   )
 }
 
+/** Maqueta de una automatización: una consulta entra, la IA la clasifica, se anota en una hoja y llega un aviso. */
+function Flow() {
+  const { t } = useI18n()
+  const f = t.hero.flow
+  const steps = [
+    { icon: Inbox, label: f.received },
+    { icon: Sparkles, label: f.sorted },
+    { icon: Sheet, label: f.row },
+    { icon: Mail, label: f.mail },
+  ]
+  return (
+    <div className="scr">
+      <p className="scr__h">{f.title}</p>
+      <ol className="flow">
+        {steps.map(({ icon: Icon, label }, i) => (
+          <li key={label} style={{ '--i': i } as CSSProperties}>
+            <span className="flow__dot">
+              <Icon size={15} aria-hidden="true" />
+            </span>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 export function Screen({ id }: { id: ScreenId }) {
   switch (id) {
+    case 'flow':
+      return <Flow />
     case 'diary':
       return <Diary />
     case 'ai':

@@ -8,7 +8,7 @@ export function Process() {
   const p = t.process
 
   return (
-    <section className="section" id="proceso" aria-labelledby="process-title">
+    <section className="section band--cobalto" id="proceso" aria-labelledby="process-title">
       <div className="wrap">
         <SectionHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} id="process-title" />
 

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { Words } from './Words'
 
 interface Props {
   eyebrow: string
@@ -13,14 +14,15 @@ interface Props {
 
 /**
  * Cabecera común de sección: etiqueta, título y entradilla. Da el mismo ritmo a todas las páginas.
- * Las cabeceras de sección (`h2`) aparecen al hacer scroll (`.reveal`); el `h1` no, porque puede ser el LCP.
+ * Las palabras de un título de sección (`h2`) suben una a una al hacer scroll; las del `h1` suben al cargar la
+ * página (fx.css, «Tipografía cinética»). Ninguna empieza con opacidad 0: el texto es el mismo desde el primer pintado.
  */
 export function SectionHead({ eyebrow, title, lead, id, as: Tag = 'h2', titleStyle }: Props) {
   return (
-    <header className={Tag === 'h1' ? 'shead' : 'shead reveal'}>
+    <header className={Tag === 'h1' ? 'shead enter' : 'shead shead--kinetic'}>
       <p className="eyebrow">{eyebrow}</p>
       <Tag id={id} className="section__title" style={titleStyle}>
-        {title}
+        {typeof title === 'string' ? <Words text={title} /> : title}
       </Tag>
       {lead && <p className="section__lead">{lead}</p>}
     </header>

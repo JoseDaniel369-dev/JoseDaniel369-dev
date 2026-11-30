@@ -35,10 +35,29 @@
   border-bottom: 1px solid var(--line);
 }
 
+.principles li > * {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Al señalar un principio se adelanta (solo transform: no recoloca nada) y su título toma el color de información. */
+.principles li:hover > * {
+  transform: translateX(0.9rem);
+}
+
+.principles li:hover h3 {
+  color: var(--accent-text);
+}
+
+.about__avatar {
+  display: inline-block;
+}
+
 .principles h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 90%;
+  line-height: 1.1;
+  transition: color 0.2s ease;
 }
 
 .principles p {

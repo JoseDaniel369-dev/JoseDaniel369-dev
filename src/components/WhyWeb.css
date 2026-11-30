@@ -1,47 +1,69 @@
-/* Seis motivos en una rejilla con filetes: se lee como un texto, no como un catálogo de tarjetas. */
+/* Seis motivos en una columna a la derecha; el título se queda fijo a la izquierda mientras se leen. */
 .why {
   display: grid;
-  margin-top: clamp(2rem, 5vw, 3rem);
-  border-top: 1px solid var(--line);
-}
-
-@media (min-width: 640px) {
-  .why {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 4vw, 3rem);
-  }
+  gap: 2rem;
+  align-items: start;
 }
 
 @media (min-width: 1000px) {
   .why {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+
+  .why__intro {
+    position: sticky;
+    top: calc(var(--bar-h) + 2.5rem);
+  }
+
+  .why__intro .section__title {
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
   }
 }
 
+.why__list {
+  border-top: 1px solid var(--line);
+}
+
 .why__item {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.6rem 0 1.8rem;
+  gap: 0.7rem;
+  padding: clamp(1.6rem, 3.5vw, 2.8rem) 0 clamp(1.6rem, 3.5vw, 2.8rem) 1.6rem;
   border-bottom: 1px solid var(--line);
 }
 
+/* Barra lateral: gris en reposo, de color cuando el motivo cruza el centro de la pantalla. */
+.why__item::before {
+  content: '';
+  position: absolute;
+  top: clamp(1.6rem, 3.5vw, 2.8rem);
+  bottom: clamp(1.6rem, 3.5vw, 2.8rem);
+  left: 0;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
 .why__item h3 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  font-stretch: 92%;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
 }
 
 .why__item > p {
+  max-width: 34rem;
   color: var(--muted);
   line-height: 1.5;
 }
 
 .why__item .why__example {
-  margin-top: auto;
-  padding-top: 0.6rem;
+  margin-top: 0.3rem;
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: 0.97rem;
 }
 
 .why__example b {
@@ -58,16 +80,60 @@
   text-underline-offset: 3px;
 }
 
-/* Cierre en negativo y a todo el ancho: es lo que más debe destacar de la sección. */
+/* El motivo que cruza el centro de la pantalla se enciende: el título toma el color de información y se adelanta un
+   poco. Solo cambian color y transform: el texto nunca pierde contraste ni se mueve de sitio. */
+@keyframes why-bar {
+  0%,
+  100% {
+    background: var(--line);
+  }
+  35%,
+  65% {
+    background: var(--accent-text);
+  }
+}
+
+@keyframes why-title {
+  0%,
+  100% {
+    color: var(--ink);
+    transform: none;
+  }
+  35%,
+  65% {
+    color: var(--accent-text);
+    transform: translateX(0.7rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .why__item {
+      view-timeline: --why block;
+    }
+
+    .why__item::before {
+      animation: why-bar linear both;
+      animation-timeline: --why;
+      animation-range: cover 20% cover 80%;
+    }
+
+    .why__item h3 {
+      animation: why-title linear both;
+      animation-timeline: --why;
+      animation-range: cover 20% cover 80%;
+    }
+  }
+}
+
+/* Cierre en color de acción y a todo el ancho: es lo que más debe destacar de la sección. */
 .why__cta {
   display: grid;
   align-items: center;
   gap: 1.4rem 3rem;
-  margin-top: clamp(2rem, 5vw, 3rem);
-  padding: clamp(1.4rem, 3vw, 2.2rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.6rem, 4vw, 3rem);
   border-radius: var(--r-card);
-  background: var(--ink);
-  color: var(--cloud);
 }
 
 @media (min-width: 900px) {
@@ -78,15 +144,15 @@
 
 .why__cta h3 {
   max-width: 32rem;
-  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1.03;
 }
 
 .why__cta p {
   max-width: 36rem;
-  margin-top: 0.6rem;
-  opacity: 0.88;
+  margin-top: 0.7rem;
 }
 
 .why__btns {
@@ -96,12 +162,12 @@
 }
 
 .why__cta .why__primary {
-  background: var(--cloud);
-  color: var(--ink);
+  background: #fff;
+  color: var(--noche);
 }
 
 .why__cta .why__secondary {
-  border: 1.5px solid color-mix(in srgb, var(--cloud) 45%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--accent-ink) 60%, transparent);
   background: transparent;
-  color: var(--cloud);
+  color: inherit;
 }

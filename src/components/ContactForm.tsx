@@ -193,13 +193,13 @@ export function ContactForm() {
   ]
 
   return (
-    <section className="section" id="contacto" aria-labelledby="contact-title">
+    <section className="section bg-noche" id="contacto" aria-labelledby="contact-title">
       <div className="wrap contact">
-        <div className="contact__intro">
+        <div className="contact__intro bandvars--noche">
           <SectionHead eyebrow={c.eyebrow} title={c.title} lead={offline ? c.offlineHint : c.lead} id="contact-title" />
 
           <div className="contact__actions">
-            <a className="btn btn--primary btn--lg" href={whatsappHref(c.whatsappText)} target="_blank" rel="noreferrer">
+            <a className="btn btn--primary btn--lg" href={whatsappHref(c.whatsappText)} target="_blank" rel="noreferrer" data-magnetic>
               <WhatsappIcon size={20} />
               {c.whatsapp}
             </a>

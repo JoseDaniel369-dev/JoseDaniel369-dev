@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { useTheme } from './hooks/useTheme'
 import { useI18n } from './i18n/I18nContext'
+import { startPointerFx } from './lib/pointerFx'
 import { StatusBar } from './components/StatusBar'
 import { CommandPalette } from './components/CommandPalette'
 import { Footer } from './components/Footer'
@@ -24,6 +25,9 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.hydrated = 'true'
   }, [])
+
+  // Inclinación e imán que siguen al ratón (solo con puntero fino y sin «reducir movimiento»).
+  useEffect(() => startPointerFx(), [])
 
   return (
     <MotionConfig reducedMotion="user">

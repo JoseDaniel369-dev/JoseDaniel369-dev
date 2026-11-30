@@ -7,6 +7,7 @@ import App from './App'
 import '@fontsource-variable/bricolage-grotesque/standard.css'
 import '@fontsource-variable/instrument-sans/index.css'
 import './styles/tokens.css'
+import './styles/fx.css'
 
 const root = document.getElementById('root')!
 

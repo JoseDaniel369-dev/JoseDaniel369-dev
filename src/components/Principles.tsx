@@ -16,7 +16,9 @@ export function Principles() {
         <div className="approach__head">
           <SectionHead eyebrow={a.eyebrow} title={a.title} lead={a.lead} id="about-title" />
           <div className="about">
-            <Avatar alt={t.hero.photoAlt} size={88} />
+            <span className="about__avatar" data-tilt>
+              <Avatar alt={t.hero.photoAlt} size={88} />
+            </span>
             <p>{a.bio}</p>
             {profile.cv && (
               <a className="btn btn--outline" href={profile.cv} download>
@@ -28,7 +30,7 @@ export function Principles() {
         </div>
         <ul className="principles">
           {a.items.map((it) => (
-            <li key={it.t} className="reveal">
+            <li key={it.t}>
               <h3>{it.t}</h3>
               <p>{it.d}</p>
             </li>

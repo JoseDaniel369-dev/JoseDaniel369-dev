@@ -29,6 +29,11 @@ export function Footer() {
 
   return (
     <footer className="footer">
+      <div className="wrap">
+        <a className="footer__giga" href={sec('contacto')}>
+          {f.giga}
+        </a>
+      </div>
       <div className="wrap footer__grid">
         <div className="footer__brand">
           <span className="footer__logo" aria-hidden="true">

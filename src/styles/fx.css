@@ -1,0 +1,336 @@
+/* ───────── Efectos compartidos ─────────
+   Bandas de color, fondo animado, inclinación y imán del puntero, tipografía cinética y cifras que cuentan.
+   Todo el movimiento de este fichero está dentro de «prefers-reduced-motion: no-preference» y, cuando depende del
+   scroll, de @supports (animation-timeline: view()): sin eso la web se ve completa y quieta. Solo se animan
+   transform y propiedades personalizadas (nunca el alto o el ancho), así que no mueven el resto de la página. */
+
+:root {
+  --band-noche: var(--noche);
+  --hot: #c8114f; /* la palabra activa del titular y los realces de acción: 5,5:1 sobre la cal */
+}
+
+:root[data-theme='dark'] {
+  --band-noche: #05061a;
+  --hot: #ff7aa5;
+}
+
+:root[data-offline='true'] {
+  --hot: #8a5100;
+}
+
+:root[data-offline='true'][data-theme='dark'] {
+  --hot: #ffb340;
+}
+
+/* ───────── Bandas ─────────
+   .band--x pinta el fondo de todo el elemento y recoloca las variables de sus hijos para que sigan siendo legibles.
+   .bandvars--x solo recoloca las variables (para una columna dentro de una sección que ya tiene su fondo). */
+.band--noche,
+.bandvars--noche {
+  --ink: #fff;
+  --cloud: var(--noche);
+  --muted: #c3c6ea;
+  --line: rgba(255, 255, 255, 0.2);
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-2: rgba(255, 255, 255, 0.12);
+  --accent-text: var(--albero);
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --focus: var(--albero);
+  --hot: var(--albero);
+  --mint-ink: #5be0aa;
+  color: #fff;
+}
+
+.band--cobalto,
+.bandvars--cobalto {
+  --ink: #fff;
+  --cloud: var(--cobalto);
+  --muted: #e6e8ff;
+  --line: rgba(255, 255, 255, 0.32);
+  /* Las tarjetas oscurecen el cobalto (no lo aclaran): el texto claro conserva el contraste. */
+  --surface: rgba(15, 16, 53, 0.26);
+  --surface-2: rgba(15, 16, 53, 0.38);
+  --accent-text: #ffe08a;
+  /* Oscurece el cobalto en vez de aclararlo: así el amarillo de las etiquetas conserva el contraste (≥ 4,5:1). */
+  --accent-soft: rgba(15, 16, 53, 0.3);
+  --focus: #fff;
+  --hot: #ffe08a;
+  --mint-ink: #7cf0c0;
+  color: #fff;
+}
+
+.band--albero,
+.bandvars--albero {
+  --ink: var(--noche);
+  --cloud: var(--albero);
+  --muted: #4a3b00;
+  --line: rgba(15, 16, 53, 0.28);
+  --surface: rgba(255, 255, 255, 0.55);
+  --surface-2: rgba(255, 255, 255, 0.78);
+  --accent-text: var(--noche);
+  --accent-soft: rgba(15, 16, 53, 0.1);
+  --focus: var(--noche);
+  --hot: var(--noche);
+  color: var(--noche);
+}
+
+.band--accion {
+  --ink: var(--accent-ink);
+  --cloud: var(--accent);
+  --muted: var(--accent-ink);
+  --line: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  --accent-text: var(--accent-ink);
+  --focus: var(--accent-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.band--noche {
+  background: var(--band-noche);
+}
+
+.band--cobalto {
+  background: var(--cobalto);
+}
+
+.band--albero {
+  background: var(--albero);
+}
+
+.band--tint {
+  background: var(--surface-2);
+}
+
+.bg-noche {
+  background: var(--band-noche);
+}
+
+.band--albero ::selection,
+.bandvars--albero ::selection {
+  background: var(--noche);
+  color: var(--albero);
+}
+
+/* Dentro de las bandas cobalto y albero el botón de acción se invierte (noche) para no confundirse con el fondo. */
+.band--cobalto .btn--primary,
+.bandvars--cobalto .btn--primary,
+.band--albero .btn--primary,
+.bandvars--albero .btn--primary {
+  background: var(--noche);
+  color: #fff;
+}
+
+.band--noche .btn--outline,
+.bandvars--noche .btn--outline,
+.band--cobalto .btn--outline,
+.bandvars--cobalto .btn--outline {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: #fff;
+}
+
+.band--noche .btn--outline:hover,
+.bandvars--noche .btn--outline:hover,
+.band--cobalto .btn--outline:hover,
+.bandvars--cobalto .btn--outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.band--albero .btn--outline,
+.bandvars--albero .btn--outline {
+  border-color: var(--noche);
+  background: transparent;
+}
+
+.band--albero .btn--outline:hover,
+.bandvars--albero .btn--outline:hover {
+  background: rgba(15, 16, 53, 0.1);
+}
+
+/* ───────── Fondo animado (aurora) ─────────
+   Dos manchas de color que derivan despacio y una tercera fija. Son degradados radiales, no filtros de desenfoque:
+   cuestan casi nada de pintar. Se montan detrás del contenido y no reciben el puntero. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  background: radial-gradient(38rem 26rem at 0% 100%, color-mix(in srgb, var(--cobalto) 16%, transparent), transparent 70%);
+}
+
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: min(72vw, 54rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.aurora::before {
+  top: -34%;
+  right: -14%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--bugambilla)) 34%, transparent), transparent);
+}
+
+.aurora::after {
+  bottom: -46%;
+  left: 34%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--albero)) 52%, transparent), transparent);
+}
+
+/* Sobre un fondo oscuro las manchas brillan: menos opacidad para que el texto no pierda contraste. */
+:root[data-theme='dark'] .aurora::before {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--bugambilla)) 26%, transparent), transparent);
+}
+
+:root[data-theme='dark'] .aurora::after {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--albero)) 16%, transparent), transparent);
+}
+
+.band--noche .aurora::before {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--bugambilla)) 55%, transparent), transparent);
+}
+
+.band--noche .aurora::after {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--cobalto)) 70%, transparent), transparent);
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(-14%, 16%, 0) scale(1.18);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate3d(16%, -12%, 0) scale(0.88);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora::before {
+    animation: drift-a 21s ease-in-out infinite alternate;
+  }
+
+  .aurora::after {
+    animation: drift-b 27s ease-in-out infinite alternate;
+  }
+}
+
+/* ───────── Inclinación e imán (solo con ratón) ─────────
+   pointerFx.ts escribe --rx/--ry (inclinación) y --mx/--my (imán) en el elemento bajo el puntero. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* ───────── Tipografía cinética ─────────
+   Cada palabra de un título lleva su máscara (.kw) y sube desde abajo. En los títulos de sección la subida va
+   ligada al scroll (una palabra tras otra, mientras el título entra por abajo); en los h1 corre al cargar. */
+.kw {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  /* Holgura para no recortar tildes ni los trazos que bajan (g, p, y). */
+  padding: 0.12em 0 0.16em;
+  margin: -0.12em 0 -0.16em;
+}
+
+.kw__in {
+  display: inline-block;
+}
+
+@keyframes kw-up {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter .kw__in {
+    animation: kw-up 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 45ms + 60ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .shead--kinetic {
+      view-timeline: --shead block;
+    }
+
+    .shead--kinetic .kw__in {
+      animation: kw-up linear both;
+      animation-timeline: --shead;
+      animation-range: entry calc(min(var(--i), 8) * 4%) entry calc(52% + min(var(--i), 8) * 4%);
+    }
+  }
+}
+
+/* ───────── Cifras que cuentan ─────────
+   El número real está siempre en el HTML (.count__real). Si el navegador sabe ligar animaciones al scroll, se
+   oculta y en su lugar se pinta un contador CSS (@property + counter) que cuenta de 0 al valor al llegar a él. */
+@property --n {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+@property --k {
+  syntax: '<number>';
+  initial-value: 1;
+  inherits: true;
+}
+
+.count {
+  position: relative;
+  display: inline-block;
+}
+
+.count__anim {
+  display: none;
+}
+
+@keyframes count-up {
+  from {
+    --n: 0;
+  }
+}
+
+@keyframes ring-fill {
+  from {
+    --k: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .count__real {
+      opacity: 0;
+    }
+
+    .count__anim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      counter-reset: cnt var(--n);
+      animation: count-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+
+    .count__anim::before {
+      content: counter(cnt);
+    }
+
+    .score {
+      animation: ring-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}

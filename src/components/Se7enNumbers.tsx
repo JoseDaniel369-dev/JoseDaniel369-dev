@@ -1,11 +1,12 @@
+import type { CSSProperties } from 'react'
 import { useI18n } from '../i18n/I18nContext'
+import { Count } from './Count'
 import './JfoodNumbers.css'
 import './Se7enNumbers.css'
 
 /** Anillo tipo Lighthouse: verde, con el valor en el centro. */
 function ScoreRing({ value, label }: { value: number; label: string }) {
   const r = 34
-  const circumference = 2 * Math.PI * r
   return (
     <li className="score">
       <div className="score__ring">
@@ -19,11 +20,14 @@ function ScoreRing({ value, label }: { value: number; label: string }) {
             stroke="var(--mint)"
             strokeWidth="7"
             strokeLinecap="round"
-            strokeDasharray={`${(circumference * value) / 100} ${circumference}`}
+            className="score__arc"
+            style={{ '--v': value } as CSSProperties}
             transform="rotate(-90 40 40)"
           />
         </svg>
-        <strong>{value}</strong>
+        <strong>
+          <Count to={value} />
+        </strong>
       </div>
       <span>{label}</span>
     </li>
@@ -52,12 +56,16 @@ export function Se7enNumbers() {
       </article>
 
       <article className="tile card">
-        <strong className="tile__big">16</strong>
+        <strong className="tile__big">
+          <Count to={16} />
+        </strong>
         <p>{s.pages}</p>
       </article>
 
       <article className="tile card">
-        <strong className="tile__big">140</strong>
+        <strong className="tile__big">
+          <Count to={140} />
+        </strong>
         <p>{s.tests}</p>
       </article>
 

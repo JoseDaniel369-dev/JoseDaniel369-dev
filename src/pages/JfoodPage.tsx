@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { ArrowUpRight, Download } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
@@ -21,7 +22,8 @@ export function JfoodPage() {
 
   return (
     <>
-      <section className="section case" id="jfood" aria-labelledby="project-title">
+      <section className="case-hero band--noche" id="jfood" aria-labelledby="project-title">
+        <div className="aurora" style={{ '--aurora-a': 'var(--menta)' } as CSSProperties} aria-hidden="true" />
         <div className="wrap">
           <CaseHeader
             project="jfood"
@@ -58,12 +60,20 @@ export function JfoodPage() {
               </>
             }
           />
+        </div>
+      </section>
 
+      <div className="section case-band band--albero">
+        <div className="wrap">
           <div className="cs__block">
             <h2 className="cs__h">{t.numbers.label}</h2>
             <JfoodNumbers />
           </div>
+        </div>
+      </div>
 
+      <div className="section case">
+        <div className="wrap">
           <div className="cs__block">
             <h2 className="cs__h">{p.stepsLabel}</h2>
             <JfoodStory />
@@ -103,7 +113,7 @@ export function JfoodPage() {
 
           <LivePanel />
         </div>
-      </section>
+      </div>
 
       <CaseCta preset={{ type: 'software' }} next="se7en" cta={p.want} />
     </>

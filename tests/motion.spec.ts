@@ -195,6 +195,131 @@ test.describe('Transiciones entre páginas', () => {
   })
 })
 
+test.describe('Hero con tres escenas', () => {
+  const word = (page: Page, scene: string) => page.locator(`.hero__title .scene-word[data-scene="${scene}"]`)
+  const tab = (page: Page, name: string) => page.locator('.hero__screens').getByRole('button', { name, exact: true })
+
+  // En pantallas estrechas el teléfono del hero se oculta (ver Hero.css), así que sus pestañas no existen.
+  test.beforeEach(async ({ page: _page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'El teléfono del hero solo se muestra en pantallas anchas')
+  })
+
+  test('las pestañas cambian lo que enseña el teléfono y la palabra iluminada del titular', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    await expect(word(page, 'web')).toHaveClass(/is-on/)
+
+    await tab(page, 'App').click()
+    await expect(word(page, 'app')).toHaveClass(/is-on/)
+    await expect(word(page, 'web')).not.toHaveClass(/is-on/)
+    await expect(page.locator('.hero__caption')).toHaveText('Maqueta ilustrativa de mi app')
+
+    await tab(page, 'Automatización').click()
+    await expect(word(page, 'flow')).toHaveClass(/is-on/)
+    await expect(page.locator('.hero .flow li')).toHaveCount(4)
+    await expect(page.locator('.hero__caption')).toHaveText('Maqueta ilustrativa de una automatización')
+  })
+
+  test('sin que nadie toque nada, la barra de la pestaña activa pasa a la escena siguiente', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    await expect(word(page, 'web')).toHaveClass(/is-on/)
+    // El reloj es la animación de la barra (5,5 s): al terminar avanza una escena.
+    await expect(word(page, 'app')).toHaveClass(/is-on/, { timeout: 9000 })
+  })
+
+  test('elegir una escena detiene la rotación', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    await tab(page, 'Automatización').click()
+    await expect(page.locator('.hero__bar')).toHaveCount(0)
+    await page.waitForTimeout(6500)
+    await expect(word(page, 'flow')).toHaveClass(/is-on/)
+  })
+})
+
+test.describe('Cinta de tecnologías', () => {
+  test('las dos filas corren en sentidos opuestos', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    const names = await page.locator('.marquee__track').evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName))
+    expect(names).toEqual(['marquee-fwd', 'marquee-back'])
+  })
+})
+
+test.describe('Cifras que cuentan', () => {
+  test('al llegar a la cifra cuenta hasta su valor real, que además está siempre en el texto', async ({ page }) => {
+    await page.goto('/proyectos/se7en/')
+    await ready(page)
+    const big = page.locator('.tile__big', { hasText: '140' })
+    await expect(big.locator('.count__real')).toHaveText('140')
+    // El contador es CSS puro: su valor actual es la propiedad registrada --n, que la animación va cambiando.
+    const shown = async () => Number(await big.locator('.count__anim').evaluate((n) => getComputedStyle(n).getPropertyValue('--n')))
+
+    // Recién asoma por abajo: todavía contando desde cero.
+    await scrollTo(page, big, page.viewportSize()!.height - 24)
+    expect(await shown()).toBeLessThan(140)
+    // En el centro de la pantalla ya está en su valor.
+    await scrollTo(page, big, page.viewportSize()!.height * 0.4)
+    expect(await shown()).toBe(140)
+  })
+})
+
+test.describe('Proyectos en pista horizontal (escritorio)', () => {
+  test.beforeEach(async ({ page: _page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'La pista horizontal solo existe en pantallas anchas y altas')
+  })
+
+  /** Coloca la página en el punto `progress` (0 a 1) del recorrido fijado, repitiendo hasta que la maquetación se asienta. */
+  async function pinTo(page: Page, progress: number) {
+    for (let i = 0; i < 8; i++) {
+      const diff = await page.evaluate((p) => {
+        const box = document.querySelector('.hscroll') as HTMLElement
+        const pin = box.firstElementChild as HTMLElement
+        const start = box.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(pin).top)
+        const target = start + p * (box.offsetHeight - pin.offsetHeight)
+        const d = target - window.scrollY
+        if (Math.abs(d) > 1) window.scrollTo({ top: target, behavior: 'instant' })
+        return d
+      }, progress)
+      await frames(page)
+      if (Math.abs(diff) <= 1) return
+    }
+    throw new Error('La maquetación no se estabiliza al colocar la pista de proyectos')
+  }
+
+  const inViewport = async (page: Page, el: Locator) => {
+    const box = (await el.boundingBox())!
+    const w = page.viewportSize()!.width
+    return box.x >= -1 && box.x + box.width <= w + 1
+  }
+
+  test('el scroll vertical mueve la pista de lado: empieza en el primer proyecto y termina en el último', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    const track = page.locator('.projects')
+    expect(await track.evaluate((n) => getComputedStyle(n).animationName)).toBe('hs-move')
+
+    await pinTo(page, 0)
+    expect(await inViewport(page, page.locator('.project').first())).toBe(true)
+    expect(await inViewport(page, page.locator('.project').last())).toBe(false)
+
+    await pinTo(page, 1)
+    expect(await inViewport(page, page.locator('.project').last())).toBe(true)
+    expect(await inViewport(page, page.locator('.project').first())).toBe(false)
+  })
+
+  test('al enfocar con el teclado un enlace de un panel oculto, la página lo lleva a la vista', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    await pinTo(page, 0)
+    const link = page.locator('.project').last().getByRole('link').first()
+    expect(await inViewport(page, link)).toBe(false)
+    await link.focus()
+    await expect.poll(() => inViewport(page, link)).toBe(true)
+  })
+})
+
 test.describe('Con «reducir movimiento» la web queda estática', () => {
   test.use({ reducedMotion: 'reduce' })
 
@@ -209,5 +334,25 @@ test.describe('Con «reducir movimiento» la web queda estática', () => {
     expect(state.reveal).toBe('none')
     expect(state.bar).toBe('none')
     expect(state.faq).not.toContain('block-size')
+  })
+
+  test('ni fondo animado, ni palabras que suben, ni cinta, ni contadores, ni inclinación; los proyectos se apilan', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    const state = await page.evaluate(() => {
+      const cs = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo)
+      return {
+        aurora: cs('.aurora', '::before').animationName,
+        words: cs('.hero__title .kw__in').animationName,
+        marquee: cs('.marquee__track').animationName,
+        track: cs('.projects').animationName,
+        stacked: cs('.projects').display,
+        tilt: cs('[data-tilt]').transform,
+        bar: document.querySelector('.hero__bar') ? cs('.hero__bar').display : 'none',
+        counter: cs('.count__anim').display,
+        real: cs('.count__real').opacity,
+      }
+    })
+    expect(state).toEqual({ aurora: 'none', words: 'none', marquee: 'none', track: 'none', stacked: 'grid', tilt: 'none', bar: 'none', counter: 'none', real: '1' })
   })
 })

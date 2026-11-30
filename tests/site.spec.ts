@@ -34,7 +34,7 @@ test.describe('Sin adornos de plantilla', () => {
     await page.goto('/')
     await ready(page)
     await expect(page.locator('.eyebrow span')).toHaveCount(0)
-    await expect(page.locator('.bar__time, .bar__signal, .bar__progress, .marquee')).toHaveCount(0)
+    await expect(page.locator('.bar__time, .bar__signal, .bar__progress')).toHaveCount(0)
   })
 })
 

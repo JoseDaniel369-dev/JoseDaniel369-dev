@@ -67,5 +67,5 @@ export const dockIds = ['typescript', 'javascript', 'react', 'node']
 export function inkFor(hex: string): string {
   const n = parseInt(hex, 16)
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255]
-  return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#0b1220' : '#ffffff'
+  return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#0f1035' : '#ffffff'
 }

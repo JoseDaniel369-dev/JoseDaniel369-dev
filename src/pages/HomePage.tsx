@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { Hero } from '../components/Hero'
+import { Marquee } from '../components/Marquee'
 import { WhyWeb } from '../components/WhyWeb'
 import { Services } from '../components/Services'
 import { Clients } from '../components/Clients'
@@ -19,6 +20,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <Marquee />
       <Suspense>
         <WhyWeb />
       </Suspense>

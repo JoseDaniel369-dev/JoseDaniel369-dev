@@ -22,6 +22,11 @@
   width: min(100%, 6.4rem);
 }
 
+/* El arco se dibuja con --v (la nota) por --k (0 a 1, animado al llegar a él en fx.css). 2,1363 = circunferencia / 100. */
+.tile--free .scores .score__arc {
+  stroke-dasharray: calc(var(--v) * var(--k, 1) * 2.1363px) 214px;
+}
+
 .tile--free .scores .score__ring strong {
   position: absolute;
   min-width: 0;

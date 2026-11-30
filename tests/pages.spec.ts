@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { ready, scrollThrough, sitePages, stubGithub } from './helpers'
+import { ready, scrollThrough, sitePages, stubGithub, visibleText } from './helpers'
 
 const site = process.env.SITE_URL?.replace(/\/+$/, '')
 
@@ -221,7 +221,7 @@ test.describe('Conversión: de cada servicio al formulario', () => {
   test('«¿Por qué una web?» existe también en inglés', async ({ request }) => {
     const html = await (await request.get('/en/')).text()
     expect(html).toContain('id="por-que-una-web"')
-    expect(html).toContain('Your customers are already looking for you')
+    expect(visibleText(html)).toContain('Your customers are already looking for you')
   })
 
   test('el parámetro ?tipo= se ignora si no es un tipo válido', async ({ page }) => {

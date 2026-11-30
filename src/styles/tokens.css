@@ -1,21 +1,32 @@
-/* ───────── Tokens ───────── */
+/* ───────── Tokens ─────────
+   «Málaga a pleno sol»: cal de fondo, azul noche de tinta y tres colores planos con un trabajo fijo cada uno.
+   Cobalto = información (enlaces, etiquetas, hilos), bugambilla = acción (botones que llevan a contactar),
+   albero = realce (una banda y la selección). Menta queda para lo «correcto» (anillos, enviado). */
 :root {
-  --cloud: #eef2f6;
-  --surface: #ffffff;
-  --surface-2: #f6f8fb;
-  --ink: #0b1220;
-  --muted: #55607a;
-  --line: rgba(11, 18, 32, 0.12);
+  --cal: #fafaf7;
+  --noche: #0f1035;
+  --cobalto: #2b3bf0;
+  --bugambilla: #c8114f;
+  --albero: #ffc83d;
+  --menta: #2ec98a;
 
-  --signal: #2f6bff;
+  --cloud: var(--cal);
+  --surface: #ffffff;
+  --surface-2: #f2f2f8;
+  --ink: var(--noche);
+  --muted: #4f5278;
+  --line: rgba(15, 16, 53, 0.14);
+
+  --signal: #2f6bff; /* solo en las maquetas del móvil */
   --amber: #ff9f0a;
-  --mint: #2ec98a;
+  --mint: var(--menta);
   --mint-ink: #0b6b47;
 
-  --accent: #2a60ee; /* 5,2:1 con texto blanco (AA); --signal #2f6bff solo se usa en las maquetas */
+  --accent: var(--bugambilla); /* 5,8:1 con texto blanco (AA) */
   --accent-ink: #ffffff;
-  --accent-text: #1a4fd6;
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-text: var(--cobalto); /* 6,7:1 sobre la cal */
+  --accent-soft: color-mix(in srgb, var(--cobalto) 10%, transparent);
+  --focus: var(--cobalto);
 
   /* Avisos: errores de formulario y etiquetas ámbar (versión previa). */
   --danger: #d93025;
@@ -31,18 +42,19 @@
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --maxw: 1200px;
   --bar-h: 3.5rem;
-  --shadow: 0 1px 2px rgba(11, 18, 32, 0.06), 0 12px 32px -12px rgba(11, 18, 32, 0.25);
+  --shadow: 0 1px 2px rgba(15, 16, 53, 0.06), 0 12px 32px -12px rgba(15, 16, 53, 0.25);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --cloud: #0b1220;
-  --surface: #141c2e;
-  --surface-2: #19223a;
-  --ink: #e8edf5;
-  --muted: #9aa6bf;
-  --line: rgba(232, 237, 245, 0.14);
-  --accent-text: #7fa2ff;
+  --cloud: #0b0d26;
+  --surface: #15183a;
+  --surface-2: #1b1f48;
+  --ink: #eef0ff;
+  --muted: #a5a9d0;
+  --line: rgba(238, 240, 255, 0.16);
+  --accent-text: #9aa6ff;
+  --focus: #9aa6ff;
   --danger: #ff8a80;
   --warn-text: #ffb340;
   --mint-ink: #5be0aa;
@@ -50,15 +62,18 @@
   color-scheme: dark;
 }
 
-/* Modo avión: el acento pasa a ámbar en toda la web. */
+/* Modo avión: el color de acción y el de las bandas azules pasan a ámbar en toda la web. */
 :root[data-offline='true'] {
   --accent: var(--amber);
   --accent-ink: #1b1200;
   --accent-text: #8a5100;
+  --cobalto: #8a4b00;
+  --focus: #8a4b00;
 }
 
 :root[data-offline='true'][data-theme='dark'] {
   --accent-text: #ffb340;
+  --focus: #ffb340;
 }
 
 /* ───────── Base ───────── */
@@ -132,8 +147,13 @@ h4 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+::selection {
+  background: var(--albero);
+  color: var(--noche);
 }
 
 .sr-only {
@@ -240,53 +260,54 @@ h4 {
   content-visibility: visible;
 }
 
-/* Alto estimado de cada sección mientras no se pinta (medido en móvil, tableta y escritorio). Si fuera mucho menor
-   que el real, la página saltaría al llegar a ellas y la posición de lo de debajo sería errónea. */
-#por-que-una-web { contain-intrinsic-block-size: auto 2500px; }
-#servicios { contain-intrinsic-block-size: auto 3360px; }
-#clientes { contain-intrinsic-block-size: auto 1010px; }
-#proyectos { contain-intrinsic-block-size: auto 3160px; }
-#proceso { contain-intrinsic-block-size: auto 1260px; }
-#sobre-mi { contain-intrinsic-block-size: auto 1270px; }
-#stack { contain-intrinsic-block-size: auto 1060px; }
-#faq { contain-intrinsic-block-size: auto 940px; }
-#contacto { contain-intrinsic-block-size: auto 1740px; }
+/* Alto estimado de cada sección mientras no se pinta (medido en móvil, tableta y escritorio con las secciones ya pintadas:
+   390, 768 y 1280 px de ancho). Si fuera mucho menor que el real, la página saltaría al llegar a ellas y la posición
+   de lo de debajo sería errónea. Vuelve a medirlas cuando cambie mucho el contenido o el diseño de una sección. */
+#por-que-una-web { contain-intrinsic-block-size: auto 2600px; }
+#servicios { contain-intrinsic-block-size: auto 3695px; }
+#clientes { contain-intrinsic-block-size: auto 732px; }
+#proyectos { contain-intrinsic-block-size: auto 3173px; }
+#proceso { contain-intrinsic-block-size: auto 1309px; }
+#sobre-mi { contain-intrinsic-block-size: auto 1284px; }
+#stack { contain-intrinsic-block-size: auto 1067px; }
+#faq { contain-intrinsic-block-size: auto 947px; }
+#contacto { contain-intrinsic-block-size: auto 1786px; }
 
 @media (min-width: 600px) {
-  #por-que-una-web { contain-intrinsic-block-size: auto 1540px; }
-  #servicios { contain-intrinsic-block-size: auto 2650px; }
-  #clientes { contain-intrinsic-block-size: auto 830px; }
-  #proyectos { contain-intrinsic-block-size: auto 2730px; }
-  #proceso { contain-intrinsic-block-size: auto 1040px; }
-  #sobre-mi { contain-intrinsic-block-size: auto 1090px; }
-  #stack { contain-intrinsic-block-size: auto 1010px; }
-  #faq { contain-intrinsic-block-size: auto 830px; }
-  #contacto { contain-intrinsic-block-size: auto 1360px; }
+  #por-que-una-web { contain-intrinsic-block-size: auto 2067px; }
+  #servicios { contain-intrinsic-block-size: auto 2982px; }
+  #clientes { contain-intrinsic-block-size: auto 740px; }
+  #proyectos { contain-intrinsic-block-size: auto 2789px; }
+  #proceso { contain-intrinsic-block-size: auto 1056px; }
+  #sobre-mi { contain-intrinsic-block-size: auto 1110px; }
+  #stack { contain-intrinsic-block-size: auto 1026px; }
+  #faq { contain-intrinsic-block-size: auto 835px; }
+  #contacto { contain-intrinsic-block-size: auto 1377px; }
 }
 
 @media (min-width: 1000px) {
-  #por-que-una-web { contain-intrinsic-block-size: auto 1390px; }
-  #servicios { contain-intrinsic-block-size: auto 1660px; }
-  #clientes { contain-intrinsic-block-size: auto 710px; }
-  #proyectos { contain-intrinsic-block-size: auto 1980px; }
-  #proceso { contain-intrinsic-block-size: auto 710px; }
-  #sobre-mi { contain-intrinsic-block-size: auto 790px; }
-  #stack { contain-intrinsic-block-size: auto 860px; }
-  #faq { contain-intrinsic-block-size: auto 850px; }
-  #contacto { contain-intrinsic-block-size: auto 1130px; }
+  #por-que-una-web { contain-intrinsic-block-size: auto 2332px; }
+  #servicios { contain-intrinsic-block-size: auto 1789px; }
+  #clientes { contain-intrinsic-block-size: auto 759px; }
+  #proyectos { contain-intrinsic-block-size: auto 2087px; }
+  #proceso { contain-intrinsic-block-size: auto 736px; }
+  #sobre-mi { contain-intrinsic-block-size: auto 798px; }
+  #stack { contain-intrinsic-block-size: auto 886px; }
+  #faq { contain-intrinsic-block-size: auto 845px; }
+  #contacto { contain-intrinsic-block-size: auto 1133px; }
 }
 
 .section__title {
-  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
-  font-weight: 700;
-  font-stretch: 90%;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
+  font-weight: 800;
+  font-stretch: 92%;
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 
 .section__lead {
   max-width: 38rem;
-  margin-top: 1rem;
+  margin-top: 1.2rem;
   color: var(--muted);
   font-size: 1.18rem;
 }
@@ -309,7 +330,7 @@ h4 {
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, filter 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .btn--lg {
@@ -317,9 +338,22 @@ h4 {
   font-size: 1.04rem;
 }
 
-/* Al señalarlo, solo cambia el color: el botón no se mueve. */
 .btn:hover {
   filter: brightness(0.92);
+}
+
+/* Al pulsar, el botón se hunde: confirma que se ha registrado el toque. */
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* --mx/--my los escribe pointerFx.ts en los botones con data-magnetic: se acercan al cursor. */
+.btn[data-magnetic] {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+}
+
+.btn[data-magnetic]:active:not(:disabled) {
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(0.96);
 }
 
 .btn--primary {

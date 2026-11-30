@@ -1,5 +1,9 @@
 .hero {
-  padding: clamp(1.2rem, 3vw, 2.2rem) 0 clamp(3rem, 7vw, 5.5rem);
+  position: relative;
+  isolation: isolate;
+  /* El fondo animado y las fichas que salen del teléfono no deben ensanchar la página. */
+  overflow-x: clip;
+  padding: clamp(1.2rem, 3vw, 2.2rem) 0 clamp(2.5rem, 6vw, 5rem);
 }
 
 .hero__inner {
@@ -10,7 +14,7 @@
 
 @media (min-width: 960px) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   }
 }
 
@@ -39,17 +43,45 @@
 
 .hero__title {
   max-width: 21ch;
-  margin-top: 1.4rem;
+  margin-top: 1.2rem;
   font-weight: 800;
   font-stretch: 92%;
-  font-size: clamp(2.3rem, 4.9vw, 3.7rem);
+  font-size: clamp(2.4rem, 4.7vw, 3.7rem);
   line-height: 1;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.028em;
+}
+
+/* La palabra de la escena activa se ilumina y se subraya con un trazo que se dibuja de izquierda a derecha. */
+.scene-word {
+  position: relative;
+  transition: color 0.35s ease;
+}
+
+.scene-word::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0.02em;
+  left: 0;
+  height: 0.075em;
+  border-radius: 1em;
+  background: var(--hot);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scene-word.is-on {
+  color: var(--hot);
+}
+
+.scene-word.is-on::after {
+  transform: scaleX(1);
 }
 
 .hero__lead {
   max-width: 34rem;
-  margin-top: 1.1rem;
+  margin-top: 1.2rem;
   color: var(--muted);
   font-size: 1.15rem;
 }
@@ -70,7 +102,7 @@
 /* Trabajo publicado: dos enlaces de texto bajo un filete, sin pastillas. */
 .hero__proof {
   max-width: 40rem;
-  margin-top: 2rem;
+  margin-top: 1.8rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
@@ -103,6 +135,13 @@
 .hero__phone {
   justify-self: center;
   width: 100%;
+  max-width: 24rem;
+}
+
+/* Hueco para que las fichas salgan del teléfono sin tocar el borde de la pantalla. */
+.hero__stage {
+  position: relative;
+  padding: 0 clamp(0.4rem, 3vw, 1.6rem);
 }
 
 .hero__caption {
@@ -112,7 +151,49 @@
   text-align: center;
 }
 
-/* Selector de maqueta bajo el teléfono (Se7en / JfooD). */
+/* Fichas con un dato de la escena activa: asoman por los costados del teléfono. */
+.hero__chips {
+  pointer-events: none;
+}
+
+.hero__chip {
+  position: absolute;
+  z-index: 4;
+  max-width: 9.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hero__chip--0 {
+  top: 16%;
+  left: -1.4rem;
+}
+
+.hero__chip--1 {
+  right: -1.4rem;
+  bottom: 20%;
+}
+
+@keyframes chip-in {
+  from {
+    transform: translateY(1.2rem) scale(0.9);
+  }
+}
+
+@keyframes chip-bob {
+  50% {
+    transform: translateY(-0.35rem);
+  }
+}
+
+/* Selector de escena bajo el teléfono: la barra de la pestaña activa es el reloj de la rotación. */
 .hero__screens {
   display: flex;
   justify-content: center;
@@ -121,7 +202,9 @@
 }
 
 .hero__screens button {
-  padding: 0.35rem 0.9rem;
+  position: relative;
+  overflow: hidden;
+  padding: 0.4rem 0.95rem;
   border: 1.5px solid var(--line);
   border-radius: var(--r-pill);
   background: var(--surface);
@@ -131,9 +214,15 @@
 }
 
 .hero__screens button[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-color: var(--noche);
+  background: var(--noche);
+  color: #fff;
+}
+
+:root[data-theme='dark'] .hero__screens button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cloud);
 }
 
 .hero__screens button:disabled {
@@ -141,7 +230,73 @@
   opacity: 0.5;
 }
 
-/* Por debajo de las dos columnas el teléfono se oculta: las capturas están justo debajo, en Proyectos. */
+.hero__bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--hot);
+  transform: scaleX(0);
+  transform-origin: left;
+  /* Sin «reducir movimiento» no hay animación: una barra a cero no informa de nada. */
+  display: none;
+}
+
+@keyframes bar-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__bar {
+    display: block;
+    animation: bar-fill 5.5s linear forwards;
+  }
+
+  /* Pasar el puntero (o el foco) por el teléfono pausa la rotación. */
+  .hero__phone:hover .hero__bar,
+  .hero__phone:focus-within .hero__bar {
+    animation-play-state: paused;
+  }
+
+  /* Entrada del hero: una sola secuencia al cargar. Los botones y el teléfono suben un poco (solo transform:
+     ningún texto empieza invisible, así el LCP no espera a la animación). */
+  .hero__cta {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+  }
+
+  .hero__phone {
+    animation: phone-in 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+  }
+
+  .hero__chip {
+    animation:
+      chip-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      chip-bob 5s ease-in-out 0.7s infinite;
+  }
+
+  .hero__chip--1 {
+    animation-delay: 0.12s, 1.4s;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(1.2rem);
+  }
+}
+
+@keyframes phone-in {
+  from {
+    transform: translateY(2.6rem) rotate(4deg);
+  }
+}
+
+/* Por debajo de las dos columnas el teléfono se oculta: las capturas están justo debajo, en Proyectos. Si se mostrara,
+   su captura (65 KB) se descargaría a la vez que el CSS y las fuentes del primer pintado y, con una conexión móvil,
+   retrasaría el LCP (medido: Lighthouse móvil 89 con el teléfono, 91 sin él). */
 @media (max-width: 959px) {
   .hero__phone {
     display: none;

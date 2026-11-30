@@ -1,64 +1,80 @@
-/* Tres públicos en columnas separadas por filetes, sin tarjetas: es una lectura rápida, no un catálogo. */
+/* Selector de público: tres pestañas grandes a la izquierda y, a la derecha, el mensaje del elegido. */
 .clients {
   display: grid;
+  gap: 2rem 4rem;
   margin-top: clamp(2rem, 5vw, 3rem);
-  border-top: 1px solid var(--line);
 }
 
 @media (min-width: 900px) {
   .clients {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
   }
+}
 
-  .client + .client {
-    border-left: 1px solid var(--line);
-  }
+.clients__ask {
+  margin-bottom: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.clients__tabs {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.clients__tabs button {
+  padding: 0.95rem 1.25rem;
+  border: 2px solid var(--noche);
+  border-radius: 1.1rem;
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 88%;
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.clients__tabs button:hover {
+  background: rgba(15, 16, 53, 0.1);
+}
+
+.clients__tabs button[aria-selected='true'] {
+  background: var(--noche);
+  color: var(--albero);
+  transform: translateX(0.6rem);
 }
 
 .client {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.7rem;
-  padding: 1.6rem 0;
+  gap: 1.4rem;
 }
 
-.client + .client {
-  border-top: 1px solid var(--line);
-}
-
-@media (min-width: 900px) {
-  .client {
-    padding: 2rem clamp(1.2rem, 3vw, 2.2rem);
-  }
-
-  .client:first-child {
-    padding-left: 0;
-  }
-
-  .client + .client {
-    border-top: 0;
-  }
-}
-
-.client h3 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.15;
+/* Sin esto, el display de arriba anularía el atributo hidden de los mensajes que no se ven. */
+.client[hidden] {
+  display: none;
 }
 
 .client p {
-  color: var(--muted);
+  max-width: 32rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.4;
 }
 
-.client__link {
-  margin-top: auto;
-  padding-top: 0.5rem;
-  color: var(--accent-text);
-  font-weight: 700;
-  text-underline-offset: 3px;
+@keyframes client-in {
+  from {
+    transform: translateY(0.9rem);
+  }
 }
 
-.client__link:hover {
-  color: var(--ink);
+@media (prefers-reduced-motion: no-preference) {
+  .client:not([hidden]) {
+    animation: client-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
 }

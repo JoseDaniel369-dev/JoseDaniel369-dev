@@ -1,0 +1,95 @@
+/* El contenedor recorta la inclinación de la banda: sin él, las esquinas inclinadas ensancharían la página. */
+.marquee-wrap {
+  overflow: clip;
+  padding: clamp(1.4rem, 3vw, 2.4rem) 0;
+  /* Queda justo en el borde de la primera pantalla: no se pinta hasta que hace falta y no suma al primer pintado. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 9.5rem;
+}
+
+/* Definiciones de los iconos (<defs>): no ocupan sitio. */
+.marquee__defs {
+  position: absolute;
+}
+
+.marquee {
+  display: grid;
+  gap: 0.9rem;
+  /* Más ancha que la pantalla para que la inclinación no deje esquinas a la vista. */
+  width: 110%;
+  margin-left: -5%;
+  padding: 1.1rem 0;
+  overflow: clip;
+  transform: rotate(-1.6deg);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee__track li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-right: 3rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 88%;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.marquee__track svg {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+}
+
+@keyframes marquee-fwd {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-back {
+  from {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track--fwd {
+    animation: marquee-fwd 52s linear infinite;
+  }
+
+  .marquee__track--back {
+    animation: marquee-back 60s linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+/* Sin movimiento no hay nada que recorrer: las dos filas se quedan quietas y se parten en líneas. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    width: 100%;
+    margin-left: 0;
+    padding: 1.4rem var(--gutter);
+    transform: none;
+  }
+
+  .marquee__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 0;
+    width: auto;
+  }
+
+  .marquee__track li[aria-hidden] {
+    display: none;
+  }
+}

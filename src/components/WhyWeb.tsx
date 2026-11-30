@@ -10,12 +10,15 @@ export function WhyWeb() {
 
   return (
     <section className="section" id="por-que-una-web" aria-labelledby="why-title">
-      <div className="wrap">
-        <SectionHead eyebrow={w.eyebrow} title={w.title} lead={w.lead} id="why-title" />
+      {/* En escritorio el título se queda fijo mientras se leen los motivos, que se iluminan al cruzar el centro. */}
+      <div className="wrap why">
+        <div className="why__intro">
+          <SectionHead eyebrow={w.eyebrow} title={w.title} lead={w.lead} id="why-title" />
+        </div>
 
-        <ul className="why">
+        <ul className="why__list">
           {w.items.map((it) => (
-            <li key={it.id} className="why__item reveal">
+            <li key={it.id} className="why__item">
               <h3>{it.t}</h3>
               <p>{it.d}</p>
               <p className="why__example">
@@ -31,14 +34,16 @@ export function WhyWeb() {
             </li>
           ))}
         </ul>
+      </div>
 
-        <div className="why__cta reveal">
+      <div className="wrap">
+        <div className="why__cta band--accion">
           <div>
             <h3>{w.cta.title}</h3>
             <p>{w.cta.text}</p>
           </div>
           <div className="why__btns">
-            <QuoteLink className="btn why__primary" preset={{ type: 'web' }}>
+            <QuoteLink className="btn why__primary" preset={{ type: 'web' }} data-magnetic>
               {w.cta.primary}
             </QuoteLink>
             <a className="btn why__secondary" href={href('se7en')}>

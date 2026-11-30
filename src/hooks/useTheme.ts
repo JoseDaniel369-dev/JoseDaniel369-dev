@@ -53,7 +53,7 @@ export function useTheme() {
   useEffect(() => {
     if (!hydrated) return
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B1220' : '#EEF2F6')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B0D26' : '#FAFAF7')
   }, [theme, hydrated])
 
   const toggle = useCallback(() => setTheme(getSnapshot() === 'light' ? 'dark' : 'light'), [])

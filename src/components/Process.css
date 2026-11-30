@@ -156,7 +156,7 @@
         left: 1.05rem;
         right: 1.05rem;
         height: 2px;
-        background: var(--accent);
+        background: var(--albero);
         transform-origin: left;
         animation: thread-x linear both;
         animation-timeline: --steps;
@@ -173,7 +173,7 @@
         bottom: 0;
         left: 1.05rem;
         width: 2px;
-        background: var(--accent);
+        background: var(--albero);
         transform-origin: top;
         animation: thread-y linear both;
         animation-timeline: --step;

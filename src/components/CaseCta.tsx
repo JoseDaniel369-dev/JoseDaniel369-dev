@@ -23,11 +23,11 @@ export function CaseCta({ preset, next, cta }: Props) {
   return (
     <section className="section casecta" aria-labelledby="casecta-title">
       <div className="wrap">
-        <div className="casecta__card reveal">
+        <div className="casecta__card band--accion">
           <h2 id="casecta-title">{c.title}</h2>
           <p>{c.text}</p>
           <div className="casecta__btns">
-            <QuoteLink className="btn btn--primary btn--lg" preset={preset}>
+            <QuoteLink className="btn btn--primary btn--lg" preset={preset} data-magnetic>
               {cta}
             </QuoteLink>
             <a className="btn btn--outline btn--lg" href={sec('proyectos')}>

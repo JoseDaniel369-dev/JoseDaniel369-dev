@@ -44,7 +44,7 @@ export function HomeScreenStack() {
   }
 
   return (
-    <section className="section" id="stack" aria-labelledby="stack-title">
+    <section className="section band--tint" id="stack" aria-labelledby="stack-title">
       <div className="wrap">
         <SectionHead eyebrow={s.eyebrow} title={s.title} lead={s.lead} id="stack-title" />
 

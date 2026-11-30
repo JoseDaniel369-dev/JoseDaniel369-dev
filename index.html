@@ -10,7 +10,7 @@
     />
     <meta name="author" content="Jose Daniel García León" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#EEF2F6" />
+    <meta name="theme-color" content="#FAFAF7" />
     <meta name="color-scheme" content="light dark" />
 
     <meta property="og:type" content="website" />
@@ -40,7 +40,7 @@
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         document.documentElement.dataset.theme = t
         var m = document.querySelector('meta[name="theme-color"]')
-        if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#EEF2F6')
+        if (m) m.setAttribute('content', t === 'dark' ? '#0B0D26' : '#FAFAF7')
         document.documentElement.dataset.offline = q.get('offline') === '1' ? 'true' : 'false'
       } catch (e) {}
     </script>

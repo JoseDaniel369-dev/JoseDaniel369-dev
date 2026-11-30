@@ -74,13 +74,27 @@ export const en: Dict = {
       { label: 'JfooD: my own open-source app', page: 'jfood' as const },
     ],
     photoAlt: 'Photo of Jose Daniel',
-    screensLabel: 'Choose the phone mockup',
-    screenJfood: 'JfooD',
-    screenSe7en: 'Se7en',
+    screensLabel: 'Choose what the phone shows',
+    sceneWords: { web: 'websites', app: 'apps', flow: 'automation' },
+    scenes: { web: 'Web', app: 'App', flow: 'Automation' },
     shotAlt: 'Real screenshot of the Se7en Antequera website on a phone',
     captionReal: "Real screenshot of a client's website",
     captionMock: 'Illustrative mockup of my app',
+    captionFlow: 'Illustrative mockup of an automation',
+    chips: {
+      web: ['96 for mobile speed', 'Book in one tap'],
+      app: ['Works offline', 'No account, no ads'],
+      flow: ['AI with human review', 'Tested before it goes live'],
+    },
+    flow: {
+      title: 'Enquiries',
+      received: 'Enquiry received',
+      sorted: 'AI sorts it',
+      row: 'New row in the sheet',
+      mail: 'Email notification',
+    },
   },
+  marquee: { label: 'Technologies I work with' },
   why: {
     eyebrow: 'Why a website',
     title: 'Your customers are already looking for you. What do they find?',
@@ -208,6 +222,7 @@ export const en: Dict = {
   clients: {
     eyebrow: 'Who I work with',
     title: 'A developer for every kind of team',
+    pick: 'I am…',
     items: [
       {
         t: 'Small businesses and local shops',
@@ -714,6 +729,7 @@ export const en: Dict = {
     legal: 'Legal notice and privacy',
     up: 'Back to top',
     nav: 'Footer links',
+    giga: "Let's talk.",
   },
   legal: {
     title: 'Legal notice and privacy',

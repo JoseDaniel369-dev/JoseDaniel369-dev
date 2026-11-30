@@ -23,7 +23,8 @@ export function Se7enPage() {
 
   return (
     <>
-      <section className="section case" id="se7en" aria-labelledby="se7en-title">
+      <section className="case-hero band--noche" id="se7en" aria-labelledby="se7en-title">
+        <div className="aurora" aria-hidden="true" />
         <div className="wrap">
           <CaseHeader
             project="se7en"
@@ -67,21 +68,27 @@ export function Se7enPage() {
             }
             note={s.privateNote}
           />
+        </div>
+      </section>
 
+      <div className="section case">
+        <div className="wrap">
           <div className="cs__block gallery">
             <h2 className="cs__h">{s.galleryTitle}</h2>
             <div className="gallery__main">
-              <BrowserFrame url={host}>
-                <Shot
-                  project="se7en"
-                  name="home"
-                  kind="desktop"
-                  alt={s.shots.homeDesktop}
-                  sizes="(min-width: 1240px) 840px, (min-width: 900px) 65vw, 60vw"
-                  priority
-                />
-              </BrowserFrame>
-              <div className="gallery__phone">
+              <div data-tilt>
+                <BrowserFrame url={host}>
+                  <Shot
+                    project="se7en"
+                    name="home"
+                    kind="desktop"
+                    alt={s.shots.homeDesktop}
+                    sizes="(min-width: 1240px) 840px, (min-width: 900px) 65vw, 60vw"
+                    priority
+                  />
+                </BrowserFrame>
+              </div>
+              <div className="gallery__phone" data-tilt>
                 <Phone>
                   <Shot project="se7en" name="home" kind="mobile" alt={s.shots.homeMobile} sizes="280px" />
                 </Phone>
@@ -123,11 +130,20 @@ export function Se7enPage() {
             </ul>
           </div>
 
+        </div>
+      </div>
+
+      <div className="section case-band band--cobalto">
+        <div className="wrap">
           <div className="cs__block">
             <h2 className="cs__h">{s.numbersLabel}</h2>
             <Se7enNumbers />
           </div>
+        </div>
+      </div>
 
+      <div className="section case">
+        <div className="wrap">
           <Testimonials project="se7en" />
 
           <div className="cs__block">
@@ -149,7 +165,7 @@ export function Se7enPage() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       <CaseCta preset={{ type: 'web' }} next="jfood" cta={s.want} />
     </>

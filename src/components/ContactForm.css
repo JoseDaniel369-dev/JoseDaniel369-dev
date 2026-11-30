@@ -292,3 +292,17 @@
   color: inherit;
   text-underline-offset: 2px;
 }
+
+/* Un mensaje nuevo entra en la bandeja desde arriba: movimiento que responde al envío. */
+@keyframes outbox-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outbox__item {
+    animation: outbox-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}

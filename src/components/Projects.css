@@ -1,7 +1,18 @@
+/* Apilado (móvil, o sin soporte de animaciones ligadas al scroll): un proyecto debajo de otro. */
+.hscroll {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
 .projects {
   display: grid;
   gap: 1rem;
-  margin-top: clamp(2rem, 5vw, 3rem);
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hscroll__progress {
+  display: none;
 }
 
 .project {
@@ -188,4 +199,100 @@
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 0.5rem;
+}
+
+
+/* ───────── Pista horizontal fijada (escritorio) ─────────
+   La sección es alta y su contenido se queda fijo (sticky) mientras la pista de proyectos se desplaza de lado: cada
+   píxel de scroll vertical mueve un píxel la pista, así que el recorrido es el que el usuario espera. La animación
+   ligada al scroll empieza cuando el contenedor se fija y termina cuando se suelta.
+   Solo se activa con ventana grande (cada panel necesita sitio), sin «reducir movimiento» y con soporte de
+   animaciones ligadas al scroll. En cualquier otro caso queda el apilado de arriba. */
+@keyframes hs-move {
+  to {
+    transform: translateX(calc(100cqw - var(--track-w)));
+  }
+}
+
+@keyframes hs-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* La sección fijada es tan alta que no se «salta»: pintarla siempre evita saltos al llegar. */
+    #proyectos {
+      content-visibility: visible;
+    }
+
+    .hscroll {
+      --pw: min(88vw, 70rem);
+      --gap: 2rem;
+      --pad: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
+      --track-w: calc(var(--n) * var(--pw) + (var(--n) - 1) * var(--gap) + 2 * var(--pad));
+      --pin-h: calc(100vh - var(--bar-h));
+      position: relative;
+      /* Alto de la sección = lo que mide el contenido fijado + lo que hay que recorrer de lado. */
+      height: calc(var(--pin-h) + var(--track-w) - 100vw);
+      view-timeline: --hs block;
+    }
+
+    .hscroll__pin {
+      position: sticky;
+      top: var(--bar-h);
+      display: flex;
+      align-items: center;
+      height: var(--pin-h);
+      overflow: clip;
+      container-type: inline-size;
+    }
+
+    .projects {
+      position: relative;
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--gap);
+      width: var(--track-w);
+      max-width: none;
+      margin: 0;
+      padding: 0 var(--pad);
+      animation: hs-move linear both;
+      animation-timeline: --hs;
+      animation-range: cover calc(100vh - var(--bar-h)) cover calc(100% - 100vh);
+    }
+
+    .project {
+      flex: 0 0 var(--pw);
+    }
+
+    /* El móvil de la maqueta se ajusta al alto disponible para que el panel quepa en la ventana. */
+    .project__visual--phone .phone {
+      width: min(100%, 16rem, calc(var(--pin-h) * 0.4));
+    }
+
+    .hscroll__progress {
+      position: absolute;
+      right: var(--pad);
+      bottom: 1.2rem;
+      left: var(--pad);
+      display: block;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--line);
+    }
+
+    .hscroll__progress i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent-text);
+      transform-origin: left;
+      animation: hs-progress linear both;
+      animation-timeline: --hs;
+      animation-range: cover calc(100vh - var(--bar-h)) cover calc(100% - 100vh);
+    }
+  }
 }

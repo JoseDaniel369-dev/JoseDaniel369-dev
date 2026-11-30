@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n/I18nContext'
+import { Count } from './Count'
 import './JfoodNumbers.css'
 
 /** Bento con las cifras reales de JfooD (todas salen de su README). */
@@ -21,12 +22,16 @@ export function JfoodNumbers() {
       </article>
 
       <article className="tile card">
-        <strong className="tile__big">~340</strong>
+        <strong className="tile__big">
+          ~<Count to={340} />
+        </strong>
         <p>{n.foods}</p>
       </article>
 
       <article className="tile card">
-        <strong className="tile__big">100 %</strong>
+        <strong className="tile__big">
+          <Count to={100} /> %
+        </strong>
         <p>{n.local}</p>
       </article>
 

@@ -73,13 +73,28 @@ export const es = {
       { label: 'JfooD: app propia de código abierto', page: 'jfood' as const },
     ],
     photoAlt: 'Foto de Jose Daniel',
-    screensLabel: 'Elegir la maqueta del teléfono',
-    screenJfood: 'JfooD',
-    screenSe7en: 'Se7en',
+    screensLabel: 'Elegir qué se ve en el teléfono',
+    // Palabras del titular que se iluminan con la escena activa (sin signos de puntuación).
+    sceneWords: { web: 'Webs', app: 'apps', flow: 'automatizaciones' },
+    scenes: { web: 'Web', app: 'App', flow: 'Automatización' },
     shotAlt: 'Captura real de la web de Se7en Antequera en un móvil',
     captionReal: 'Captura real de la web de un cliente',
     captionMock: 'Maqueta ilustrativa de mi app',
+    captionFlow: 'Maqueta ilustrativa de una automatización',
+    chips: {
+      web: ['96 en velocidad móvil', 'Reserva en un toque'],
+      app: ['Funciona sin conexión', 'Sin cuenta ni anuncios'],
+      flow: ['IA con revisión humana', 'Probado antes de usarlo'],
+    },
+    flow: {
+      title: 'Consultas',
+      received: 'Consulta recibida',
+      sorted: 'La IA la clasifica',
+      row: 'Fila nueva en la hoja',
+      mail: 'Aviso por email',
+    },
   },
+  marquee: { label: 'Tecnologías con las que trabajo' },
   why: {
     eyebrow: 'Por qué una web',
     title: 'Tus clientes ya te están buscando. ¿Qué encuentran?',
@@ -207,6 +222,7 @@ export const es = {
   clients: {
     eyebrow: 'Para quién trabajo',
     title: 'Un desarrollador para cada tipo de equipo',
+    pick: 'Soy…',
     items: [
       {
         t: 'Pymes y negocios locales',
@@ -713,6 +729,7 @@ export const es = {
     legal: 'Aviso legal y privacidad',
     up: 'Volver arriba',
     nav: 'Enlaces del pie',
+    giga: 'Hablemos.',
   },
   legal: {
     title: 'Aviso legal y privacidad',

@@ -168,3 +168,253 @@
   background: var(--cloud);
   color: var(--ink);
 }
+
+
+/* ───────── Mini demostraciones de la cabecera de cada tarjeta ───────── */
+.sdemo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 5.6rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Web: la página esquemática y su nota de rendimiento. */
+.sdemo__page {
+  display: grid;
+  flex: 1;
+  gap: 0.4rem;
+}
+
+.sdemo__page i {
+  display: block;
+  height: 0.5rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.sdemo__page i:first-child {
+  width: 55%;
+  background: var(--albero);
+}
+
+.sdemo__page i:last-child {
+  width: 75%;
+}
+
+.sdemo__ring {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--menta) calc(var(--k) * 96%), rgba(255, 255, 255, 0.16) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent 63%, #000 65%);
+  mask: radial-gradient(farthest-side, transparent 63%, #000 65%);
+}
+
+/* El número va fuera de la máscara del anillo, superpuesto. */
+.sdemo--web {
+  position: relative;
+}
+
+.sdemo--web::after {
+  content: '96';
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 3.6rem;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+/* App: móvil con datos y el interruptor de red. */
+.sdemo__phone {
+  display: grid;
+  flex: none;
+  align-content: center;
+  gap: 0.35rem;
+  width: 3.2rem;
+  height: 100%;
+  padding: 0.4rem;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0.7rem;
+}
+
+.sdemo__phone i {
+  display: block;
+  height: 0.3rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.sdemo__net {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+.sdemo__icon {
+  position: absolute;
+  right: 3.6rem;
+  display: grid;
+  place-items: center;
+}
+
+.sdemo__icon--off {
+  opacity: 0;
+}
+
+.sdemo__switch {
+  display: block;
+  width: 2.8rem;
+  height: 1.5rem;
+  padding: 0.2rem;
+  border-radius: var(--r-pill);
+  background: var(--menta);
+}
+
+.sdemo__switch span {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateX(1.3rem); /* encendido: el pomo a la derecha */
+}
+
+/* Automatización: tres nodos y un paquete que los recorre. */
+.sdemo--flow {
+  gap: 0;
+}
+
+.sdemo__node {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--albero);
+  border-radius: 50%;
+}
+
+.sdemo__line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sdemo__line i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: var(--albero);
+  transform: translateX(120%);
+}
+
+@keyframes sdemo-ring {
+  0% {
+    --k: 0;
+  }
+  55%,
+  100% {
+    --k: 1;
+  }
+}
+
+@keyframes sdemo-knob {
+  0%,
+  35% {
+    transform: translateX(1.3rem);
+  }
+  50%,
+  85% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sdemo-switch {
+  0%,
+  35% {
+    background: var(--menta);
+  }
+  50%,
+  85% {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes sdemo-on {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  45%,
+  90% {
+    opacity: 0;
+  }
+}
+
+@keyframes sdemo-off {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  45%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes sdemo-packet {
+  0% {
+    transform: translateX(-100%);
+  }
+  45%,
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sdemo__ring {
+    animation: sdemo-ring 4.2s ease-in-out infinite;
+  }
+
+  .sdemo__switch {
+    animation: sdemo-switch 5s ease-in-out infinite;
+  }
+
+  .sdemo__switch span {
+    animation: sdemo-knob 5s ease-in-out infinite;
+  }
+
+  .sdemo__icon--on {
+    animation: sdemo-on 5s ease-in-out infinite;
+  }
+
+  .sdemo__icon--off {
+    animation: sdemo-off 5s ease-in-out infinite;
+  }
+
+  .sdemo__line i {
+    animation: sdemo-packet 2.4s ease-in-out infinite;
+  }
+
+  .sdemo__node + .sdemo__line i {
+    animation-delay: 1.2s;
+  }
+}
