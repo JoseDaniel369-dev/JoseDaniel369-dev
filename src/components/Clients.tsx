@@ -30,7 +30,7 @@ export function Clients() {
   }
 
   return (
-    <section className="section band--albero" id="clientes" aria-labelledby="clients-title">
+    <section className="section band--b" id="clientes" aria-labelledby="clients-title">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} title={c.title} id="clients-title" />
 

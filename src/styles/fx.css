@@ -4,74 +4,56 @@
    scroll, de @supports (animation-timeline: view()): sin eso la web se ve completa y quieta. Solo se animan
    transform y propiedades personalizadas (nunca el alto o el ancho), así que no mueven el resto de la página. */
 
-:root {
-  --band-noche: var(--noche);
-  --hot: #c8114f; /* la palabra activa del titular y los realces de acción: 5,5:1 sobre la cal */
-}
-
-:root[data-theme='dark'] {
-  --band-noche: #05061a;
-  --hot: #ff7aa5;
-}
-
-:root[data-offline='true'] {
-  --hot: #8a5100;
-}
-
-:root[data-offline='true'][data-theme='dark'] {
-  --hot: #ffb340;
-}
-
 /* ───────── Bandas ─────────
    .band--x pinta el fondo de todo el elemento y recoloca las variables de sus hijos para que sigan siendo legibles.
-   .bandvars--x solo recoloca las variables (para una columna dentro de una sección que ya tiene su fondo). */
+   .bandvars--x solo recoloca las variables (para una columna dentro de una sección que ya tiene su fondo).
+   noche = el fondo más profundo · a = franja de color oscura (texto claro) · b = franja de color clara (texto oscuro). */
 .band--noche,
 .bandvars--noche {
   --ink: #fff;
-  --cloud: var(--noche);
-  --muted: #c3c6ea;
+  --cloud: var(--band-noche);
+  --muted: color-mix(in srgb, #fff 82%, var(--band-noche));
   --line: rgba(255, 255, 255, 0.2);
   --surface: rgba(255, 255, 255, 0.07);
   --surface-2: rgba(255, 255, 255, 0.12);
-  --accent-text: var(--albero);
+  --accent-text: var(--realce);
   --accent-soft: rgba(255, 255, 255, 0.12);
-  --focus: var(--albero);
-  --hot: var(--albero);
+  --focus: var(--realce);
+  --hot: var(--realce);
   --mint-ink: #5be0aa;
   color: #fff;
 }
 
-.band--cobalto,
-.bandvars--cobalto {
+.band--a,
+.bandvars--a {
   --ink: #fff;
-  --cloud: var(--cobalto);
-  --muted: #e6e8ff;
+  --cloud: var(--banda-a);
+  --muted: color-mix(in srgb, #fff 90%, var(--banda-a));
   --line: rgba(255, 255, 255, 0.32);
-  /* Las tarjetas oscurecen el cobalto (no lo aclaran): el texto claro conserva el contraste. */
-  --surface: rgba(15, 16, 53, 0.26);
-  --surface-2: rgba(15, 16, 53, 0.38);
-  --accent-text: #ffe08a;
-  /* Oscurece el cobalto en vez de aclararlo: así el amarillo de las etiquetas conserva el contraste (≥ 4,5:1). */
-  --accent-soft: rgba(15, 16, 53, 0.3);
+  /* Las tarjetas oscurecen la banda (no la aclaran): el texto claro conserva el contraste. */
+  --surface: rgba(0, 0, 0, 0.26);
+  --surface-2: rgba(0, 0, 0, 0.38);
+  --accent-text: var(--banda-a-realce);
+  --accent-soft: rgba(0, 0, 0, 0.3);
   --focus: #fff;
-  --hot: #ffe08a;
+  --hot: var(--banda-a-realce);
   --mint-ink: #7cf0c0;
   color: #fff;
 }
 
-.band--albero,
-.bandvars--albero {
-  --ink: var(--noche);
-  --cloud: var(--albero);
-  --muted: #4a3b00;
-  --line: rgba(15, 16, 53, 0.28);
+.band--b,
+.bandvars--b {
+  --ink: var(--fondo);
+  --cloud: var(--banda-b);
+  --muted: color-mix(in srgb, var(--fondo) 80%, var(--banda-b));
+  --line: color-mix(in srgb, var(--fondo) 30%, transparent);
   --surface: rgba(255, 255, 255, 0.55);
   --surface-2: rgba(255, 255, 255, 0.78);
-  --accent-text: var(--noche);
-  --accent-soft: rgba(15, 16, 53, 0.1);
-  --focus: var(--noche);
-  --hot: var(--noche);
-  color: var(--noche);
+  --accent-text: var(--fondo);
+  --accent-soft: color-mix(in srgb, var(--fondo) 10%, transparent);
+  --focus: var(--fondo);
+  --hot: var(--fondo);
+  color: var(--fondo);
 }
 
 .band--accion {
@@ -89,12 +71,12 @@
   background: var(--band-noche);
 }
 
-.band--cobalto {
-  background: var(--cobalto);
+.band--a {
+  background: var(--banda-a);
 }
 
-.band--albero {
-  background: var(--albero);
+.band--b {
+  background: var(--banda-b);
 }
 
 .band--tint {
@@ -105,25 +87,25 @@
   background: var(--band-noche);
 }
 
-.band--albero ::selection,
-.bandvars--albero ::selection {
-  background: var(--noche);
-  color: var(--albero);
+.band--b ::selection,
+.bandvars--b ::selection {
+  background: var(--fondo);
+  color: var(--banda-b);
 }
 
-/* Dentro de las bandas cobalto y albero el botón de acción se invierte (noche) para no confundirse con el fondo. */
-.band--cobalto .btn--primary,
-.bandvars--cobalto .btn--primary,
-.band--albero .btn--primary,
-.bandvars--albero .btn--primary {
-  background: var(--noche);
-  color: #fff;
+/* Dentro de las bandas A y B el botón de acción se invierte (fondo oscuro) para no confundirse con el fondo. */
+.band--a .btn--primary,
+.bandvars--a .btn--primary,
+.band--b .btn--primary,
+.bandvars--b .btn--primary {
+  background: var(--fondo);
+  color: var(--tinta);
 }
 
 .band--noche .btn--outline,
 .bandvars--noche .btn--outline,
-.band--cobalto .btn--outline,
-.bandvars--cobalto .btn--outline {
+.band--a .btn--outline,
+.bandvars--a .btn--outline {
   border-color: rgba(255, 255, 255, 0.5);
   background: transparent;
   color: #fff;
@@ -131,21 +113,21 @@
 
 .band--noche .btn--outline:hover,
 .bandvars--noche .btn--outline:hover,
-.band--cobalto .btn--outline:hover,
-.bandvars--cobalto .btn--outline:hover {
+.band--a .btn--outline:hover,
+.bandvars--a .btn--outline:hover {
   border-color: #fff;
   background: rgba(255, 255, 255, 0.14);
 }
 
-.band--albero .btn--outline,
-.bandvars--albero .btn--outline {
-  border-color: var(--noche);
+.band--b .btn--outline,
+.bandvars--b .btn--outline {
+  border-color: var(--fondo);
   background: transparent;
 }
 
-.band--albero .btn--outline:hover,
-.bandvars--albero .btn--outline:hover {
-  background: rgba(15, 16, 53, 0.1);
+.band--b .btn--outline:hover,
+.bandvars--b .btn--outline:hover {
+  background: color-mix(in srgb, var(--fondo) 10%, transparent);
 }
 
 /* ───────── Fondo animado (aurora) ─────────
@@ -157,7 +139,7 @@
   z-index: -1;
   overflow: clip;
   pointer-events: none;
-  background: radial-gradient(38rem 26rem at 0% 100%, color-mix(in srgb, var(--cobalto) 16%, transparent), transparent 70%);
+  background: radial-gradient(38rem 26rem at 0% 100%, color-mix(in srgb, var(--banda-a) 22%, transparent), transparent 70%);
 }
 
 .aurora::before,
@@ -172,30 +154,22 @@
 .aurora::before {
   top: -34%;
   right: -14%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--bugambilla)) 34%, transparent), transparent);
+  /* Sobre un fondo oscuro las manchas brillan: poca opacidad para que el texto no pierda contraste. */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--accion)) 14%, transparent), transparent);
 }
 
 .aurora::after {
   bottom: -46%;
   left: 34%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--albero)) 52%, transparent), transparent);
-}
-
-/* Sobre un fondo oscuro las manchas brillan: menos opacidad para que el texto no pierda contraste. */
-:root[data-theme='dark'] .aurora::before {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--bugambilla)) 26%, transparent), transparent);
-}
-
-:root[data-theme='dark'] .aurora::after {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--albero)) 16%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--banda-b)) 16%, transparent), transparent);
 }
 
 .band--noche .aurora::before {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--bugambilla)) 55%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-a, var(--accion)) 30%, transparent), transparent);
 }
 
 .band--noche .aurora::after {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--cobalto)) 70%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aurora-b, var(--banda-a)) 70%, transparent), transparent);
 }
 
 @keyframes drift-a {
@@ -332,5 +306,117 @@
       animation-timeline: view();
       animation-range: entry 0% cover 25%;
     }
+  }
+}
+
+/* ───────── Entradas con movimiento (.pop) ─────────
+   Cada elemento entra con su propia línea de tiempo ligada al scroll: sube, se endereza desde un giro leve y gana
+   escala. En una columna (móvil) entran de uno en uno; los impares giran a un lado y los pares al otro.
+   Solo para bloques que NO estén en la primera pantalla (nunca en el hero ni en la cabecera de un caso: pueden ser
+   el LCP). Los carruseles de móvil usan su propia línea de tiempo con nombre (Projects.css, Principles.css): dentro
+   de un contenedor con scroll, `view()` mediría el scroll de ese contenedor y no el de la página. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(4rem) scale(0.92) rotate(var(--pop-r, 0deg));
+  }
+}
+
+/* Lámina: una franja de color que sube sobre la anterior mientras se endereza. */
+@keyframes sheet {
+  from {
+    transform: translateY(3rem) scale(0.95);
+    border-top-left-radius: 3.5rem;
+    border-top-right-radius: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pop {
+      --pop-r: -2.5deg;
+      transform-origin: 0% 100%;
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(75%, 18rem);
+    }
+
+    .pop:nth-child(even) {
+      --pop-r: 2.5deg;
+      transform-origin: 100% 100%;
+    }
+
+    @media (max-width: 899px) {
+      .section.band--noche,
+      .section.band--a,
+      .section.band--b {
+        transform-origin: center top;
+        animation: sheet linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+}
+
+/* Láminas: en pantallas estrechas las franjas de color llevan las esquinas de arriba redondeadas. */
+@media (max-width: 899px) {
+  .section.band--noche,
+  .section.band--a,
+  .section.band--b {
+    border-radius: 2rem 2rem 0 0;
+  }
+}
+
+/* ───────── Respuesta al tacto ─────────
+   En pantallas táctiles (sin hover) lo que se pulsa suelta una onda desde el punto exacto del dedo (touchFx.ts escribe
+   --tx/--ty y data-press) y las tarjetas se hunden mientras se mantienen pulsadas. */
+@keyframes press-wave {
+  from {
+    opacity: 1;
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 50%));
+  }
+  to {
+    opacity: 0;
+    clip-path: circle(150% at var(--tx, 50%) var(--ty, 50%));
+  }
+}
+
+@media (hover: none) {
+  .service,
+  .project__card,
+  .principles li,
+  .client {
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .service:active,
+  .project__card:active,
+  .principles li:active,
+  .client:active {
+    transform: scale(0.975);
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .btn,
+  .hero__screens button,
+  .clients__tabs button,
+  .tchip span,
+  .seg__opt span,
+  .sheet a,
+  .icon-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-press]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in srgb, currentColor 32%, transparent);
+    pointer-events: none;
+    animation: press-wave 0.55s ease-out both;
   }
 }

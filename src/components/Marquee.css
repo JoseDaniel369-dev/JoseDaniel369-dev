@@ -71,6 +71,45 @@
   .marquee:hover .marquee__track {
     animation-play-state: paused;
   }
+
+  /* Además de correr sola, cada fila se desplaza con el scroll (propiedad `translate`, que no choca con la
+     `transform` de la animación continua): al bajar acelera y al subir da marcha atrás. Mientras la cinta cruza la
+     pantalla recorre 50 vw en sentidos opuestos. */
+  @supports (animation-timeline: view()) {
+    .marquee__track--fwd {
+      animation: marquee-fwd 52s linear infinite, marquee-par-fwd linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+
+    .marquee__track--back {
+      animation: marquee-back 60s linear infinite, marquee-par-back linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+
+    .marquee:hover .marquee__track {
+      animation-play-state: paused, running;
+    }
+  }
+}
+
+@keyframes marquee-par-fwd {
+  from {
+    translate: 25vw 0;
+  }
+  to {
+    translate: -25vw 0;
+  }
+}
+
+@keyframes marquee-par-back {
+  from {
+    translate: -25vw 0;
+  }
+  to {
+    translate: 25vw 0;
+  }
 }
 
 /* Sin movimiento no hay nada que recorrer: las dos filas se quedan quietas y se parten en líneas. */

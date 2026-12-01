@@ -8,13 +8,13 @@ export function Process() {
   const p = t.process
 
   return (
-    <section className="section band--cobalto" id="proceso" aria-labelledby="process-title">
+    <section className="section band--a" id="proceso" aria-labelledby="process-title">
       <div className="wrap">
         <SectionHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} id="process-title" />
 
         <ol className="steps">
           {p.steps.map((st, i) => (
-            <li key={st.t} className="stepc">
+            <li key={st.t} className="stepc pop">
               <span className="stepc__n" aria-hidden="true">
                 {i + 1}
               </span>

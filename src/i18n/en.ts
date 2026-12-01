@@ -43,7 +43,6 @@ export const en: Dict = {
     nav: 'Main',
     menu: 'Open menu',
     closeMenu: 'Close menu',
-    theme: 'Switch between light and dark theme',
     lang: 'Cambiar idioma a español',
     langShort: 'ES',
     airplane: 'Airplane mode',
@@ -81,11 +80,6 @@ export const en: Dict = {
     captionReal: "Real screenshot of a client's website",
     captionMock: 'Illustrative mockup of my app',
     captionFlow: 'Illustrative mockup of an automation',
-    chips: {
-      web: ['96 for mobile speed', 'Book in one tap'],
-      app: ['Works offline', 'No account, no ads'],
-      flow: ['AI with human review', 'Tested before it goes live'],
-    },
     flow: {
       title: 'Enquiries',
       received: 'Enquiry received',
@@ -182,7 +176,7 @@ export const en: Dict = {
         includes: [
           'Web or mobile application (React, React Native and Expo)',
           'Internal dashboard or custom management tool',
-          'API and database (Node.js, PHP, SQLite and MySQL)',
+          'API and database (Node.js, SQLite and MySQL)',
           'Offline support when the app needs it',
           'Documented code, handed over to you',
         ],
@@ -590,7 +584,7 @@ export const en: Dict = {
       },
       vite: { name: 'Vite', where: 'In this portfolio, alongside React.' },
       tailwind: { name: 'Tailwind CSS', where: 'In Se7en Antequera: the design system, built mobile-first.' },
-      php: { name: 'PHP', where: 'For backends and server-side websites, alongside MySQL, when the project calls for it.' },
+      gsap: { name: 'GSAP', where: 'On Se7en Antequera: the scroll-driven animations.' },
       mysql: { name: 'MySQL', where: 'Relational database for applications with several users and shared data.' },
       cloudflare: { name: 'Cloudflare', where: 'In Se7en Antequera: hosts the site, which updates itself on every push to GitHub.' },
       searchconsole: {
@@ -622,7 +616,6 @@ export const en: Dict = {
     goJfood: 'Case study: JfooD',
     goLegal: 'Legal notice and privacy',
     quote: 'Get a quote',
-    theme: 'Switch between light and dark theme',
     langTo: 'Switch to Spanish',
     airplaneOn: 'Turn on airplane mode',
     airplaneOff: 'Turn off airplane mode',
@@ -775,7 +768,7 @@ export const en: Dict = {
       {
         h: 'Cookies and browser storage',
         p: [
-          'This site does not use tracking or advertising cookies. It stores in your browser (localStorage) only your light or dark theme preference and, if you write a message while offline, the message waiting to be sent.',
+          'This site does not use tracking or advertising cookies. It stores in your browser (localStorage) only the message waiting to be sent, if you write one while offline.',
           'Visit analytics, when active, are aggregated, use no cookies and do not identify people.',
         ],
       },

@@ -64,3 +64,82 @@
   margin-top: 0.4rem;
   color: var(--muted);
 }
+
+/* ───────── Carrusel deslizable (móvil, < 900 px) ─────────
+   Los principios pasan a tarjetas que se deslizan de lado con imán al borde, sobresaliendo hasta el borde de la pantalla.
+   La barra de debajo avanza con el dedo (--p lo escribe useSnapProgress). En escritorio sigue la lista con filetes. */
+.principles__box {
+  min-width: 0;
+}
+
+.principles__bar {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .principles {
+    display: flex;
+    gap: 0.9rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 0.5rem;
+    border-top: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    view-timeline: --pr block;
+  }
+
+  .principles::-webkit-scrollbar {
+    display: none;
+  }
+
+  .principles li {
+    flex: 0 0 min(78vw, 20rem);
+    padding: 1.3rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    scroll-snap-align: start;
+  }
+
+  .principles__bar {
+    display: block;
+    height: 3px;
+    margin-top: 1rem;
+    border-radius: 3px;
+    background: var(--line);
+  }
+
+  .principles__bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent-text);
+    transform: scaleX(calc(0.2 + var(--p, 0) * 0.8));
+    transform-origin: left;
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .principles li {
+      --pop-r: -2.5deg;
+      transform-origin: 0% 100%;
+      animation: pop linear both;
+      animation-timeline: --pr;
+      animation-range: entry 0% entry 65%;
+    }
+
+    .principles li:nth-child(even) {
+      --pop-r: 2.5deg;
+      transform-origin: 100% 100%;
+    }
+
+    .principles li:nth-child(2) { animation-range: entry 6% entry 71%; }
+    .principles li:nth-child(3) { animation-range: entry 12% entry 77%; }
+    .principles li:nth-child(4) { animation-range: entry 18% entry 83%; }
+    .principles li:nth-child(5) { animation-range: entry 24% entry 89%; }
+  }
+}

@@ -23,8 +23,8 @@
   width: 2.2rem;
   height: 2.2rem;
   border-radius: 0.7rem;
-  background: var(--ink);
-  color: var(--cloud);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1rem;

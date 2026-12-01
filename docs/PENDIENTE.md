@@ -43,8 +43,7 @@ Quedan en `src/i18n/es.ts` y `en.ts`. Si alguno no es verdad para ti, cámbialo 
   conexión») y los botones de cierre de cada caso («Quiero una web así» / «Quiero una app así»). No cambió ningún dato
   ni compromiso.
 - [ ] **Textos nuevos del rediseño del 1 de diciembre** (todos salen de afirmaciones que ya estaban en la web, pero
-  confirma que los quieres): las **fichas del teléfono del hero** (`hero.chips`: «96 en velocidad móvil», «Reserva en un
-  toque», «Funciona sin conexión», «Sin cuenta ni anuncios», «IA con revisión humana», «Probado antes de usarlo»), la
+  confirma que los quieres): la
   **maqueta de automatización** (`hero.flow`: consulta recibida → la IA la clasifica → fila en la hoja → aviso por email;
   es una maqueta ilustrativa, no un caso real), el selector **«Soy…»** de Clientes (`clients.pick`) y el titular gigante del
   pie (`footer.giga`: «Hablemos.»).
@@ -153,7 +152,7 @@ actualizados.
   (`MSYS_NO_PATHCONV=1` es necesario en Git Bash; la clave puede ser falsa, las pruebas interceptan la petición.)
   La integración continua ya lo hace así (`.github/workflows/ci.yml`).
 - **Probar en local:** `npm run build` y `npx vite preview`. En desarrollo, `npm run dev`; el modo avión se fuerza con
-  `?offline=1` y el tema con `?theme=dark|light`. Para probar la subruta de GitHub Pages:
+  `?offline=1`. La web es solo oscura: no hay selector de tema ni `?theme`. Para probar la subruta de GitHub Pages:
   `BASE=/JoseDaniel369-dev/ npm run build && BASE=/JoseDaniel369-dev/ npx vite preview`.
 - **Páginas y rutas:** `src/routes.ts` es la única fuente de URLs. El prerender (`scripts/prerender.mjs`) recorre
   `paths` y escribe una página por ruta e idioma, más `404.html`, `sitemap.xml` y `robots.txt`. Cada página es un
@@ -167,22 +166,31 @@ actualizados.
   «Activar el modo avión») o con la demostración del caso de JfooD; mientras está activo, el aviso bajo la barra lleva un
   interruptor para volver a conectar. Las pruebas esperan a `html[data-hydrated]` (lo pone `App.tsx`), ya no a la hora de
   la barra.
-- **Diseño y paleta (rediseño «máximo impacto» del 1 de diciembre):** «Málaga a pleno sol». Los colores viven en
-  `src/styles/tokens.css` (cal `--cal`, azul noche `--noche`, cobalto = información, bugambilla = acción, albero = realce) y
-  los nombres antiguos (`--cloud`, `--ink`, `--accent`…) siguen existiendo apuntando a ellos. `src/styles/fx.css` define las
-  **bandas** de color (`.band--noche|cobalto|albero|accion|tint`: pintan el fondo y recolocan las variables de sus hijos para
-  que el texto siga legible; `.bandvars--x` solo recoloca las variables, `.bg-noche` solo el fondo), el fondo animado
-  `.aurora`, la tipografía cinética y las cifras que cuentan. Contrastes comprobados con un script (todos ≥ 4,5:1);
-  en modo avión el cobalto y la acción pasan a ámbar. Los cambios de color de las pruebas de accesibilidad (axe) se
-  vigilan en `tests/site.spec.ts`.
+- **Diseño y paleta (rediseño «máximo impacto» del 1 de diciembre):** web solo oscura, paleta «negro editorial + azul
+  eléctrico». Los colores se definen una sola vez, **por función**, en el primer bloque de `src/styles/tokens.css`
+  (`--fondo`, `--superficie`, `--tinta`, `--tenue`, `--accion` = botones que llevan a contactar, `--info` = enlaces y
+  etiquetas, `--banda-a` = franja oscura de color, `--banda-b` = franja clara, `--avion` = modo avión). Cambiar de paleta
+  es cambiar esos valores; el resto (`--cloud`, `--ink`, `--accent`…) son alias. `src/styles/fx.css` define las **bandas**
+  (`.band--noche|a|b|accion|tint`: pintan el fondo y recolocan las variables de sus hijos para que el texto siga legible;
+  `.bandvars--x` solo recoloca las variables, `.bg-noche` solo el fondo), el fondo animado `.aurora`, la tipografía
+  cinética y las cifras que cuentan. El script que comprobó el contraste no se guarda en el repositorio: al cambiar de paleta, comprueba que
+  el texto sobre cada fondo, el botón de acción, las bandas y el modo avión llegan a 4,5:1. En modo
+  avión la acción y la banda A pasan al color de aviso (`--avion`). Las pruebas de accesibilidad (axe) lo vigilan en
+  `tests/site.spec.ts`. Favicon: monograma JD con la D cuadrada (para que no se lea «JP»), en `public/favicon.svg`; el
+  enlace lleva `?v=3` para saltarse la caché del navegador. Si se cambian los colores, hay que regenerar también
+  `public/apple-touch-icon.png` (180×180, cuadrado) y las imágenes para compartir (`node scripts/og-image.mjs`).
 - **Movimiento:** casi todo es CSS y solo existe con `prefers-reduced-motion: no-preference` (y, lo que depende del scroll,
   con soporte de `animation-timeline: view()`); sin eso la web se ve estática y completa. Qué hay y dónde vive:
   - **Hero** (`Hero.tsx`/`Hero.css`): tres escenas en el teléfono (web de Se7en, app JfooD, maqueta de automatización
     `Screen id="flow"`) sincronizadas con el titular (la palabra de la escena activa se ilumina; `hero.sceneWords` en los
     textos). El «reloj» de la rotación es la barra de progreso de la pestaña activa: al terminar su animación CSS
-    (`onAnimationEnd`) pasa a la siguiente escena; el puntero encima la pausa y elegir una pestaña la detiene. En pantallas
-    de menos de 960 px el teléfono se oculta: con él, la captura (65 KB) competía con el CSS y las fuentes del primer
-    pintado y Lighthouse móvil bajaba de 91 a 89.
+    (`onAnimationEnd`) pasa a la siguiente escena; el puntero encima la pausa y elegir una pestaña la detiene. **En móvil
+    (< 960 px) el teléfono va bajo los botones**, entra girando ligado al scroll (`phone-scroll`, solo transform: con
+    opacidad intermedia Lighthouse medía un contraste falso en el «9:41») y se cambia de escena **deslizando el dedo**
+    (`swipeScene` en `src/lib/swipe.ts`, `touch-action: pan-y`). Su captura (65 KB) se pide cuando el navegador está
+    inactivo (`shotReady` en `Hero.tsx`; en pantallas anchas, al hidratar): pedida durante el primer pintado bajaba
+    Lighthouse móvil de 91 a 89 (LCP +250 ms); diferida da 91–92. El texto del hero se aleja al salir (`hero-out`) y la
+    `.aurora` se apaga con el scroll.
   - **Cinta de tecnologías** (`Marquee.tsx`): dos filas en sentidos opuestos. Los trazos de los iconos se definen una vez
     (`<defs>`, enlazados con `<use>`) para no duplicar decenas de KB en el HTML.
   - **Tipografía cinética** (`Words.tsx`, `SectionHead.tsx`): cada palabra de un título lleva su máscara `.kw`; en los `h2`
@@ -200,6 +208,21 @@ actualizados.
   - **Cifras que cuentan** (`Count.tsx`, `fx.css`): contador CSS (`@property --n` + `counter()`); el número real está siempre
     en el HTML y el animado es decoración. Los anillos de Lighthouse usan `--k`.
   - **Fondo animado** (`.aurora`): dos manchas con degradados radiales (sin filtros de desenfoque).
+  - **Móvil dinámico (ronda del 1 de diciembre).** Entradas `.pop` (`fx.css`): cada bloque entra con su propia línea de
+    tiempo `view()` (sube, escala y se endereza desde ±2,5°); va en los `li` de Servicios, los pasos de Proceso y los dos
+    bloques de Contacto. **Nunca en el hero ni en la cabecera de un caso** (LCP) y sin opacidad intermedia en lo que tenga
+    texto fijo en pantalla. **Dentro de un contenedor con scroll, `view()` mide el scroll de ese contenedor**, no el de la
+    página: por eso las tarjetas de los carruseles usan una línea de tiempo con nombre declarada en el propio carrusel
+    (`view-timeline: --pj` / `--pr`). **Cinta**: además de correr sola, cada fila se desplaza con el scroll con la
+    propiedad `translate` (no choca con `transform`). **Carruseles** (< 900 px, `Projects.css` y `Principles.css`):
+    `scroll-snap-type: x mandatory`, la siguiente tarjeta asoma y una barra de progreso (`--p`, que escribe
+    `useSnapProgress`); el de Principios solo es enfocable con teclado mientras desborda (axe:
+    `scrollable-region-focusable`). De 900 a 999 px los proyectos siguen apilados y desde 1000 px va la pista fijada.
+    **Láminas**: por debajo de 900 px las franjas `.section.band--noche|a|b` llevan esquinas superiores de 2 rem y suben
+    sobre la anterior al entrar (`sheet`). **Tacto** (`src/lib/touchFx.ts`, solo `(hover: none)` y sin «reducir
+    movimiento»): onda desde el punto del dedo en botones, pestañas y enlaces de la hoja del menú (`data-press` +
+    `--tx/--ty`); las tarjetas se hunden con `:active`. **Si cambias el contenido de Proyectos o Principios, vuelve a medir
+    las alturas de `content-visibility` de `tokens.css`** (hay un tramo propio para 900–999 px).
   - **Transición entre páginas** (`@view-transition`) y **FAQ** (`::details-content`): como antes. **Cada
     `view-transition-name` debe ser único en su página** o el navegador cancela la transición sin avisar (lo vigila
     `tests/motion.spec.ts`).

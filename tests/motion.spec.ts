@@ -54,6 +54,17 @@ test.describe('Aparición al hacer scroll', () => {
         await frames(page)
         expect(await opacityOf(item), `.reveal nº ${i} (${await item.evaluate((n) => n.className)})`).toBe(1)
       }
+
+      // Lo mismo para las entradas con movimiento (.pop) y para las tarjetas de los carruseles de móvil.
+      await expect(page.locator('.hero .pop, .case__head .pop')).toHaveCount(0)
+      const pops = page.locator('.pop, .project, .principles li')
+      const popCount = await pops.count()
+      for (let i = 0; i < popCount; i++) {
+        const item = pops.nth(i)
+        await item.evaluate((node) => node.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }))
+        await frames(page)
+        expect(await opacityOf(item), `entrada nº ${i} (${await item.evaluate((n) => n.className)})`).toBe(1)
+      }
     })
   }
 
@@ -242,8 +253,15 @@ test.describe('Cinta de tecnologías', () => {
   test('las dos filas corren en sentidos opuestos', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    const names = await page.locator('.marquee__track').evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName))
+    const names = await page
+      .locator('.marquee__track')
+      .evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName.split(', ')[0]))
     expect(names).toEqual(['marquee-fwd', 'marquee-back'])
+    // Además, cada fila se desplaza con el scroll (propiedad `translate`, en sentidos opuestos).
+    const par = await page
+      .locator('.marquee__track')
+      .evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName.split(', ')[1]))
+    expect(par).toEqual(['marquee-par-fwd', 'marquee-par-back'])
   })
 })
 
@@ -336,7 +354,7 @@ test.describe('Con «reducir movimiento» la web queda estática', () => {
     expect(state.faq).not.toContain('block-size')
   })
 
-  test('ni fondo animado, ni palabras que suben, ni cinta, ni contadores, ni inclinación; los proyectos se apilan', async ({ page }) => {
+  test('ni fondo animado, ni palabras que suben, ni cinta, ni contadores, ni inclinación; los proyectos se apilan', async ({ page }, info) => {
     await page.goto('/')
     await ready(page)
     const state = await page.evaluate(() => {
@@ -353,6 +371,90 @@ test.describe('Con «reducir movimiento» la web queda estática', () => {
         real: cs('.count__real').opacity,
       }
     })
-    expect(state).toEqual({ aurora: 'none', words: 'none', marquee: 'none', track: 'none', stacked: 'grid', tilt: 'none', bar: 'none', counter: 'none', real: '1' })
+    // En móvil los proyectos son un carrusel que se desliza con el dedo (no es movimiento): ahí es flex.
+    const stacked = info.project.name === 'mobile' ? 'flex' : 'grid'
+    expect(state).toEqual({ aurora: 'none', words: 'none', marquee: 'none', track: 'none', stacked, tilt: 'none', bar: 'none', counter: 'none', real: '1' })
+  })
+})
+
+test.describe('Móvil: teléfono del hero, deslizar y tocar', () => {
+  test.beforeEach(async ({ page: _page }, info) => {
+    test.skip(info.project.name !== 'mobile', 'Solo en móvil')
+  })
+
+  // Playwright no trae gesto de arrastre táctil: se emiten los dos eventos de puntero que recibe el hero.
+  const swipe = (page: Page, dx: number) =>
+    page.locator('.hero__stage').evaluate((el, dx) => {
+      const r = el.getBoundingClientRect()
+      const x = r.left + r.width / 2
+      const y = r.top + r.height / 2
+      const init = { pointerType: 'touch', isPrimary: true, bubbles: true, clientY: y }
+      el.dispatchEvent(new PointerEvent('pointerdown', { ...init, clientX: x }))
+      el.dispatchEvent(new PointerEvent('pointerup', { ...init, clientX: x + dx }))
+    }, dx)
+
+  test('el teléfono se ve bajo los botones y un deslizamiento cambia de escena y detiene la rotación', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    await expect(page.locator('.hero__phone')).toBeVisible()
+    const word = (scene: string) => page.locator(`.hero__title .scene-word[data-scene="${scene}"]`)
+    await expect(word('web')).toHaveClass(/is-on/)
+
+    await swipe(page, -90) // hacia la izquierda: escena siguiente
+    await expect(word('app')).toHaveClass(/is-on/)
+    await swipe(page, 90) // hacia la derecha: escena anterior
+    await expect(word('web')).toHaveClass(/is-on/)
+    await swipe(page, 10) // un gesto corto no hace nada
+    await expect(word('web')).toHaveClass(/is-on/)
+    await expect(page.locator('.hero__bar')).toHaveCount(0)
+  })
+
+  test('los proyectos y los principios son carruseles con imán y su barra avanza al deslizar', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    for (const [list, box] of [
+      ['.projects', '.hscroll__pin'],
+      ['.principles', '.principles__box'],
+    ]) {
+      const info = await page.locator(list).evaluate((el) => ({
+        overflows: el.scrollWidth > el.clientWidth,
+        snap: getComputedStyle(el).scrollSnapType,
+      }))
+      expect(info.overflows, `${list} desborda de lado`).toBe(true)
+      expect(info.snap, `${list} con imán`).toContain('x')
+
+      await page.locator(list).evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }))
+      await expect
+        .poll(() => page.locator(box).evaluate((el) => Number(el.style.getPropertyValue('--p'))), { message: `${list}: progreso` })
+        .toBeGreaterThan(0.95)
+    }
+  })
+
+  test('el botón suelta una onda al tocarlo y la retira al terminar', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    // Se mide en un botón que no navega: la pestaña «App» del teléfono.
+    const tab = page.locator('.hero__screens').getByRole('button', { name: 'App', exact: true })
+    await tab.scrollIntoViewIfNeeded()
+    const box = (await tab.boundingBox())!
+    await page.touchscreen.tap(box.x + box.width * 0.3, box.y + box.height / 2)
+    await expect(tab).toHaveAttribute('data-press', '')
+    expect(await tab.evaluate((n) => n.style.getPropertyValue('--tx'))).not.toBe('')
+    await expect(tab).not.toHaveAttribute('data-press', '', { timeout: 3000 })
+  })
+})
+
+test.describe('Móvil con «reducir movimiento»: sin onda al tocar', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('no se escribe ninguna onda', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', 'Solo en móvil')
+    await page.goto('/')
+    await ready(page)
+    const tab = page.locator('.hero__screens').getByRole('button', { name: 'App', exact: true })
+    await tab.scrollIntoViewIfNeeded()
+    const box = (await tab.boundingBox())!
+    await page.touchscreen.tap(box.x + box.width * 0.3, box.y + box.height / 2)
+    await expect(tab).not.toHaveAttribute('data-press', '')
   })
 })

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useState, useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { ArrowRight, Copy, Download, FileDown, Globe, Languages, Phone, Plane, Search, SunMoon } from 'lucide-react'
+import { ArrowRight, Copy, Download, FileDown, Globe, Languages, Phone, Plane, Search } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
-import { toggleTheme } from '../hooks/useTheme'
 import { profile } from '../data/profile'
 import { whatsappHref } from '../lib/contact'
 import type { IndexablePage } from '../routes'
@@ -31,7 +30,7 @@ const ICON = 17
 
 /**
  * Paleta de comandos estilo "Spotlight" de móvil: ⌘K / Ctrl+K o "/" para abrirla, saltar a una sección,
- * cambiar tema o idioma, activar el modo avión o contactar. Usa <dialog> nativo (foco atrapado y Esc gratis).
+ * cambiar idioma, activar el modo avión o contactar. Usa <dialog> nativo (foco atrapado y Esc gratis).
  */
 export function CommandPalette() {
   const { t, otherHref, href, sec } = useI18n()
@@ -134,17 +133,6 @@ export function CommandPalette() {
         run: goTo(sec('contacto')),
       },
 
-      {
-        id: 'theme',
-        group: 'actions',
-        label: p.theme,
-        keywords: 'tema oscuro claro dark light theme',
-        icon: <SunMoon size={ICON} aria-hidden="true" />,
-        run: () => {
-          setOpen(false)
-          toggleTheme()
-        },
-      },
       {
         id: 'lang',
         group: 'actions',

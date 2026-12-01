@@ -198,7 +198,7 @@
 
 .sdemo__page i:first-child {
   width: 55%;
-  background: var(--albero);
+  background: var(--realce);
 }
 
 .sdemo__page i:last-child {
@@ -303,7 +303,7 @@
   flex: none;
   width: 1.5rem;
   height: 1.5rem;
-  border: 2px solid var(--albero);
+  border: 2px solid var(--realce);
   border-radius: 50%;
 }
 
@@ -321,7 +321,7 @@
   left: 0;
   width: 35%;
   height: 100%;
-  background: var(--albero);
+  background: var(--realce);
   transform: translateX(120%);
 }
 

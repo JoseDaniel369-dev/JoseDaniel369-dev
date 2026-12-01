@@ -311,7 +311,7 @@
 /* Sobre el color de acción, el botón principal pasa a blanco para no confundirse con el fondo. */
 .casecta__card .btn--primary {
   background: #fff;
-  color: var(--noche);
+  color: var(--fondo);
 }
 
 .casecta__card .btn--outline {

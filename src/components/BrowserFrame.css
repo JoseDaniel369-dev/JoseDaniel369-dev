@@ -3,7 +3,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #0f1035;
+  background: var(--band-noche);
   box-shadow: var(--shadow);
 }
 
@@ -12,7 +12,7 @@
   align-items: center;
   gap: 0.8rem;
   padding: 0.55rem 0.8rem;
-  background: #1a2336;
+  background: color-mix(in srgb, #fff 9%, var(--band-noche));
 }
 
 .browser__dots {
@@ -33,7 +33,7 @@
   padding: 0.2rem 0.8rem;
   overflow: hidden;
   border-radius: var(--r-pill);
-  background: #0f1035;
+  background: var(--band-noche);
   color: #9aa6bf;
   font-size: 0.75rem;
   text-overflow: ellipsis;

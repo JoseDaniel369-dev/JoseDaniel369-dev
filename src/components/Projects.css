@@ -127,7 +127,7 @@
 }
 
 .chip.chip--amber {
-  background: color-mix(in srgb, var(--amber) 22%, transparent);
+  background: color-mix(in srgb, var(--avion) 22%, transparent);
   color: var(--warn-text);
 }
 
@@ -293,6 +293,70 @@
       animation: hs-progress linear both;
       animation-timeline: --hs;
       animation-range: cover calc(100vh - var(--bar-h)) cover calc(100% - 100vh);
+    }
+  }
+}
+
+/* ───────── Carrusel deslizable (móvil, < 900 px) ─────────
+   Los proyectos pasan a tarjetas que se deslizan de lado con imán al borde (scroll-snap), con la siguiente asomando
+   para que se vea que hay más. La barra de debajo avanza con el dedo (--p lo escribe useSnapProgress). De 900 a 999 px
+   queda el apilado y desde 1000 px la pista fijada de arriba. */
+@media (max-width: 899px) {
+  .projects {
+    display: flex;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Línea de tiempo de la entrada de las tarjetas: se mide con el scroll de la página, no con el del carrusel. */
+    view-timeline: --pj block;
+  }
+
+  .projects::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project {
+    flex: 0 0 min(86vw, 27rem);
+    scroll-snap-align: start;
+  }
+
+  .hscroll__progress {
+    display: block;
+    height: 3px;
+    margin: 0.9rem var(--gutter) 0;
+    border-radius: 3px;
+    background: var(--line);
+  }
+
+  .hscroll__progress i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent-text);
+    transform: scaleX(calc(0.14 + var(--p, 0) * 0.86));
+    transform-origin: left;
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .project {
+      --pop-r: -2.5deg;
+      transform-origin: 0% 100%;
+      animation: pop linear both;
+      animation-timeline: --pj;
+      animation-range: entry 0% entry 70%;
+    }
+
+    .project:nth-child(even) {
+      --pop-r: 2.5deg;
+      transform-origin: 100% 100%;
+      animation-range: entry 10% entry 80%;
     }
   }
 }

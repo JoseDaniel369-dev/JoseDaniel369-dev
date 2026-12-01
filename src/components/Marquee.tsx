@@ -26,7 +26,7 @@ export function Marquee() {
         </defs>
       </svg>
 
-      <div className="marquee band--cobalto">
+      <div className="marquee band--a">
         {rows.map((row, r) => (
           <ul key={r} className={`marquee__track marquee__track--${r ? 'back' : 'fwd'}`}>
             {[...row, ...row].map((a, i) => (

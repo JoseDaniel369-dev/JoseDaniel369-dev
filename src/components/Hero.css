@@ -138,10 +138,14 @@
   max-width: 24rem;
 }
 
-/* Hueco para que las fichas salgan del teléfono sin tocar el borde de la pantalla. */
 .hero__stage {
   position: relative;
-  padding: 0 clamp(0.4rem, 3vw, 1.6rem);
+}
+
+/* Hueco oscuro de la captura mientras llega (el mismo negro que la web de Se7en): sin él se vería la pantalla clara. */
+.hero__shot-ph {
+  height: 100%;
+  background: #0a0505;
 }
 
 .hero__caption {
@@ -149,48 +153,6 @@
   color: var(--muted);
   font-size: 0.85rem;
   text-align: center;
-}
-
-/* Fichas con un dato de la escena activa: asoman por los costados del teléfono. */
-.hero__chips {
-  pointer-events: none;
-}
-
-.hero__chip {
-  position: absolute;
-  z-index: 4;
-  max-width: 9.5rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  color: var(--ink);
-  font-size: 0.88rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.hero__chip--0 {
-  top: 16%;
-  left: -1.4rem;
-}
-
-.hero__chip--1 {
-  right: -1.4rem;
-  bottom: 20%;
-}
-
-@keyframes chip-in {
-  from {
-    transform: translateY(1.2rem) scale(0.9);
-  }
-}
-
-@keyframes chip-bob {
-  50% {
-    transform: translateY(-0.35rem);
-  }
 }
 
 /* Selector de escena bajo el teléfono: la barra de la pestaña activa es el reloj de la rotación. */
@@ -214,12 +176,6 @@
 }
 
 .hero__screens button[aria-pressed='true'] {
-  border-color: var(--noche);
-  background: var(--noche);
-  color: #fff;
-}
-
-:root[data-theme='dark'] .hero__screens button[aria-pressed='true'] {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--cloud);
@@ -271,15 +227,6 @@
     animation: phone-in 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
   }
 
-  .hero__chip {
-    animation:
-      chip-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-      chip-bob 5s ease-in-out 0.7s infinite;
-  }
-
-  .hero__chip--1 {
-    animation-delay: 0.12s, 1.4s;
-  }
 }
 
 @keyframes rise {
@@ -294,11 +241,68 @@
   }
 }
 
-/* Por debajo de las dos columnas el teléfono se oculta: las capturas están justo debajo, en Proyectos. Si se mostrara,
-   su captura (65 KB) se descargaría a la vez que el CSS y las fuentes del primer pintado y, con una conexión móvil,
-   retrasaría el LCP (medido: Lighthouse móvil 89 con el teléfono, 91 sin él). */
+/* Por debajo de las dos columnas el teléfono va bajo el texto y los botones, más pequeño. Queda fuera de la primera
+   pantalla, y `content-visibility: auto` evita que su captura (65 KB) se descargue a la vez que el CSS y las fuentes
+   del primer pintado: con una conexión móvil retrasaría el LCP. */
 @media (max-width: 959px) {
   .hero__phone {
-    display: none;
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 37rem;
+  }
+
+  .hero__phone .phone {
+    width: min(100%, 15rem);
+  }
+}
+
+/* Deslizar el dedo de lado cambia de escena (Hero.tsx); el scroll vertical sigue libre. */
+.hero__stage {
+  touch-action: pan-y;
+}
+
+/* Solo transform: con opacidad intermedia las comprobaciones automáticas de contraste medirían un texto «desteñido». */
+@keyframes phone-scroll {
+  from {
+    transform: translateY(5rem) rotate(6deg) scale(0.92);
+  }
+}
+
+@keyframes hero-out {
+  to {
+    opacity: 0.25;
+    transform: translateY(-3rem) scale(0.96);
+  }
+}
+
+@keyframes aurora-par {
+  to {
+    opacity: 0.2;
+  }
+}
+
+/* Movimiento ligado al scroll. Ninguno cambia el estado de reposo: con la página en lo alto todo está como siempre. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* En móvil el teléfono entra girando mientras sube a la pantalla. */
+    @media (max-width: 959px) {
+      .hero__phone {
+        animation: phone-scroll linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 85%;
+      }
+    }
+
+    /* El texto del hero se aleja y se apaga al salir; el fondo de color se apaga poco a poco. */
+    .hero__copy {
+      animation: hero-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 70%;
+    }
+
+    .aurora {
+      animation: aurora-par linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120vh;
+    }
   }
 }

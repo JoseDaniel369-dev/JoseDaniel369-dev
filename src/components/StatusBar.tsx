@@ -1,19 +1,13 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, m } from 'motion/react'
-import { Menu, Moon, Plane, Sun, X } from 'lucide-react'
+import { Menu, Plane, X } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
-import type { Theme } from '../hooks/useTheme'
 import { AirplaneSwitch } from './AirplaneSwitch'
 import './StatusBar.css'
 
-interface Props {
-  theme: Theme
-  onToggleTheme: () => void
-}
-
-/** Barra superior: marca, enlaces a las secciones, idioma y tema. En modo avión añade un aviso con su interruptor. */
-export function StatusBar({ theme, onToggleTheme }: Props) {
+/** Barra superior: marca, enlaces a las secciones e idioma. En modo avión añade un aviso con su interruptor. */
+export function StatusBar() {
   const { t, lang, otherHref, sec } = useI18n()
   const { offline } = useNetwork()
   const [open, setOpen] = useState(false)
@@ -66,9 +60,6 @@ export function StatusBar({ theme, onToggleTheme }: Props) {
             >
               {t.bar.langShort}
             </a>
-            <button className="icon-btn" onClick={onToggleTheme} aria-label={t.bar.theme}>
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
             <button
               className="icon-btn bar__menu"
               onClick={() => setOpen((o) => !o)}

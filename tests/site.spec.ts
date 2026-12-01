@@ -84,57 +84,51 @@ test.describe('Accesibilidad (axe: WCAG 2.2 AA + buenas prácticas)', () => {
   const report = (violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violations']) =>
     violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')} — ${(n.any[0]?.message ?? n.all[0]?.message ?? '').slice(0, 110)}`))
 
-  // La portada, en los dos temas y también en modo avión (cambia el color de acento).
-  for (const theme of ['light', 'dark']) {
-    for (const offline of [false, true]) {
-      test(`portada sin violaciones: tema ${theme}${offline ? ', modo avión' : ''}`, async ({ page }) => {
-        await page.goto(`/?theme=${theme}${offline ? '&offline=1' : ''}`)
-        await ready(page)
-        // Las maquetas de teléfono hacen un fundido al cambiar de pantalla: se mide cuando ya terminó.
-        await page.waitForFunction(() =>
-          [...document.querySelectorAll('.phone__screen > div')].every((d) => getComputedStyle(d).opacity === '1'),
-        )
-        await withoutFloating(page)
-        await settled(page)
-        const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze()
-        expect(report(violations)).toEqual([])
-      })
-    }
-  }
-
-  // El resto de páginas, en los dos temas e idiomas.
-  for (const p of sitePages.filter((x) => x.key !== 'home')) {
-    for (const theme of ['light', 'dark']) {
-      test(`${p.path} sin violaciones: tema ${theme}`, async ({ page }) => {
-        await stubGithub(page)
-        await page.goto(`${p.path}?theme=${theme}`)
-        await ready(page)
-        await page.waitForFunction(() =>
-          [...document.querySelectorAll('.phone__screen > div')].every((d) => getComputedStyle(d).opacity === '1'),
-        )
-        await withoutFloating(page)
-        await settled(page)
-        const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze()
-        expect(report(violations)).toEqual([])
-      })
-    }
-  }
-
-  test('el botón fijo del móvil cumple el contraste en los dos temas', async ({ page }, info) => {
-    test.skip(info.project.name === 'desktop', 'Solo existe en móvil')
-    for (const theme of ['light', 'dark']) {
-      await page.goto(`/?theme=${theme}`)
+  // La portada, también en modo avión (cambia el color de acento).
+  for (const offline of [false, true]) {
+    test(`portada sin violaciones${offline ? ': modo avión' : ''}`, async ({ page }) => {
+      await page.goto(offline ? '/?offline=1' : '/')
       await ready(page)
-      await page.evaluate(() => window.scrollTo(0, 1400))
-      await expect(page.locator('.mcta')).toBeVisible()
+      // Las maquetas de teléfono hacen un fundido al cambiar de pantalla: se mide cuando ya terminó.
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll('.phone__screen > div')].every((d) => getComputedStyle(d).opacity === '1'),
+      )
+      await withoutFloating(page)
       await settled(page)
-      const { violations } = await new AxeBuilder({ page }).include('.mcta').withTags(tags).analyze()
+      const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze()
       expect(report(violations)).toEqual([])
-    }
+    })
+  }
+
+  // El resto de páginas, en los dos idiomas.
+  for (const p of sitePages.filter((x) => x.key !== 'home')) {
+    test(`${p.path} sin violaciones`, async ({ page }) => {
+      await stubGithub(page)
+      await page.goto(p.path)
+      await ready(page)
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll('.phone__screen > div')].every((d) => getComputedStyle(d).opacity === '1'),
+      )
+      await withoutFloating(page)
+      await settled(page)
+      const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze()
+      expect(report(violations)).toEqual([])
+    })
+  }
+
+  test('el botón fijo del móvil cumple el contraste', async ({ page }, info) => {
+    test.skip(info.project.name === 'desktop', 'Solo existe en móvil')
+    await page.goto('/')
+    await ready(page)
+    await page.evaluate(() => window.scrollTo(0, 1400))
+    await expect(page.locator('.mcta')).toBeVisible()
+    await settled(page)
+    const { violations } = await new AxeBuilder({ page }).include('.mcta').withTags(tags).analyze()
+    expect(report(violations)).toEqual([])
   })
 
   test('la 404 sin violaciones', async ({ page }) => {
-    await page.goto('/404.html?theme=light')
+    await page.goto('/404.html')
     await ready(page)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Esta página no existe')
     await withoutFloating(page)
@@ -144,7 +138,7 @@ test.describe('Accesibilidad (axe: WCAG 2.2 AA + buenas prácticas)', () => {
   })
 })
 
-test.describe('Idioma y tema', () => {
+test.describe('Idioma y aspecto', () => {
   test('el selector de idioma lleva a /en/ y de vuelta', async ({ page }) => {
     await page.goto('/')
     await ready(page)
@@ -172,18 +166,12 @@ test.describe('Idioma y tema', () => {
     }
   })
 
-  test('el tema se cambia y se recuerda al recargar', async ({ page }) => {
-    await page.goto('/?theme=light')
-    await ready(page)
-    await page.evaluate(() => localStorage.removeItem('theme'))
+  test('la web es solo oscura: sin botón de tema y con el fondo azul noche', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    const before = await page.locator('html').getAttribute('data-theme')
-    await page.getByRole('button', { name: /tema claro y oscuro/ }).click()
-    const after = await page.locator('html').getAttribute('data-theme')
-    expect(after).not.toBe(before)
-    await page.reload()
-    await expect(page.locator('html')).toHaveAttribute('data-theme', after!)
+    await expect(page.getByRole('button', { name: /tema claro y oscuro/ })).toHaveCount(0)
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/)
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(10, 10, 10)')
   })
 })
 

@@ -42,26 +42,26 @@ const html = (c) => `<!doctype html>
   @font-face { font-family: 'Bricolage'; src: url('${fonts.bricolage}') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; }
   @font-face { font-family: 'Instrument'; src: url('${fonts.instrument}') format('woff2'); font-weight: 400 700; }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: #fafaf7; color: #0f1035; font-family: 'Instrument', system-ui, sans-serif; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #f4f1ea; font-family: 'Instrument', system-ui, sans-serif; }
   .bg { position: absolute; inset: 0; background:
-    radial-gradient(760px 520px at 92% 0%, rgba(200, 17, 79, 0.24), transparent 70%),
-    radial-gradient(700px 440px at 66% 108%, rgba(255, 200, 61, 0.55), transparent 70%),
-    radial-gradient(560px 400px at 0% 100%, rgba(43, 59, 240, 0.16), transparent 70%); }
+    radial-gradient(760px 520px at 92% 0%, rgba(91, 134, 255, 0.2), transparent 70%),
+    radial-gradient(700px 440px at 66% 108%, rgba(244, 241, 234, 0.08), transparent 70%),
+    radial-gradient(560px 400px at 0% 100%, rgba(35, 71, 209, 0.45), transparent 70%); }
   .left { position: absolute; left: 72px; top: 64px; width: 690px; height: 502px; display: flex; flex-direction: column; }
   .id { display: flex; align-items: center; gap: 18px; }
-  .mono { width: 64px; height: 64px; border-radius: 18px; background: #c8114f; color: #fff; display: grid; place-items: center; font: 800 26px 'Bricolage'; letter-spacing: -0.03em; }
+  .mono { width: 64px; height: 64px; border-radius: 18px; background: #5b86ff; color: #0a0a0a; display: grid; place-items: center; font: 800 26px 'Bricolage'; letter-spacing: -0.03em; }
   .name { font: 700 30px 'Bricolage'; letter-spacing: -0.02em; line-height: 1.1; }
-  .role { color: #4f5278; font-size: 22px; line-height: 1.2; }
+  .role { color: #a5a29b; font-size: 22px; line-height: 1.2; }
   h1 { margin-top: 36px; font: 800 70px/1 'Bricolage'; font-stretch: 92%; letter-spacing: -0.028em; }
-  .sub { margin-top: 20px; color: #4f5278; font-size: 28px; line-height: 1.3; }
+  .sub { margin-top: 20px; color: #a5a29b; font-size: 28px; line-height: 1.3; }
   .chips { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
-  .chip { padding: 10px 20px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(15, 16, 53, 0.14); font: 700 21px 'Instrument'; }
-  .chip:first-child { background: #c8114f; border-color: #c8114f; color: #fff; }
-  .place { margin-top: 16px; color: #4f5278; font-size: 21px; }
-  .phone { position: absolute; right: 86px; top: 50px; width: 298px; height: 596px; padding: 11px; border-radius: 46px; background: #0f1035; transform: rotate(5deg); box-shadow: inset 0 0 0 2px #2c2f68, 0 40px 70px -26px rgba(200, 17, 79, 0.45), 0 24px 40px -20px rgba(0, 0, 0, 0.5); }
+  .chip { padding: 10px 20px; border-radius: 999px; background: #151515; border: 1.5px solid rgba(244, 241, 234, 0.16); font: 700 21px 'Instrument'; }
+  .chip:first-child { background: #5b86ff; border-color: #5b86ff; color: #0a0a0a; }
+  .place { margin-top: 16px; color: #a5a29b; font-size: 21px; }
+  .phone { position: absolute; right: 86px; top: 50px; width: 298px; height: 596px; padding: 11px; border-radius: 46px; background: #101010; transform: rotate(5deg); box-shadow: inset 0 0 0 2px #333, 0 40px 70px -26px rgba(91, 134, 255, 0.4), 0 24px 40px -20px rgba(0, 0, 0, 0.5); }
   .screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #0a0505; position: relative; }
   .screen img { display: block; width: 100%; margin-top: 34px; height: calc(100% - 34px); object-fit: cover; object-position: top center; }
-  .island { position: absolute; top: 11px; left: 50%; width: 92px; height: 24px; margin-left: -46px; border-radius: 999px; background: #0f1035; z-index: 2; }
+  .island { position: absolute; top: 11px; left: 50%; width: 92px; height: 24px; margin-left: -46px; border-radius: 999px; background: #101010; z-index: 2; }
 </style></head>
 <body>
   <div class="bg"></div>

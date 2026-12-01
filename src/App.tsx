@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
-import { useTheme } from './hooks/useTheme'
 import { useI18n } from './i18n/I18nContext'
 import { startPointerFx } from './lib/pointerFx'
+import { startTouchFx } from './lib/touchFx'
 import { StatusBar } from './components/StatusBar'
 import { CommandPalette } from './components/CommandPalette'
 import { Footer } from './components/Footer'
@@ -18,7 +18,6 @@ const loadFeatures = () => import('./motionFeatures').then((mod) => mod.default)
 
 /** Cada URL monta una sola página; la barra, el pie y la paleta son comunes a todas. */
 export default function App() {
-  const { theme, toggle } = useTheme()
   const { t, page } = useI18n()
 
   // Señal de que React ya hidrató la página: las pruebas automáticas la esperan antes de interactuar.
@@ -29,13 +28,16 @@ export default function App() {
   // Inclinación e imán que siguen al ratón (solo con puntero fino y sin «reducir movimiento»).
   useEffect(() => startPointerFx(), [])
 
+  // Onda al tocar con el dedo (solo pantallas táctiles y sin «reducir movimiento»).
+  useEffect(() => startTouchFx(), [])
+
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={loadFeatures}>
         <a className="skip-link" href="#contenido">
           {t.bar.skip}
         </a>
-        <StatusBar theme={theme} onToggleTheme={toggle} />
+        <StatusBar />
         <main id="contenido" tabIndex={-1}>
           {page === 'home' && <HomePage />}
           {page === 'se7en' && <Se7enPage />}

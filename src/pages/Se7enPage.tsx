@@ -133,7 +133,7 @@ export function Se7enPage() {
         </div>
       </div>
 
-      <div className="section case-band band--cobalto">
+      <div className="section case-band band--a">
         <div className="wrap">
           <div className="cs__block">
             <h2 className="cs__h">{s.numbersLabel}</h2>

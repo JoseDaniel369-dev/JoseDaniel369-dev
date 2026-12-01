@@ -22,7 +22,7 @@
   min-height: 22rem;
   padding: 1.6rem 1.2rem 1.1rem;
   border-radius: var(--r-phone);
-  background: #16264d;
+  background: color-mix(in srgb, #000 35%, var(--superficie-2));
   box-shadow: var(--shadow);
   overflow: hidden;
 }

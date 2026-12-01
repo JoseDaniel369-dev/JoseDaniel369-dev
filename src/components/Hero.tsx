@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
+import { swipeScene } from '../lib/swipe'
 import { Avatar } from './Avatar'
 import { Phone } from './Phone'
 import { QuoteLink } from './QuoteLink'
@@ -19,6 +20,27 @@ export function Hero() {
   const { offline } = useNetwork()
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState(false)
+  const swipeFrom = useRef<{ x: number; y: number } | null>(null)
+  // La captura de Se7en (65 KB) se pide cuando el navegador está inactivo, no durante el primer pintado: en móvil el
+  // teléfono queda bajo la primera pantalla y su descarga le quitaba ~2 puntos a Lighthouse (LCP +250 ms).
+  // En pantallas anchas, donde el teléfono se ve al cargar, se pide en cuanto hidrata.
+  const [shotReady, setShotReady] = useState(false)
+  useEffect(() => {
+    if (matchMedia('(min-width: 960px)').matches) {
+      setShotReady(true)
+      return
+    }
+    const arm = () => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(() => setShotReady(true))
+      else setTimeout(() => setShotReady(true), 300)
+    }
+    if (document.readyState === 'complete') {
+      arm()
+      return
+    }
+    window.addEventListener('load', arm, { once: true })
+    return () => window.removeEventListener('load', arm)
+  }, [])
 
   // Sin red se queda en la app: es la maqueta que cuenta la historia offline-first.
   const scene: Scene = offline ? 'app' : scenes[index]
@@ -30,6 +52,23 @@ export function Hero() {
   const sceneWords = t.hero.sceneWords
   const sceneOf = (word: string) =>
     scenes.find((s) => sceneWords[s].toLowerCase() === word.replace(/[.,;:!?]+$/, '').toLowerCase())
+
+  // Deslizar el dedo sobre el teléfono cambia de escena. Solo cuenta un gesto más horizontal que vertical.
+  const onSwipeStart = (e: PointerEvent) => {
+    swipeFrom.current = e.pointerType === 'touch' ? { x: e.clientX, y: e.clientY } : null
+  }
+  const onSwipeEnd = (e: PointerEvent) => {
+    const from = swipeFrom.current
+    swipeFrom.current = null
+    if (!from || offline) return
+    const dx = e.clientX - from.x
+    if (Math.abs(dx) < Math.abs(e.clientY - from.y)) return
+    const next = swipeScene(index, scenes.length, dx)
+    if (next !== index) {
+      setPicked(true)
+      setIndex(next)
+    }
+  }
 
   const caption = scene === 'web' ? t.hero.captionReal : scene === 'app' ? t.hero.captionMock : t.hero.captionFlow
 
@@ -78,7 +117,7 @@ export function Hero() {
         </div>
 
         <div className="hero__phone">
-          <div className="hero__stage" data-tilt>
+          <div className="hero__stage" data-tilt onPointerDown={onSwipeStart} onPointerUp={onSwipeEnd} onPointerCancel={() => (swipeFrom.current = null)}>
             <Phone label={scene === 'web' ? undefined : scene === 'app' ? t.project.mockCaption : t.hero.captionFlow}>
               <AnimatePresence mode="wait" initial={false}>
                 <m.div
@@ -90,7 +129,11 @@ export function Hero() {
                   transition={{ duration: 0.2 }}
                 >
                   {scene === 'web' ? (
-                    <Shot project="se7en" name="home" kind="mobile" alt={t.hero.shotAlt} sizes="280px" />
+                    shotReady ? (
+                      <Shot project="se7en" name="home" kind="mobile" alt={t.hero.shotAlt} sizes="280px" />
+                    ) : (
+                      <div className="hero__shot-ph" />
+                    )
                   ) : (
                     <Screen id={scene === 'app' ? 'diary' : 'flow'} />
                   )}
@@ -98,14 +141,6 @@ export function Hero() {
               </AnimatePresence>
             </Phone>
 
-            {/* Dos datos de cada escena que «saltan» del teléfono. Repiten lo que ya dice el texto de la página. */}
-            <ul className="hero__chips" aria-hidden="true">
-              {t.hero.chips[scene].map((c, i) => (
-                <li key={`${scene}-${i}`} className={`hero__chip hero__chip--${i}`}>
-                  {c}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <p className="hero__caption" aria-live="polite">

@@ -195,7 +195,7 @@ export function ContactForm() {
   return (
     <section className="section bg-noche" id="contacto" aria-labelledby="contact-title">
       <div className="wrap contact">
-        <div className="contact__intro bandvars--noche">
+        <div className="contact__intro bandvars--noche pop">
           <SectionHead eyebrow={c.eyebrow} title={c.title} lead={offline ? c.offlineHint : c.lead} id="contact-title" />
 
           <div className="contact__actions">
@@ -236,7 +236,7 @@ export function ContactForm() {
           </ul>
         </div>
 
-        <form className="cform card" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
+        <form className="cform card pop" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
           <h3 className="cform__title" id="cform-title">
             {c.formTitle}
           </h3>

@@ -63,7 +63,7 @@ export function JfoodPage() {
         </div>
       </section>
 
-      <div className="section case-band band--albero">
+      <div className="section case-band band--b">
         <div className="wrap">
           <div className="cs__block">
             <h2 className="cs__h">{t.numbers.label}</h2>

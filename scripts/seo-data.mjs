@@ -20,11 +20,11 @@ const copy = {
     jobTitle: 'Desarrollador web y de software independiente',
     description:
       'Desarrollador independiente en Málaga. Webs corporativas y landing pages, apps y software a medida, y automatizaciones e integraciones con IA para pymes y agencias.',
-    knowsAbout: ['Desarrollo web', 'Landing pages', 'SEO técnico', 'SEO local', 'Software a medida', 'Aplicaciones móviles', 'Automatización', 'Integraciones con IA', 'React', 'TypeScript', 'JavaScript', 'React Native', 'Expo', 'Astro', 'Node.js', 'PHP', 'MySQL', 'SQLite', 'Apps offline-first'],
+    knowsAbout: ['Desarrollo web', 'Landing pages', 'SEO técnico', 'SEO local', 'Software a medida', 'Aplicaciones móviles', 'Automatización', 'Integraciones con IA', 'React', 'TypeScript', 'JavaScript', 'React Native', 'Expo', 'Astro', 'Node.js', 'MySQL', 'SQLite', 'Apps offline-first'],
     catalog: 'Servicios',
     services: [
       ['Desarrollo web', 'Webs corporativas y landing pages a medida, rápidas y pensadas primero para el móvil, con SEO técnico y local.'],
-      ['Apps y software a medida', 'Aplicaciones web y móviles, paneles internos y APIs a medida, con React, React Native, Node.js, PHP y bases de datos.'],
+      ['Apps y software a medida', 'Aplicaciones web y móviles, paneles internos y APIs a medida, con React, React Native, Node.js y bases de datos.'],
       ['Automatización e integraciones con IA', 'Integraciones entre herramientas y automatización de tareas repetitivas, con IA aplicada y revisión humana.'],
       ['Mantenimiento y optimización web', 'Cambios de contenido, actualizaciones y mejoras de velocidad y SEO de webs ya publicadas.'],
     ],
@@ -40,11 +40,11 @@ const copy = {
     jobTitle: 'Independent web and software developer',
     description:
       'Independent developer in Málaga, Spain. Corporate websites and landing pages, custom apps and software, and automation and AI integrations for small businesses and agencies.',
-    knowsAbout: ['Web development', 'Landing pages', 'Technical SEO', 'Local SEO', 'Custom software', 'Mobile apps', 'Automation', 'AI integrations', 'React', 'TypeScript', 'JavaScript', 'React Native', 'Expo', 'Astro', 'Node.js', 'PHP', 'MySQL', 'SQLite', 'Offline-first apps'],
+    knowsAbout: ['Web development', 'Landing pages', 'Technical SEO', 'Local SEO', 'Custom software', 'Mobile apps', 'Automation', 'AI integrations', 'React', 'TypeScript', 'JavaScript', 'React Native', 'Expo', 'Astro', 'Node.js', 'MySQL', 'SQLite', 'Offline-first apps'],
     catalog: 'Services',
     services: [
       ['Web development', 'Custom corporate websites and landing pages, fast and mobile-first, with technical and local SEO.'],
-      ['Apps and custom software', 'Custom web and mobile applications, internal dashboards and APIs, with React, React Native, Node.js, PHP and databases.'],
+      ['Apps and custom software', 'Custom web and mobile applications, internal dashboards and APIs, with React, React Native, Node.js and databases.'],
       ['Automation and AI integrations', 'Integrations between tools and automation of repetitive tasks, with applied AI and human review.'],
       ['Website maintenance and optimization', 'Content changes, updates, and speed and SEO improvements for websites that are already live.'],
     ],

@@ -26,7 +26,7 @@
 
 .clients__tabs button {
   padding: 0.95rem 1.25rem;
-  border: 2px solid var(--noche);
+  border: 2px solid var(--ink);
   border-radius: 1.1rem;
   background: transparent;
   font-family: var(--font-display);
@@ -40,12 +40,12 @@
 }
 
 .clients__tabs button:hover {
-  background: rgba(15, 16, 53, 0.1);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .clients__tabs button[aria-selected='true'] {
-  background: var(--noche);
-  color: var(--albero);
+  background: var(--ink);
+  color: var(--cloud);
   transform: translateX(0.6rem);
 }
 

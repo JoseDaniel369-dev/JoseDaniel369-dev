@@ -16,7 +16,7 @@ export function Services() {
 
         <ul className="services">
           {s.items.map((it) => (
-            <li key={it.id}>
+            <li key={it.id} className="pop">
               <article className="service card" data-tilt>
                 <ServiceDemo id={it.id} />
                 <h3>{it.t}</h3>

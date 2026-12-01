@@ -1,4 +1,5 @@
 import { useRef, type CSSProperties, type FocusEvent } from 'react'
+import { useSnapProgress } from '../hooks/useSnapProgress'
 import { Download, Globe } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { profile } from '../data/profile'
@@ -62,6 +63,9 @@ export function Projects() {
   const { t, href } = useI18n()
   const p = t.projects
   const scroller = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLUListElement>(null)
+  // Barra de progreso del carrusel de móvil (< 900 px).
+  useSnapProgress(track)
 
   /**
    * En escritorio los proyectos van en una pista horizontal que avanza al hacer scroll (ver Projects.css). Un panel
@@ -89,7 +93,7 @@ export function Projects() {
 
       <div className="hscroll" ref={scroller} style={{ '--n': projects.length } as CSSProperties} onFocus={followFocus}>
         <div className="hscroll__pin">
-          <ul className="projects">
+          <ul className="projects" ref={track}>
             {projects.map((pr, i) => {
               const info = p.items[pr.id]
               return (

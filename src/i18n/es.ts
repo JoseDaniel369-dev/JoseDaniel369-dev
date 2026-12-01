@@ -42,7 +42,6 @@ export const es = {
     nav: 'Principal',
     menu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
-    theme: 'Cambiar entre tema claro y oscuro',
     lang: 'Change language to English',
     langShort: 'EN',
     airplane: 'Modo avión',
@@ -81,11 +80,6 @@ export const es = {
     captionReal: 'Captura real de la web de un cliente',
     captionMock: 'Maqueta ilustrativa de mi app',
     captionFlow: 'Maqueta ilustrativa de una automatización',
-    chips: {
-      web: ['96 en velocidad móvil', 'Reserva en un toque'],
-      app: ['Funciona sin conexión', 'Sin cuenta ni anuncios'],
-      flow: ['IA con revisión humana', 'Probado antes de usarlo'],
-    },
     flow: {
       title: 'Consultas',
       received: 'Consulta recibida',
@@ -182,7 +176,7 @@ export const es = {
         includes: [
           'Aplicación web o móvil (React, React Native y Expo)',
           'Panel interno o herramienta de gestión a medida',
-          'API y base de datos (Node.js, PHP, SQLite y MySQL)',
+          'API y base de datos (Node.js, SQLite y MySQL)',
           'Funcionamiento sin conexión cuando la app lo necesita',
           'Código documentado y entregado',
         ],
@@ -590,7 +584,7 @@ export const es = {
       },
       vite: { name: 'Vite', where: 'En este portfolio, junto a React.' },
       tailwind: { name: 'Tailwind CSS', where: 'En Se7en Antequera: el sistema de diseño, pensado primero para el móvil.' },
-      php: { name: 'PHP', where: 'Para backends y webs con servidor, junto a MySQL, cuando el proyecto lo pide.' },
+      gsap: { name: 'GSAP', where: 'En Se7en Antequera: las animaciones que acompañan al scroll.' },
       mysql: { name: 'MySQL', where: 'Base de datos relacional para aplicaciones con varios usuarios y datos compartidos.' },
       cloudflare: { name: 'Cloudflare', where: 'En Se7en Antequera: publica la web y se actualiza sola con cada push a GitHub.' },
       searchconsole: {
@@ -622,7 +616,6 @@ export const es = {
     goJfood: 'Caso de estudio: JfooD',
     goLegal: 'Aviso legal y privacidad',
     quote: 'Pedir presupuesto',
-    theme: 'Cambiar entre tema claro y oscuro',
     langTo: 'Cambiar a inglés',
     airplaneOn: 'Activar el modo avión',
     airplaneOff: 'Desactivar el modo avión',
@@ -775,7 +768,7 @@ export const es = {
       {
         h: 'Cookies y almacenamiento en tu navegador',
         p: [
-          'Esta web no usa cookies de seguimiento ni de publicidad. Guarda en tu navegador (localStorage) solo tu preferencia de tema claro u oscuro y, si escribes un mensaje sin conexión, el mensaje pendiente de envío.',
+          'Esta web no usa cookies de seguimiento ni de publicidad. Guarda en tu navegador (localStorage) únicamente el mensaje pendiente de envío, si escribes uno sin conexión.',
           'La analítica de visitas, cuando está activa, es agregada, no usa cookies y no identifica a las personas.',
         ],
       },
