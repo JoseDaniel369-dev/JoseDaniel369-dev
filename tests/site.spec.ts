@@ -154,6 +154,7 @@ test.describe('Idioma y aspecto', () => {
     for (const [es, en] of [
       ['/proyectos/jfood/', '/en/projects/jfood/'],
       ['/proyectos/se7en/', '/en/projects/se7en/'],
+      ['/proyectos/crosslist/', '/en/projects/crosslist/'],
       ['/aviso-legal/', '/en/legal/'],
     ]) {
       await page.goto(es)

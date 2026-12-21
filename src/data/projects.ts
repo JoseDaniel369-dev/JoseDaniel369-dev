@@ -1,5 +1,5 @@
 import { profile } from './profile'
-import type { IndexablePage } from '../routes'
+import type { CasePage } from '../routes'
 
 /**
  * Lista de proyectos de la portada. Para añadir uno nuevo:
@@ -19,14 +19,14 @@ export interface Project {
   /** Ocupa la fila entera y lleva imagen. */
   featured?: boolean
   /** Imagen de la tarjeta: captura real de la web, o maqueta ilustrativa del móvil. */
-  art?: 'shot' | 'phone'
+  art?: 'shot' | 'phone' | 'app'
   tech: string[]
   repo?: string
   release?: string
   /** Web publicada del proyecto. */
   site?: string
   /** Página interna con el caso de estudio. */
-  casePage?: Extract<IndexablePage, 'se7en' | 'jfood'>
+  casePage?: CasePage
 }
 
 export const projects: Project[] = [
@@ -50,6 +50,17 @@ export const projects: Project[] = [
     repo: profile.jfood.repoUrl,
     release: profile.jfood.releaseUrl,
     casePage: 'jfood',
+  },
+  {
+    id: 'crosslist',
+    kind: 'own',
+    oss: true,
+    featured: true,
+    art: 'app',
+    tech: ['React', 'TypeScript', 'Vite', 'Firebase', 'Tailwind CSS', 'Playwright'],
+    repo: profile.crosslist.repoUrl,
+    site: profile.crosslist.siteUrl,
+    casePage: 'crosslist',
   },
   {
     id: 'portfolio',

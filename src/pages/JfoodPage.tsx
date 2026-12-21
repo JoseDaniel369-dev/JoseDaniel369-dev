@@ -115,7 +115,7 @@ export function JfoodPage() {
         </div>
       </div>
 
-      <CaseCta preset={{ type: 'software' }} next="se7en" cta={p.want} />
+      <CaseCta preset={{ type: 'software' }} next="crosslist" cta={p.want} />
     </>
   )
 }

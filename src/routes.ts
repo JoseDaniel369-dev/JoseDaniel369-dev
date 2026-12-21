@@ -4,7 +4,7 @@
 export type Lang = 'es' | 'en'
 
 /** `notFound` es la página 404: no tiene URL propia (la sirve el hosting en cualquier ruta desconocida). */
-export type Page = 'home' | 'se7en' | 'jfood' | 'legal' | 'notFound'
+export type Page = 'home' | 'se7en' | 'jfood' | 'crosslist' | 'legal' | 'notFound'
 
 /** Ruta base del sitio con barra final (p. ej. '/' o '/JoseDaniel369-dev/'). */
 export const BASE = import.meta.env.BASE_URL
@@ -14,10 +14,14 @@ export const paths = {
   home: { es: '', en: 'en/' },
   se7en: { es: 'proyectos/se7en/', en: 'en/projects/se7en/' },
   jfood: { es: 'proyectos/jfood/', en: 'en/projects/jfood/' },
+  crosslist: { es: 'proyectos/crosslist/', en: 'en/projects/crosslist/' },
   legal: { es: 'aviso-legal/', en: 'en/legal/' },
 } as const
 
 export type IndexablePage = keyof typeof paths
+
+/** Páginas de caso de estudio: las que tienen su propia ficha de proyecto. */
+export type CasePage = Extract<IndexablePage, 'se7en' | 'jfood' | 'crosslist'>
 
 export const indexablePages = Object.keys(paths) as IndexablePage[]
 export const langs: Lang[] = ['es', 'en']

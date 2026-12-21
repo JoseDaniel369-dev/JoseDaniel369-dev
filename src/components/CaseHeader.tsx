@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { caseTitleVT } from '../lib/viewTransition'
-import type { IndexablePage } from '../routes'
+import type { CasePage } from '../routes'
 import { SectionHead } from './SectionHead'
 import './Case.css'
 
 interface Props {
   /** Caso de estudio al que pertenece: da nombre a la transición del título entre páginas. */
-  project: Extract<IndexablePage, 'se7en' | 'jfood'>
+  project: CasePage
   id: string
   chip: string
   title: string

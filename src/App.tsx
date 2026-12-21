@@ -10,6 +10,7 @@ import { MobileCta } from './components/MobileCta'
 import { HomePage } from './pages/HomePage'
 import { Se7enPage } from './pages/Se7enPage'
 import { JfoodPage } from './pages/JfoodPage'
+import { CrosslistPage } from './pages/CrosslistPage'
 import { LegalPage } from './pages/LegalPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
@@ -42,6 +43,7 @@ export default function App() {
           {page === 'home' && <HomePage />}
           {page === 'se7en' && <Se7enPage />}
           {page === 'jfood' && <JfoodPage />}
+          {page === 'crosslist' && <CrosslistPage />}
           {page === 'legal' && <LegalPage />}
           {page === 'notFound' && <NotFoundPage />}
         </main>

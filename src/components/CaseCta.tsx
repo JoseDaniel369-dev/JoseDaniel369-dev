@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import type { BriefPreset } from '../lib/brief'
 import { caseTitleVT } from '../lib/viewTransition'
-import type { IndexablePage } from '../routes'
+import type { CasePage } from '../routes'
 import { QuoteLink } from './QuoteLink'
 import './Case.css'
 
@@ -10,7 +10,7 @@ interface Props {
   /** Qué rellenar en el formulario al pedir algo parecido. */
   preset: BriefPreset
   /** El otro caso de estudio, para seguir leyendo. */
-  next: Extract<IndexablePage, 'se7en' | 'jfood'>
+  next: CasePage
   /** Texto del botón principal, propio de cada caso («Quiero una web así»…). */
   cta: string
 }

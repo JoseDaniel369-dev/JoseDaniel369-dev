@@ -49,6 +49,23 @@ function Visual({ project }: { project: Project }) {
     )
   }
 
+  if (project.art === 'app') {
+    return (
+      <div className="project__visual project__visual--phone" data-tilt>
+        <Phone>
+          <Shot
+            project="crosslist"
+            name="objetivo"
+            kind="mobile"
+            alt={t.projects.crosslistShotAlt}
+            sizes="(min-width: 900px) 280px, 60vw"
+          />
+        </Phone>
+        <p className="project__caption">{t.projects.crosslistCaption}</p>
+      </div>
+    )
+  }
+
   return (
     <div className="project__visual project__visual--phone" data-tilt>
       <Phone label={t.projects.mockLabel}>

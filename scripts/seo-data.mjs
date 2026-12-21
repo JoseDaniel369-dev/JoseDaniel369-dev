@@ -11,6 +11,10 @@ const sameAs = [github, linkedin]
 // Al lanzar la web de Se7en con su dominio definitivo, cámbiala en los dos sitios.
 const se7enUrl = 'https://se7enresilienceteam.com/'
 
+// Misma URL que profile.crosslist (aquí no se puede importar porque profile.ts usa import.meta.env).
+const crosslistUrl = 'https://croist-930bd.web.app'
+const crosslistRepo = 'https://github.com/JoseDaniel369-dev/crosslist'
+
 const spain = { '@type': 'Country', name: 'España' }
 const address = { '@type': 'PostalAddress', addressLocality: 'Málaga', addressRegion: 'Andalucía', addressCountry: 'ES' }
 
@@ -30,8 +34,10 @@ const copy = {
     ],
     se7en: 'Web de un centro de artes marciales de Antequera, creada y con su marketing web llevado por Jose Daniel García León.',
     jfood: 'Contador de nutrición gratuito y offline-first para Android, con reconocimiento de comida por IA. Sin anuncios, sin suscripción y sin cuenta.',
+    crosslist: 'Lista de la compra gratuita y offline-first que guía la compra producto a producto, con un hogar compartido en tiempo real. Sin anuncios, sin suscripción y sin registro.',
     caseSe7en: 'Caso de estudio de la web de Se7en Antequera: diseño, desarrollo, SEO técnico y puesta en marcha.',
     caseJfood: 'Caso de estudio de JfooD: una app offline-first con API e IA, diseñada y publicada por una sola persona.',
+    caseCrosslist: 'Caso de estudio de CrossList: una PWA offline-first con datos en tiempo real, diseñada y publicada por una sola persona.',
     crumbs: { home: 'Inicio', projects: 'Proyectos' },
     legal: 'Aviso legal y privacidad',
   },
@@ -50,8 +56,10 @@ const copy = {
     ],
     se7en: 'Website of a martial arts center in Antequera, built, and its web marketing run, by Jose Daniel García León.',
     jfood: 'Free, offline-first nutrition tracker for Android with AI food recognition. No ads, no subscription and no account.',
+    crosslist: 'Free, offline-first shopping list that guides your shopping product by product, with a real-time shared household. No ads, no subscription and no sign-up.',
     caseSe7en: 'Case study of the Se7en Antequera website: design, development, technical SEO and launch.',
     caseJfood: 'Case study of JfooD: an offline-first app with an API and AI, designed and shipped by one person.',
+    caseCrosslist: 'Case study of CrossList: an offline-first PWA with real-time data, designed and shipped by one person.',
     crumbs: { home: 'Home', projects: 'Projects' },
     legal: 'Legal notice and privacy',
   },
@@ -106,6 +114,19 @@ export function buildGraph(site, lang, page, url) {
     author: { '@id': person },
   }
 
+  const crosslistApp = {
+    '@type': 'WebApplication',
+    name: 'CrossList',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Web, Android, iOS',
+    description: c.crosslist,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    license: 'https://opensource.org/licenses/MIT',
+    url: crosslistUrl,
+    codeRepository: crosslistRepo,
+    author: { '@id': person },
+  }
+
   /** Migas de pan: Inicio > Proyectos > (caso). Sin URL absoluta no se puede declarar el enlace. */
   const crumbs = (last) => ({
     '@type': 'BreadcrumbList',
@@ -131,6 +152,7 @@ export function buildGraph(site, lang, page, url) {
       // Los trabajos que enseña la portada: la web de un cliente y una app propia.
       se7enSite,
       jfoodApp,
+      crosslistApp,
     ]
   }
 
@@ -164,6 +186,22 @@ export function buildGraph(site, lang, page, url) {
         ...(url('jfood') && { url: url('jfood') }),
       },
       jfoodApp,
+    ]
+  }
+
+  if (page === 'crosslist') {
+    return [
+      personNode,
+      crumbs({ name: 'CrossList', url: url('crosslist') }),
+      {
+        '@type': 'CreativeWork',
+        name: 'CrossList',
+        description: c.caseCrosslist,
+        inLanguage: lang,
+        creator: { '@id': person },
+        ...(url('crosslist') && { url: url('crosslist') }),
+      },
+      crosslistApp,
     ]
   }
 

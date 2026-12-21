@@ -52,4 +52,10 @@ export const profile = {
     releaseUrl: 'https://github.com/JoseDaniel369-dev/JfooD/releases/latest',
     fallbackVersion: '0.2.0',
   },
+
+  // CrossList: PWA de lista de la compra (código abierto, web publicada).
+  crosslist: {
+    repoUrl: 'https://github.com/JoseDaniel369-dev/crosslist',
+    siteUrl: 'https://croist-930bd.web.app',
+  },
 } as const

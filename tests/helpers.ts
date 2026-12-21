@@ -8,6 +8,8 @@ export const sitePages = [
   { key: 'se7en', path: '/en/projects/se7en/', lang: 'en', h1: 'Se7en Antequera' },
   { key: 'jfood', path: '/proyectos/jfood/', lang: 'es', h1: 'JfooD' },
   { key: 'jfood', path: '/en/projects/jfood/', lang: 'en', h1: 'JfooD' },
+  { key: 'crosslist', path: '/proyectos/crosslist/', lang: 'es', h1: 'CrossList' },
+  { key: 'crosslist', path: '/en/projects/crosslist/', lang: 'en', h1: 'CrossList' },
   { key: 'legal', path: '/aviso-legal/', lang: 'es', h1: 'Aviso legal y privacidad' },
   { key: 'legal', path: '/en/legal/', lang: 'en', h1: 'Legal notice and privacy' },
 ] as const

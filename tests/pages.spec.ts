@@ -37,7 +37,7 @@ test.describe('Cada página prerenderizada, en los dos idiomas', () => {
   })
 
   test('los casos de estudio declaran sus migas de pan', async ({ request }) => {
-    for (const path of ['/proyectos/se7en/', '/proyectos/jfood/']) {
+    for (const path of ['/proyectos/se7en/', '/proyectos/jfood/', '/proyectos/crosslist/']) {
       const html = await (await request.get(path)).text()
       expect(html, path).toContain('"@type":"BreadcrumbList"')
     }

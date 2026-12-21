@@ -163,10 +163,11 @@ test.describe('Transiciones entre páginas', () => {
       expect(new Set(found).size, found.join(', ')).toBe(found.length)
       expect(found).toContain('site-bar')
 
-      // Cada caso lleva su propio título (h1) y el del otro caso (enlace «siguiente»). En la portada los títulos están
+      // Cada caso lleva su propio título (h1) y el del caso siguiente (enlace «siguiente»). En la portada los títulos están
       // en una sección que el navegador puede no haber pintado todavía, así que ahí solo se vigila que no se repitan.
-      if (p.key === 'se7en' || p.key === 'jfood') {
-        expect(found, p.path).toEqual(expect.arrayContaining(['case-title-se7en', 'case-title-jfood']))
+      if (p.key === 'se7en' || p.key === 'jfood' || p.key === 'crosslist') {
+        expect(found, p.path).toContain(`case-title-${p.key}`)
+        expect(found.filter((n) => n.startsWith('case-title-')), p.path).toHaveLength(2)
       }
     })
   }
@@ -174,7 +175,7 @@ test.describe('Transiciones entre páginas', () => {
   // Sin stubGithub a propósito: con la interceptación de peticiones de Playwright (page.route) Chrome omite las
   // transiciones entre documentos. La página de JfooD solo pide datos a GitHub cuando el panel entra en pantalla y
   // aquí no se baja hasta él.
-  test('portada → caso de Se7en → caso de JfooD: el navegador anima cada salto y no hay errores', async ({ page }) => {
+  test('portada → caso de Se7en → JfooD → CrossList: el navegador anima cada salto y no hay errores', async ({ page }) => {
     const problems: string[] = []
     page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(`console ${m.type()}: ${m.text()}`))
     page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`))
@@ -201,6 +202,12 @@ test.describe('Transiciones entre páginas', () => {
     await ready(page)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('JfooD')
     if (canTransition) expect(await transitioned(), 'Se7en → JfooD sin transición de vista').toBe(true)
+
+    await page.locator('.casecta__next').click()
+    await expect(page).toHaveURL(/\/proyectos\/crosslist\/$/)
+    await ready(page)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('CrossList')
+    if (canTransition) expect(await transitioned(), 'JfooD → CrossList sin transición de vista').toBe(true)
 
     expect(problems).toEqual([])
   })

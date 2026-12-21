@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { IndexablePage } from '../routes'
+import type { CasePage } from '../routes'
 
 /**
  * Nombre de transición de vista del título de un caso de estudio. Al navegar entre páginas, el navegador
@@ -9,6 +9,6 @@ import type { IndexablePage } from '../routes'
  * El nombre debe ser único en cada página: si se repite, el navegador cancela la transición entera.
  * Sin soporte de View Transitions (o con «reducir movimiento»), el estilo no tiene ningún efecto.
  */
-export const caseTitleVT = (id: Extract<IndexablePage, 'se7en' | 'jfood'>): CSSProperties => ({
+export const caseTitleVT = (id: CasePage): CSSProperties => ({
   viewTransitionName: `case-title-${id}`,
 })

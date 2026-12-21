@@ -2,7 +2,7 @@
 
 Estado a **1 de diciembre de 2026** (rediseño «máximo impacto»). La web está publicada en
 <https://josedaniel369-dev.github.io/JoseDaniel369-dev/> (y `/en/` en inglés). Tras el rediseño comercial tiene
-**8 páginas indexables** (portada, caso de Se7en, caso de JfooD y aviso legal, cada una en ES y EN) y una 404.
+**10 páginas indexables** (portada, caso de Se7en, caso de JfooD, caso de CrossList y aviso legal, cada una en ES y EN) y una 404.
 
 Lighthouse móvil en local (mediana de 3 ejecuciones, con la configuración de `lighthouserc.json`): rendimiento 90–94,
 accesibilidad 100, buenas prácticas 100 y SEO 100 en todas las páginas indexables, con CLS 0,000. Son cifras de
