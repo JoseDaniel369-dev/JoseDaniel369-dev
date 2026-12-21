@@ -22,6 +22,14 @@ Built to provide a complete nutrition tracking experience with local data storag
 
 **Tech:** React Native · Expo · TypeScript · Fastify · SQLite
 
+### [CrossList](https://github.com/JoseDaniel369-dev/crosslist)
+
+A free, offline-first shopping list PWA that guides you through the supermarket product by product.
+
+It pins the next product on screen, learns the route of each store and shares the list with your household in real time, even without coverage. Try it at [croist-930bd.web.app](https://croist-930bd.web.app).
+
+**Tech:** React · TypeScript · Vite · Firebase · Tailwind CSS · Playwright
+
 ### Web Development
 
 I also build modern, responsive websites focused on performance, usability and business needs, using technologies such as Astro and TypeScript.
@@ -35,6 +43,7 @@ I also build modern, responsive websites focused on performance, usability and b
 - JavaScript
 - React
 - Astro
+- Tailwind CSS
 - HTML5 / CSS3
 
 **Mobile**
@@ -44,12 +53,15 @@ I also build modern, responsive websites focused on performance, usability and b
 **Backend & Database**
 - Node.js
 - Fastify
+- Firebase (Firestore, Auth, Hosting)
 - PHP
 - MySQL
 - SQLite
 
 **Tools & Workflow**
 - Git / GitHub
+- CI with GitHub Actions
+- Testing: Vitest, Playwright
 - REST APIs
 - Docker
 - Linux
@@ -61,7 +73,7 @@ I also build modern, responsive websites focused on performance, usability and b
 
 - Custom website development
 - Responsive business websites and landing pages
-- Web and mobile application development
+- Web, PWA and mobile application development
 - Custom software solutions
 - API development and integrations
 - Technical improvements and maintenance
