@@ -167,7 +167,7 @@ export function Se7enPage() {
         </div>
       </div>
 
-      <CaseCta preset={{ type: 'web' }} next="jfood" cta={s.want} />
+      <CaseCta preset={{ type: 'web' }} current="se7en" cta={s.want} />
     </>
   )
 }

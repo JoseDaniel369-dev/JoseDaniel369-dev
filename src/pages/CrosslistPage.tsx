@@ -125,7 +125,7 @@ export function CrosslistPage() {
         </div>
       </div>
 
-      <CaseCta preset={{ type: 'software' }} next="se7en" cta={c.want} />
+      <CaseCta preset={{ type: 'software' }} current="crosslist" cta={c.want} />
     </>
   )
 }

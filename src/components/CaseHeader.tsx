@@ -22,7 +22,7 @@ interface Props {
 
 /** Cabecera común de los casos de estudio: migas, título, ficha del proyecto y enlaces. */
 export function CaseHeader({ project, id, chip, title, tagline, body, facts, actions, note }: Props) {
-  const { t, href, sec } = useI18n()
+  const { t, href } = useI18n()
 
   return (
     <header className="case__head">
@@ -32,7 +32,7 @@ export function CaseHeader({ project, id, chip, title, tagline, body, facts, act
             <a href={href('home')}>{t.caseCta.crumbHome}</a>
           </li>
           <li>
-            <a href={sec('proyectos')}>{t.caseCta.crumbProjects}</a>
+            <a href={href('projects')}>{t.caseCta.crumbProjects}</a>
           </li>
           <li aria-current="page">{title}</li>
         </ol>

@@ -3,6 +3,7 @@ import { ArrowRight, Copy, Download, FileDown, Globe, Languages, Phone, Plane, S
 import { useI18n } from '../i18n/I18nContext'
 import { useNetwork } from '../context/NetworkContext'
 import { profile } from '../data/profile'
+import { projectsByDate, type Project } from '../data/projects'
 import { whatsappHref } from '../lib/contact'
 import type { IndexablePage } from '../routes'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
@@ -111,13 +112,19 @@ export function CommandPalette() {
       run: goTo(href(page)),
     })
 
+    const projectWords = (pr: Project) => {
+      const info = t.projects.items[pr.id]
+      return `${pr.id} ${info.kind} ${info.summary} ${pr.tech.join(' ')} caso estudio case study codigo code`
+    }
+
     const list: Item[] = [
       nav('por-que-una-web', t.nav.why, 'por que una web necesito pagina negocio why website need business motivos reasons'),
       nav('servicios', t.nav.services, 'servicios services web software apps automatizacion automation ia ai'),
       nav('proyectos', t.nav.projects, 'proyectos projects trabajos portfolio'),
-      pageItem('se7en', p.goSe7en, 'se7en gimnasio gym web caso estudio case study cliente client'),
-      pageItem('jfood', p.goJfood, 'jfood app nutricion nutrition android caso estudio case study'),
-      pageItem('crosslist', p.goCrosslist, 'crosslist lista compra shopping list pwa supermercado supermarket caso estudio case study'),
+      pageItem('projects', p.goProjects, 'todos proyectos all projects trabajos lista'),
+      ...projectsByDate.flatMap((pr) =>
+        pr.casePage ? [pageItem(pr.casePage, `${p.goCase}: ${t.projects.items[pr.id].name}`, projectWords(pr))] : [],
+      ),
       nav('proceso', t.nav.process, 'proceso process pasos steps como trabajo how i work'),
       nav('sobre-mi', t.nav.about, 'sobre mi about quien soy who principios'),
       nav('stack', t.nav.stack, 'stack tecnologias technologies tools'),
@@ -226,56 +233,29 @@ export function CommandPalette() {
           ]
         : []),
 
-      {
-        id: 'open-se7en',
-        group: 'projects',
-        label: p.openSe7en,
-        keywords: 'se7en gimnasio web sitio gym website',
-        icon: <Globe size={ICON} aria-hidden="true" />,
-        disabled: offline,
-        hint: offline ? p.needsNetwork : undefined,
-        run: openUrl(profile.se7en.siteUrl),
-      },
-      {
-        id: 'jfood-code',
-        group: 'projects',
-        label: p.jfoodCode,
-        keywords: 'jfood codigo code github repositorio',
-        icon: <GithubIcon size={ICON} />,
-        disabled: offline,
-        hint: offline ? p.needsNetwork : undefined,
-        run: openUrl(profile.jfood.repoUrl),
-      },
-      {
-        id: 'jfood-apk',
-        group: 'projects',
-        label: p.jfoodApk,
-        keywords: 'jfood apk descargar download android',
-        icon: <Download size={ICON} aria-hidden="true" />,
-        disabled: offline,
-        hint: offline ? p.needsNetwork : undefined,
-        run: openUrl(profile.jfood.releaseUrl),
-      },
-      {
-        id: 'crosslist-app',
-        group: 'projects',
-        label: p.crosslistApp,
-        keywords: 'crosslist app lista compra shopping list pwa web',
-        icon: <Globe size={ICON} aria-hidden="true" />,
-        disabled: offline,
-        hint: offline ? p.needsNetwork : undefined,
-        run: openUrl(profile.crosslist.siteUrl),
-      },
-      {
-        id: 'crosslist-code',
-        group: 'projects',
-        label: p.crosslistCode,
-        keywords: 'crosslist codigo code github repositorio',
-        icon: <GithubIcon size={ICON} />,
-        disabled: offline,
-        hint: offline ? p.needsNetwork : undefined,
-        run: openUrl(profile.crosslist.repoUrl),
-      },
+      ...projectsByDate.flatMap((pr) => {
+        const name = t.projects.items[pr.id].name
+        const external = (kind: string, label: string, url: string | undefined, icon: ReactNode): Item[] =>
+          url
+            ? [
+                {
+                  id: `${pr.id}-${kind}`,
+                  group: 'projects',
+                  label: `${label} ${name}`,
+                  keywords: projectWords(pr),
+                  icon,
+                  disabled: offline,
+                  hint: offline ? p.needsNetwork : undefined,
+                  run: openUrl(url),
+                },
+              ]
+            : []
+        return [
+          ...external('open', p.openProject, pr.site, <Globe size={ICON} aria-hidden="true" />),
+          ...external('code', p.codeOf, pr.repo, <GithubIcon size={ICON} />),
+          ...external('apk', p.downloadOf, pr.release, <Download size={ICON} aria-hidden="true" />),
+        ]
+      }),
     ]
     return list
     // showToast es estable (solo usa estado y un ref).

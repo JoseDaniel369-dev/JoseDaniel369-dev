@@ -12,11 +12,12 @@ const frames = (page: Page) =>
  * Coloca la página de modo que el borde superior de `el` quede a `fromTop` píxeles de la parte alta de la ventana.
  * Las secciones usan content-visibility con alturas estimadas: al saltar, las que quedan cerca se pintan, cambian de
  * alto y lo que buscamos se mueve. Por eso se vuelve a medir y corregir hasta que la maquetación se estabiliza
- * (el desvío depende de las fuentes de cada sistema: en Linux es distinto que en Windows).
+ * (el desvío depende de las fuentes de cada sistema: en Linux es distinto que en Windows). Las tarjetas que entran con el
+ * scroll se mueven además con cada corrección, cada vez menos: según de dónde se parta hacen falta unas diez.
  */
 async function scrollTo(page: Page, el: Locator, fromTop: number) {
   let offBy = Infinity
-  for (let i = 0; i < 8 && Math.abs(offBy) > 1; i++) {
+  for (let i = 0; i < 20 && Math.abs(offBy) > 1; i++) {
     offBy = await el.evaluate((node, offset) => {
       const d = node.getBoundingClientRect().top - offset
       if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' })
@@ -175,7 +176,7 @@ test.describe('Transiciones entre páginas', () => {
   // Sin stubGithub a propósito: con la interceptación de peticiones de Playwright (page.route) Chrome omite las
   // transiciones entre documentos. La página de JfooD solo pide datos a GitHub cuando el panel entra en pantalla y
   // aquí no se baja hasta él.
-  test('portada → caso de Se7en → JfooD → CrossList: el navegador anima cada salto y no hay errores', async ({ page }) => {
+  test('portada → caso de CrossList → Se7en → JfooD: el navegador anima cada salto y no hay errores', async ({ page }) => {
     const problems: string[] = []
     page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(`console ${m.type()}: ${m.text()}`))
     page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`))
@@ -185,17 +186,27 @@ test.describe('Transiciones entre páginas', () => {
         ;(window as unknown as { __vt: boolean }).__vt = !!(e as Event & { viewTransition?: unknown }).viewTransition
       })
     })
-    const transitioned = () => page.evaluate(() => (window as unknown as { __vt?: boolean }).__vt)
+    // `pagereveal` llega con el primer fotograma, que puede ser posterior a la hidratación: se espera a que se anote.
+    const transitioned = async () => {
+      await page.waitForFunction(() => (window as unknown as { __vt?: boolean }).__vt !== undefined)
+      return page.evaluate(() => (window as unknown as { __vt?: boolean }).__vt)
+    }
     const supported = () => page.evaluate(() => 'PageRevealEvent' in window)
 
     await page.goto('/')
     await ready(page)
     const canTransition = await supported()
-    await page.locator('#proyectos a[href$="proyectos/se7en/"]').first().click()
+    await page.locator('#proyectos a[href$="proyectos/crosslist/"]').first().click()
+    await expect(page).toHaveURL(/\/proyectos\/crosslist\/$/)
+    await ready(page)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('CrossList')
+    if (canTransition) expect(await transitioned(), 'portada → CrossList sin transición de vista').toBe(true)
+
+    await page.locator('.casecta__next').click()
     await expect(page).toHaveURL(/\/proyectos\/se7en\/$/)
     await ready(page)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Se7en')
-    if (canTransition) expect(await transitioned(), 'portada → Se7en sin transición de vista').toBe(true)
+    if (canTransition) expect(await transitioned(), 'CrossList → Se7en sin transición de vista').toBe(true)
 
     await page.locator('.casecta__next').click()
     await expect(page).toHaveURL(/\/proyectos\/jfood\/$/)
@@ -203,17 +214,11 @@ test.describe('Transiciones entre páginas', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('JfooD')
     if (canTransition) expect(await transitioned(), 'Se7en → JfooD sin transición de vista').toBe(true)
 
-    await page.locator('.casecta__next').click()
-    await expect(page).toHaveURL(/\/proyectos\/crosslist\/$/)
-    await ready(page)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('CrossList')
-    if (canTransition) expect(await transitioned(), 'JfooD → CrossList sin transición de vista').toBe(true)
-
     expect(problems).toEqual([])
   })
 })
 
-test.describe('Hero con tres escenas', () => {
+test.describe('Hero con los tres proyectos más recientes', () => {
   const word = (page: Page, scene: string) => page.locator(`.hero__title .scene-word[data-scene="${scene}"]`)
   const tab = (page: Page, name: string) => page.locator('.hero__screens').getByRole('button', { name, exact: true })
 
@@ -225,34 +230,35 @@ test.describe('Hero con tres escenas', () => {
   test('las pestañas cambian lo que enseña el teléfono y la palabra iluminada del titular', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    await expect(word(page, 'web')).toHaveClass(/is-on/)
-
-    await tab(page, 'App').click()
+    await expect(tab(page, 'CrossList')).toHaveAttribute('aria-pressed', 'true')
     await expect(word(page, 'app')).toHaveClass(/is-on/)
-    await expect(word(page, 'web')).not.toHaveClass(/is-on/)
-    await expect(page.locator('.hero__caption')).toHaveText('Maqueta ilustrativa de mi app')
 
-    await tab(page, 'Automatización').click()
-    await expect(word(page, 'flow')).toHaveClass(/is-on/)
-    await expect(page.locator('.hero .flow li')).toHaveCount(4)
-    await expect(page.locator('.hero__caption')).toHaveText('Maqueta ilustrativa de una automatización')
+    await tab(page, 'Se7en Antequera').click()
+    await expect(word(page, 'web')).toHaveClass(/is-on/)
+    await expect(word(page, 'app')).not.toHaveClass(/is-on/)
+    await expect(page.locator('.hero__caption')).toContainText('Captura real de la web de un cliente')
+    await expect(page.locator('.hero__caption a')).toHaveAttribute('href', /proyectos\/se7en\/$/)
+
+    await tab(page, 'JfooD').click()
+    await expect(word(page, 'app')).toHaveClass(/is-on/)
+    await expect(page.locator('.hero__caption')).toContainText('Maqueta ilustrativa')
   })
 
   test('sin que nadie toque nada, la barra de la pestaña activa pasa a la escena siguiente', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    await expect(word(page, 'web')).toHaveClass(/is-on/)
-    // El reloj es la animación de la barra (5,5 s): al terminar avanza una escena.
-    await expect(word(page, 'app')).toHaveClass(/is-on/, { timeout: 9000 })
+    await expect(word(page, 'app')).toHaveClass(/is-on/)
+    // El reloj es la animación de la barra (5,5 s): al terminar pasa al proyecto siguiente.
+    await expect(tab(page, 'Se7en Antequera')).toHaveAttribute('aria-pressed', 'true', { timeout: 9000 })
   })
 
   test('elegir una escena detiene la rotación', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    await tab(page, 'Automatización').click()
+    await tab(page, 'JfooD').click()
     await expect(page.locator('.hero__bar')).toHaveCount(0)
     await page.waitForTimeout(6500)
-    await expect(word(page, 'flow')).toHaveClass(/is-on/)
+    await expect(tab(page, 'JfooD')).toHaveAttribute('aria-pressed', 'true')
   })
 })
 
@@ -290,61 +296,6 @@ test.describe('Cifras que cuentan', () => {
   })
 })
 
-test.describe('Proyectos en pista horizontal (escritorio)', () => {
-  test.beforeEach(async ({ page: _page }, info) => {
-    test.skip(info.project.name !== 'desktop', 'La pista horizontal solo existe en pantallas anchas y altas')
-  })
-
-  /** Coloca la página en el punto `progress` (0 a 1) del recorrido fijado, repitiendo hasta que la maquetación se asienta. */
-  async function pinTo(page: Page, progress: number) {
-    for (let i = 0; i < 8; i++) {
-      const diff = await page.evaluate((p) => {
-        const box = document.querySelector('.hscroll') as HTMLElement
-        const pin = box.firstElementChild as HTMLElement
-        const start = box.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(pin).top)
-        const target = start + p * (box.offsetHeight - pin.offsetHeight)
-        const d = target - window.scrollY
-        if (Math.abs(d) > 1) window.scrollTo({ top: target, behavior: 'instant' })
-        return d
-      }, progress)
-      await frames(page)
-      if (Math.abs(diff) <= 1) return
-    }
-    throw new Error('La maquetación no se estabiliza al colocar la pista de proyectos')
-  }
-
-  const inViewport = async (page: Page, el: Locator) => {
-    const box = (await el.boundingBox())!
-    const w = page.viewportSize()!.width
-    return box.x >= -1 && box.x + box.width <= w + 1
-  }
-
-  test('el scroll vertical mueve la pista de lado: empieza en el primer proyecto y termina en el último', async ({ page }) => {
-    await page.goto('/')
-    await ready(page)
-    const track = page.locator('.projects')
-    expect(await track.evaluate((n) => getComputedStyle(n).animationName)).toBe('hs-move')
-
-    await pinTo(page, 0)
-    expect(await inViewport(page, page.locator('.project').first())).toBe(true)
-    expect(await inViewport(page, page.locator('.project').last())).toBe(false)
-
-    await pinTo(page, 1)
-    expect(await inViewport(page, page.locator('.project').last())).toBe(true)
-    expect(await inViewport(page, page.locator('.project').first())).toBe(false)
-  })
-
-  test('al enfocar con el teclado un enlace de un panel oculto, la página lo lleva a la vista', async ({ page }) => {
-    await page.goto('/')
-    await ready(page)
-    await pinTo(page, 0)
-    const link = page.locator('.project').last().getByRole('link').first()
-    expect(await inViewport(page, link)).toBe(false)
-    await link.focus()
-    await expect.poll(() => inViewport(page, link)).toBe(true)
-  })
-})
-
 test.describe('Con «reducir movimiento» la web queda estática', () => {
   test.use({ reducedMotion: 'reduce' })
 
@@ -361,7 +312,7 @@ test.describe('Con «reducir movimiento» la web queda estática', () => {
     expect(state.faq).not.toContain('block-size')
   })
 
-  test('ni fondo animado, ni palabras que suben, ni cinta, ni contadores, ni inclinación; los proyectos se apilan', async ({ page }, info) => {
+  test('ni fondo animado, ni palabras que suben, ni cinta, ni contadores, ni inclinación', async ({ page }) => {
     await page.goto('/')
     await ready(page)
     const state = await page.evaluate(() => {
@@ -370,17 +321,17 @@ test.describe('Con «reducir movimiento» la web queda estática', () => {
         aurora: cs('.aurora', '::before').animationName,
         words: cs('.hero__title .kw__in').animationName,
         marquee: cs('.marquee__track').animationName,
-        track: cs('.projects').animationName,
-        stacked: cs('.projects').display,
+        project: cs('.project.pop').animationName,
         tilt: cs('[data-tilt]').transform,
         bar: document.querySelector('.hero__bar') ? cs('.hero__bar').display : 'none',
-        counter: cs('.count__anim').display,
-        real: cs('.count__real').opacity,
       }
     })
-    // En móvil los proyectos son un carrusel que se desliza con el dedo (no es movimiento): ahí es flex.
-    const stacked = info.project.name === 'mobile' ? 'flex' : 'grid'
-    expect(state).toEqual({ aurora: 'none', words: 'none', marquee: 'none', track: 'none', stacked, tilt: 'none', bar: 'none', counter: 'none', real: '1' })
+    expect(state).toEqual({ aurora: 'none', words: 'none', marquee: 'none', project: 'none', tilt: 'none', bar: 'none' })
+
+    await page.goto('/proyectos/se7en/')
+    await ready(page)
+    await expect(page.locator('.count__anim').first()).toBeHidden()
+    await expect(page.locator('.count__real').first()).toHaveCSS('opacity', '1')
   })
 })
 
@@ -404,25 +355,22 @@ test.describe('Móvil: teléfono del hero, deslizar y tocar', () => {
     await page.goto('/')
     await ready(page)
     await expect(page.locator('.hero__phone')).toBeVisible()
-    const word = (scene: string) => page.locator(`.hero__title .scene-word[data-scene="${scene}"]`)
-    await expect(word('web')).toHaveClass(/is-on/)
+    const active = page.locator('.hero__screens button[aria-pressed="true"]')
+    await expect(active).toHaveText('CrossList')
 
-    await swipe(page, -90) // hacia la izquierda: escena siguiente
-    await expect(word('app')).toHaveClass(/is-on/)
-    await swipe(page, 90) // hacia la derecha: escena anterior
-    await expect(word('web')).toHaveClass(/is-on/)
+    await swipe(page, -90) // hacia la izquierda: proyecto siguiente
+    await expect(active).toHaveText('Se7en Antequera')
+    await swipe(page, 90) // hacia la derecha: proyecto anterior
+    await expect(active).toHaveText('CrossList')
     await swipe(page, 10) // un gesto corto no hace nada
-    await expect(word('web')).toHaveClass(/is-on/)
+    await expect(active).toHaveText('CrossList')
     await expect(page.locator('.hero__bar')).toHaveCount(0)
   })
 
-  test('los proyectos y los principios son carruseles con imán y su barra avanza al deslizar', async ({ page }) => {
+  test('los principios son un carrusel con imán y su barra avanza al deslizar', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    for (const [list, box] of [
-      ['.projects', '.hscroll__pin'],
-      ['.principles', '.principles__box'],
-    ]) {
+    for (const [list, box] of [['.principles', '.principles__box']]) {
       const info = await page.locator(list).evaluate((el) => ({
         overflows: el.scrollWidth > el.clientWidth,
         snap: getComputedStyle(el).scrollSnapType,
@@ -440,8 +388,8 @@ test.describe('Móvil: teléfono del hero, deslizar y tocar', () => {
   test('el botón suelta una onda al tocarlo y la retira al terminar', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    // Se mide en un botón que no navega: la pestaña «App» del teléfono.
-    const tab = page.locator('.hero__screens').getByRole('button', { name: 'App', exact: true })
+    // Se mide en un botón que no navega: la pestaña «JfooD» del teléfono.
+    const tab = page.locator('.hero__screens').getByRole('button', { name: 'JfooD', exact: true })
     await tab.scrollIntoViewIfNeeded()
     const box = (await tab.boundingBox())!
     await page.touchscreen.tap(box.x + box.width * 0.3, box.y + box.height / 2)
@@ -458,7 +406,7 @@ test.describe('Móvil con «reducir movimiento»: sin onda al tocar', () => {
     test.skip(info.project.name !== 'mobile', 'Solo en móvil')
     await page.goto('/')
     await ready(page)
-    const tab = page.locator('.hero__screens').getByRole('button', { name: 'App', exact: true })
+    const tab = page.locator('.hero__screens').getByRole('button', { name: 'JfooD', exact: true })
     await tab.scrollIntoViewIfNeeded()
     const box = (await tab.boundingBox())!
     await page.touchscreen.tap(box.x + box.width * 0.3, box.y + box.height / 2)

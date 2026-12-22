@@ -252,6 +252,7 @@ h4 {
 /* Solo la portada, que es larga, se salta el pintado de lo que queda fuera de pantalla. Las demás páginas tienen una
    única sección: con un alto estimado de 900 px, el pie saltaba al pintarse la sección (CLS en la 404). */
 .case,
+.plist,
 .legal,
 .notfound,
 .casecta {
@@ -264,7 +265,7 @@ h4 {
 #por-que-una-web { contain-intrinsic-block-size: auto 2600px; }
 #servicios { contain-intrinsic-block-size: auto 3695px; }
 #clientes { contain-intrinsic-block-size: auto 732px; }
-#proyectos { contain-intrinsic-block-size: auto 1674px; }
+#proyectos { contain-intrinsic-block-size: auto 2097px; }
 #proceso { contain-intrinsic-block-size: auto 1309px; }
 #sobre-mi { contain-intrinsic-block-size: auto 905px; }
 #stack { contain-intrinsic-block-size: auto 1067px; }
@@ -275,7 +276,7 @@ h4 {
   #por-que-una-web { contain-intrinsic-block-size: auto 2067px; }
   #servicios { contain-intrinsic-block-size: auto 2982px; }
   #clientes { contain-intrinsic-block-size: auto 740px; }
-  #proyectos { contain-intrinsic-block-size: auto 1492px; }
+  #proyectos { contain-intrinsic-block-size: auto 1797px; }
   #proceso { contain-intrinsic-block-size: auto 1056px; }
   #sobre-mi { contain-intrinsic-block-size: auto 838px; }
   #stack { contain-intrinsic-block-size: auto 1026px; }
@@ -283,9 +284,9 @@ h4 {
   #contacto { contain-intrinsic-block-size: auto 1377px; }
 }
 
-/* De 900 a 999 px los proyectos siguen apilados (el carrusel es de móvil y la pista fijada, de 1000 px). */
+/* Desde 900 px el proyecto principal va en dos columnas. */
 @media (min-width: 900px) {
-  #proyectos { contain-intrinsic-block-size: auto 2012px; }
+  #proyectos { contain-intrinsic-block-size: auto 1501px; }
   #sobre-mi { contain-intrinsic-block-size: auto 859px; }
 }
 
@@ -293,7 +294,7 @@ h4 {
   #por-que-una-web { contain-intrinsic-block-size: auto 2332px; }
   #servicios { contain-intrinsic-block-size: auto 1789px; }
   #clientes { contain-intrinsic-block-size: auto 759px; }
-  #proyectos { contain-intrinsic-block-size: auto 2087px; }
+  #proyectos { contain-intrinsic-block-size: auto 1791px; }
   #proceso { contain-intrinsic-block-size: auto 736px; }
   #sobre-mi { contain-intrinsic-block-size: auto 798px; }
   #stack { contain-intrinsic-block-size: auto 886px; }

@@ -67,9 +67,10 @@ const copy = {
 
 /**
  * Grafo JSON-LD de una página. `url(page)` devuelve la URL absoluta de una página en el idioma actual
- * (vacía si el build no tiene SITE_URL: entonces se omiten los campos que necesitan URL).
+ * (vacía si el build no tiene SITE_URL: entonces se omiten los campos que necesitan URL). `projectList` son los
+ * proyectos por fecha ({ name, page }), para la página /proyectos/.
  */
-export function buildGraph(site, lang, page, url) {
+export function buildGraph(site, lang, page, url, projectList) {
   const c = copy[lang]
   const person = `${site}/#person`
   const home = url('home')
@@ -132,7 +133,7 @@ export function buildGraph(site, lang, page, url) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: c.crumbs.home, ...(home && { item: home }) },
-      { '@type': 'ListItem', position: 2, name: c.crumbs.projects, ...(home && { item: `${home}#proyectos` }) },
+      { '@type': 'ListItem', position: 2, name: c.crumbs.projects, ...(url('projects') && { item: url('projects') }) },
       { '@type': 'ListItem', position: 3, name: last.name, ...(last.url && { item: last.url }) },
     ],
   })
@@ -153,6 +154,28 @@ export function buildGraph(site, lang, page, url) {
       se7enSite,
       jfoodApp,
       crosslistApp,
+    ]
+  }
+
+  if (page === 'projects') {
+    return [
+      personNode,
+      {
+        '@type': 'CollectionPage',
+        name: c.crumbs.projects,
+        inLanguage: lang,
+        ...(url('projects') && { url: url('projects') }),
+        about: { '@id': person },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: projectList.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: p.name,
+            ...(p.page && url(p.page) && { url: url(p.page) }),
+          })),
+        },
+      },
     ]
   }
 

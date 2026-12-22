@@ -79,7 +79,7 @@ test.describe('Accesibilidad (axe: WCAG 2.2 AA + buenas prácticas)', () => {
   // Se desactivan en la medición (el botón fijo se mide aparte, sobre sí mismo).
   const withoutFloating = (page: Page) =>
     page.addStyleTag({
-      content: '.mcta { display: none !important; } .section { content-visibility: visible !important; }',
+      content: '.mcta { display: none !important; } .section, .marquee-wrap { content-visibility: visible !important; }',
     })
   const report = (violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violations']) =>
     violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')} — ${(n.any[0]?.message ?? n.all[0]?.message ?? '').slice(0, 110)}`))

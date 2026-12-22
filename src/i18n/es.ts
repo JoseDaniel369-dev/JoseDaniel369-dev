@@ -9,6 +9,13 @@ export const es = {
       ogDescription:
         'Desarrollador independiente. Trato directo, soluciones a medida y valoración inicial sin compromiso para tu empresa o agencia.',
     },
+    projects: {
+      title: 'Proyectos: webs y apps publicadas | Jose Daniel García León',
+      description:
+        'Todas las webs y apps que he diseñado y desarrollado, para clientes y propias, con su objetivo, mi papel, las tecnologías y enlaces para comprobarlas.',
+      ogTitle: 'Proyectos de Jose Daniel García León',
+      ogDescription: 'Webs y apps publicadas, para clientes y propias, con enlaces para comprobarlas.',
+    },
     se7en: {
       title: 'Caso de estudio: la web de Se7en Antequera | Jose Daniel García León',
       description:
@@ -73,27 +80,10 @@ export const es = {
     ctaTalk: 'Hablemos de tu proyecto',
     ctaProjects: 'Ver proyectos',
     response: 'Respuesta en 24 h laborables · Valoración inicial sin compromiso',
-    proofLabel: 'Trabajo publicado',
-    proof: [
-      { label: 'Se7en Antequera: web de un cliente, 96 sobre 100 en velocidad móvil', page: 'se7en' as const },
-      { label: 'JfooD: app propia de código abierto', page: 'jfood' as const },
-    ],
     photoAlt: 'Foto de Jose Daniel',
-    screensLabel: 'Elegir qué se ve en el teléfono',
-    // Palabras del titular que se iluminan con la escena activa (sin signos de puntuación).
-    sceneWords: { web: 'Webs', app: 'apps', flow: 'automatizaciones' },
-    scenes: { web: 'Web', app: 'App', flow: 'Automatización' },
-    shotAlt: 'Captura real de la web de Se7en Antequera en un móvil',
-    captionReal: 'Captura real de la web de un cliente',
-    captionMock: 'Maqueta ilustrativa de mi app',
-    captionFlow: 'Maqueta ilustrativa de una automatización',
-    flow: {
-      title: 'Consultas',
-      received: 'Consulta recibida',
-      sorted: 'La IA la clasifica',
-      row: 'Fila nueva en la hoja',
-      mail: 'Aviso por email',
-    },
+    screensLabel: 'Elegir el proyecto que enseña el teléfono',
+    // Palabra del titular que se ilumina según el tipo del proyecto activo (sin signos de puntuación).
+    sceneWords: { web: 'Webs', app: 'apps' },
   },
   marquee: { label: 'Tecnologías con las que trabajo' },
   why: {
@@ -248,7 +238,10 @@ export const es = {
   projects: {
     eyebrow: 'Proyectos',
     title: 'Proyectos reales que puedes comprobar',
-    lead: 'Un trabajo para un cliente y dos productos propios, todos publicados y con su caso de estudio. Si algo es una maqueta, lo indico.',
+    lead: 'Lo último que he publicado, primero. Todo se puede abrir y comprobar, y si algo es una maqueta, lo indico.',
+    latest: 'Lo último',
+    all: 'Ver todos los proyectos',
+    app: 'Abrir la app',
     techLabel: 'Tecnologías del proyecto',
     goalLabel: 'Objetivo',
     roleLabel: 'Mi papel',
@@ -257,14 +250,13 @@ export const es = {
     site: 'Ver la web',
     download: 'Descargar APK',
     badges: { client: 'Cliente', own: 'Proyecto propio', oss: 'Código abierto', preview: 'Versión previa' },
-    shotAlt: 'Captura real de la portada de la web de Se7en Antequera en un ordenador',
-    mockLabel: 'Maqueta ilustrativa de la app JfooD en un móvil',
-    crosslistShotAlt: 'Captura real de CrossList en el Modo Objetivo, con el producto actual en un panel de salidas',
-    crosslistCaption: 'Captura real de la lista de ejemplo de la app',
     items: {
       se7en: {
         name: 'Se7en Antequera',
         kind: 'Web de negocio',
+        short: 'La web de un centro de artes marciales: rápida y con la primera clase gratis a un toque.',
+        caption: 'Captura real de la web de un cliente',
+        shots: { home: 'Captura real de la web de Se7en Antequera en un móvil', desktop: 'Captura real de la portada de la web de Se7en Antequera en un ordenador' },
         summary:
           'La web de un centro de artes marciales de Antequera: rápida, optimizada para Google y con su marketing web llevado por mí.',
         goal: 'Que quien llega desde el móvil sepa cuál es la próxima clase y reserve la primera, gratis, en un toque.',
@@ -273,6 +265,9 @@ export const es = {
       jfood: {
         name: 'JfooD',
         kind: 'App Android',
+        short: 'Contador de nutrición gratuito que funciona sin conexión y reconoce la comida con IA.',
+        caption: 'Maqueta ilustrativa de la app, con datos de ejemplo',
+        shots: { diary: 'Maqueta ilustrativa de la app JfooD en un móvil' },
         summary:
           'Contador de nutrición gratuito y offline-first. Sin anuncios, sin suscripción y sin cuenta, con reconocimiento de comida por IA.',
         goal: 'Una app de nutrición que funcione sin conexión y sin cuentas, y que use la IA como ayuda opcional.',
@@ -281,6 +276,9 @@ export const es = {
       crosslist: {
         name: 'CrossList',
         kind: 'App web (PWA)',
+        short: 'La lista de la compra que te guía por el súper producto a producto, también sin cobertura.',
+        caption: 'Captura real de la app, con una lista de ejemplo',
+        shots: { objetivo: 'Captura real de CrossList en el Modo Objetivo, con el producto actual en un panel de salidas', lista: 'Captura real de la lista completa de CrossList, ordenada por secciones del súper' },
         summary:
           'Lista de la compra gratuita y offline-first que te guía por el súper producto a producto. Sin anuncios, sin suscripción y sin registro, con un hogar compartido en tiempo real.',
         goal: 'Una lista que no te obligue a releerla entera en cada pasillo: un objetivo a la vez, en el orden del recorrido de tu tienda.',
@@ -289,12 +287,35 @@ export const es = {
       portfolio: {
         name: 'Este portfolio',
         kind: 'Web',
+        short: 'Esta misma web, en dos idiomas y con pruebas de accesibilidad en cada cambio.',
+        caption: '',
+        shots: {},
         summary:
           'Esta misma web: prerenderizada en dos idiomas, con pruebas de accesibilidad y Lighthouse en la integración continua.',
         goal: 'Que una empresa entienda qué hago y pueda contactarme en un par de toques.',
         role: 'Diseño y desarrollo.',
       },
-    } as Record<string, { name: string; kind: string; summary: string; goal: string; role: string }>,
+    } as Record<string, {
+        name: string
+        kind: string
+        /** Una frase: tarjetas de la portada. */
+        short: string
+        /** Qué se ve en el teléfono del hero (captura real o maqueta). */
+        caption: string
+        /** Texto alternativo de cada captura, por su nombre de archivo (`desktop` = la de escritorio). */
+        shots: Record<string, string>
+        summary: string
+        goal: string
+        role: string
+      }>,
+  },
+  projectsPage: {
+    title: 'Todos los proyectos',
+    lead: 'Webs, apps y trabajos para clientes, del más reciente al más antiguo.',
+    filterLabel: 'Filtrar proyectos',
+    filters: { all: 'Todos', web: 'Webs', app: 'Apps', client: 'Para clientes' },
+    one: 'proyecto',
+    many: 'proyectos',
   },
   process: {
     eyebrow: 'Proceso',
@@ -681,20 +702,17 @@ export const es = {
     hint: 'Usa las flechas para moverte y Enter para elegir.',
     groups: { go: 'Ir a', actions: 'Acciones', projects: 'Proyectos' },
     goFaq: 'Preguntas frecuentes',
-    goSe7en: 'Caso de estudio: Se7en Antequera',
-    goJfood: 'Caso de estudio: JfooD',
-    goCrosslist: 'Caso de estudio: CrossList',
+    goProjects: 'Todos los proyectos',
+    goCase: 'Caso de estudio',
     goLegal: 'Aviso legal y privacidad',
     quote: 'Pedir presupuesto',
     langTo: 'Cambiar a inglés',
     airplaneOn: 'Activar el modo avión',
     airplaneOff: 'Desactivar el modo avión',
     call: 'Llamar por teléfono',
-    openSe7en: 'Abrir la web de Se7en Antequera',
-    jfoodCode: 'Ver el código de JfooD',
-    jfoodApk: 'Descargar el APK de JfooD',
-    crosslistApp: 'Abrir la app de CrossList',
-    crosslistCode: 'Ver el código de CrossList',
+    openProject: 'Abrir',
+    codeOf: 'Ver el código de',
+    downloadOf: 'Descargar el APK de',
     needsNetwork: 'Necesita conexión',
   },
   faq: {

@@ -27,7 +27,7 @@ export function MobileCta() {
     return () => obs.disconnect()
   }, [])
 
-  if (page !== 'home' && page !== 'se7en' && page !== 'jfood' && page !== 'crosslist') return null
+  if (page === 'legal' || page === 'notFound') return null
   const on = pastTop && !atContact
 
   return (

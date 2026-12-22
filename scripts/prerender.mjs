@@ -13,7 +13,7 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 // Carga el módulo de servidor con el mismo vite.config.ts (respeta BASE, plugins y alias).
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
-const { render, dictionaries, paths, indexablePages, langs } = await vite.ssrLoadModule('/src/entry-server.tsx')
+const { render, dictionaries, projectList, paths, indexablePages, langs } = await vite.ssrLoadModule('/src/entry-server.tsx')
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -85,7 +85,7 @@ for (const route of routes) {
       : []),
     ...(indexable
       ? [
-          `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': buildGraph(site, lang, page, (p) => abs(p, lang)) })}</script>`,
+          `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': buildGraph(site, lang, page, (p) => abs(p, lang), projectList(lang)) })}</script>`,
         ]
       : []),
     ...(beacon

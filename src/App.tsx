@@ -8,6 +8,7 @@ import { CommandPalette } from './components/CommandPalette'
 import { Footer } from './components/Footer'
 import { MobileCta } from './components/MobileCta'
 import { HomePage } from './pages/HomePage'
+import { ProjectsPage } from './pages/ProjectsPage'
 import { Se7enPage } from './pages/Se7enPage'
 import { JfoodPage } from './pages/JfoodPage'
 import { CrosslistPage } from './pages/CrosslistPage'
@@ -41,6 +42,7 @@ export default function App() {
         <StatusBar />
         <main id="contenido" tabIndex={-1}>
           {page === 'home' && <HomePage />}
+          {page === 'projects' && <ProjectsPage />}
           {page === 'se7en' && <Se7enPage />}
           {page === 'jfood' && <JfoodPage />}
           {page === 'crosslist' && <CrosslistPage />}

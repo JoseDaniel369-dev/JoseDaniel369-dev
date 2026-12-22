@@ -2,7 +2,7 @@
 
 Estado a **1 de diciembre de 2026** (rediseño «máximo impacto»). La web está publicada en
 <https://josedaniel369-dev.github.io/JoseDaniel369-dev/> (y `/en/` en inglés). Tras el rediseño comercial tiene
-**10 páginas indexables** (portada, caso de Se7en, caso de JfooD, caso de CrossList y aviso legal, cada una en ES y EN) y una 404.
+**12 páginas indexables** (portada, todos los proyectos, caso de Se7en, caso de JfooD, caso de CrossList y aviso legal, cada una en ES y EN) y una 404.
 
 Lighthouse móvil en local (mediana de 3 ejecuciones, con la configuración de `lighthouserc.json`): rendimiento 90–94,
 accesibilidad 100, buenas prácticas 100 y SEO 100 en todas las páginas indexables, con CLS 0,000. Son cifras de
@@ -23,7 +23,7 @@ Hoy el email es de Gmail y la web cuelga de una subruta de `github.io`. Una empr
 - [ ] Cambia el email en los sitios donde aparece escrito: `src/data/profile.ts` (`email`), `scripts/seo-data.mjs`,
   `index.html` (el `<noscript>`), y los textos de `contact.privacy` y `legal` en `src/i18n/es.ts` y `en.ts`.
 - [ ] Vuelve a desplegar y comprueba que todas las páginas tienen canonical y `hreflang` con el dominio nuevo
-  (`curl https://tu-dominio/en/projects/se7en/`) y que `https://tu-dominio/sitemap.xml` lista las 8 URL.
+  (`curl https://tu-dominio/en/projects/se7en/`) y que `https://tu-dominio/sitemap.xml` lista las 12 URL.
 - [ ] `ci.yml` ya usa `SITE_URL: https://josedanielgarcia.dev`; cámbialo si compras otro dominio.
 
 ## 2. Revisar los textos con compromisos (los redacté yo, tú decides si los cumples)
@@ -95,7 +95,7 @@ La web funciona sin esto: cada bloque simplemente no aparece hasta que exista.
 
 ## 4. Medir y dar de alta (tú vendes SEO y analítica, tu web debería tenerlos)
 
-- [ ] Alta en **Google Search Console** y envío de `sitemap.xml` (ya lista las 8 páginas con alternates).
+- [ ] Alta en **Google Search Console** y envío de `sitemap.xml` (ya lista las 12 páginas con alternates).
 - [ ] **Analítica sin cookies** con Cloudflare Web Analytics: crea el sitio, copia el token y guárdalo como variable de
   GitHub `CF_BEACON_TOKEN` (*Settings → Secrets and variables → Actions → Variables*). El build ya lo inyecta si existe
   (`VITE_CF_BEACON_TOKEN`) y el aviso legal ya dice que la analítica no usa cookies. Mantiene el «0 cookies».
@@ -157,10 +157,15 @@ actualizados.
 - **Páginas y rutas:** `src/routes.ts` es la única fuente de URLs. El prerender (`scripts/prerender.mjs`) recorre
   `paths` y escribe una página por ruta e idioma, más `404.html`, `sitemap.xml` y `robots.txt`. Cada página es un
   componente de `src/pages/` que `src/App.tsx` monta según la URL.
-- **Añadir un proyecto a la portada:** una entrada en `src/data/projects.ts` y sus textos en `projects.items` de
-  `es.ts`/`en.ts`. Si quieres su caso de estudio: página nueva en `src/pages/`, entrada en `paths` de `src/routes.ts`,
-  un caso en `buildGraph` de `scripts/seo-data.mjs`, su `meta` en los diccionarios, su URL en `lighthouserc.json` y
-  en `sitePages` de `tests/helpers.ts`.
+- **Añadir un proyecto** (22 de diciembre): una entrada en `src/data/projects.ts` (con su `date`, `category`, color `accent` y
+  `cover`), sus textos en `projects.items` de `es.ts`/`en.ts` y sus capturas en `public/shots/<id>/` (cópiate de
+  `scripts/capture-crosslist.mjs`). Con eso ya sale en el teléfono del hero, en la portada, en `/proyectos/` y en la paleta
+  de comandos: **el orden lo decide la fecha** y el más reciente pasa solo al puesto principal. La portada enseña cinco
+  como mucho (`HOME_LIMIT`). Un proyecto sin `cover` solo sale en `/proyectos/`. El color del texto sobre `accent` se
+  calcula solo (`inkOn`).
+  Si quieres su caso de estudio: página nueva en `src/pages/`, `src/App.tsx`, `Page`, `CasePage` y `paths` en
+  `src/routes.ts`, un caso en `buildGraph` de `scripts/seo-data.mjs`, su `meta` en los diccionarios, su URL en
+  `lighthouserc.json` y en `sitePages` de `tests/helpers.ts`. El «Siguiente caso» se encadena solo por fecha.
 - **Textos:** `es.ts` define la forma y `en.ts` está tipado contra ella: si falta una clave en un idioma, `tsc` falla.
 - **Modo avión:** ya no hay interruptor en la barra. Se activa con `?offline=1`, desde la paleta (Ctrl/⌘+K →
   «Activar el modo avión») o con la demostración del caso de JfooD; mientras está activo, el aviso bajo la barra lleva un
@@ -181,9 +186,8 @@ actualizados.
   `public/apple-touch-icon.png` (180×180, cuadrado) y las imágenes para compartir (`node scripts/og-image.mjs`).
 - **Movimiento:** casi todo es CSS y solo existe con `prefers-reduced-motion: no-preference` (y, lo que depende del scroll,
   con soporte de `animation-timeline: view()`); sin eso la web se ve estática y completa. Qué hay y dónde vive:
-  - **Hero** (`Hero.tsx`/`Hero.css`): tres escenas en el teléfono (web de Se7en, app JfooD, maqueta de automatización
-    `Screen id="flow"`) sincronizadas con el titular (la palabra de la escena activa se ilumina; `hero.sceneWords` en los
-    textos). El «reloj» de la rotación es la barra de progreso de la pestaña activa: al terminar su animación CSS
+  - **Hero** (`Hero.tsx`/`Hero.css`): el teléfono rota por los tres proyectos más recientes con portada, sincronizado con el
+    titular (se ilumina «Webs» o «apps» según la categoría; `hero.sceneWords` en los textos). El «reloj» de la rotación es la barra de progreso de la pestaña activa: al terminar su animación CSS
     (`onAnimationEnd`) pasa a la siguiente escena; el puntero encima la pausa y elegir una pestaña la detiene. **En móvil
     (< 960 px) el teléfono va bajo los botones**, entra girando ligado al scroll (`phone-scroll`, solo transform: con
     opacidad intermedia Lighthouse medía un contraste falso en el «9:41») y se cambia de escena **deslizando el dedo**
@@ -200,11 +204,9 @@ actualizados.
   - **Por qué una web:** título fijo y motivos que se encienden al cruzar el centro (`WhyWeb.css`). **Servicios:** mini
     demostraciones animadas (`ServiceDemos.tsx`). **Clientes:** selector «Soy…» (pestañas; los tres mensajes están siempre
     en el HTML). **Proceso:** el hilo se rellena y los números se encienden.
-  - **Proyectos en pista horizontal fijada** (`Projects.tsx`/`Projects.css`): solo con ventana ≥ 1000 px de ancho y ≥ 700 px
-    de alto. La sección es alta, el contenido queda `sticky` y una animación `view()` mueve la pista de lado: la altura es
-    `--pin-h + --track-w - 100vw`, así que el scroll vertical y el horizontal van 1 a 1. Al enfocar con el teclado un enlace
-    de un panel fuera de pantalla, `followFocus` lleva la página a su posición. Si cambias el número de proyectos,
-    `--n` sale de `projects.length`; si cambias el ancho de panel, toca `--pw`. En otro caso queda el apilado.
+  - **Proyectos** (`Projects.tsx`, `ProjectCard.tsx`, `ProjectCover.tsx`): el más reciente a todo el ancho con su color y los
+    demás en rejilla (una columna en móvil, dos desde 760 px). Las portadas se miden en `cqw`: sirven a cualquier ancho. La
+    pista horizontal fijada y el carrusel de móvil se quitaron el 22 de diciembre porque escondían proyectos.
   - **Cifras que cuentan** (`Count.tsx`, `fx.css`): contador CSS (`@property --n` + `counter()`); el número real está siempre
     en el HTML y el animado es decoración. Los anillos de Lighthouse usan `--k`.
   - **Fondo animado** (`.aurora`): dos manchas con degradados radiales (sin filtros de desenfoque).
@@ -213,11 +215,11 @@ actualizados.
     bloques de Contacto. **Nunca en el hero ni en la cabecera de un caso** (LCP) y sin opacidad intermedia en lo que tenga
     texto fijo en pantalla. **Dentro de un contenedor con scroll, `view()` mide el scroll de ese contenedor**, no el de la
     página: por eso las tarjetas de los carruseles usan una línea de tiempo con nombre declarada en el propio carrusel
-    (`view-timeline: --pj` / `--pr`). **Cinta**: además de correr sola, cada fila se desplaza con el scroll con la
-    propiedad `translate` (no choca con `transform`). **Carruseles** (< 900 px, `Projects.css` y `Principles.css`):
+    (`view-timeline: --pr`). **Cinta**: además de correr sola, cada fila se desplaza con el scroll con la
+    propiedad `translate` (no choca con `transform`). **Carrusel de Principios** (< 900 px, `Principles.css`):
     `scroll-snap-type: x mandatory`, la siguiente tarjeta asoma y una barra de progreso (`--p`, que escribe
     `useSnapProgress`); el de Principios solo es enfocable con teclado mientras desborda (axe:
-    `scrollable-region-focusable`). De 900 a 999 px los proyectos siguen apilados y desde 1000 px va la pista fijada.
+    `scrollable-region-focusable`). 
     **Láminas**: por debajo de 900 px las franjas `.section.band--noche|a|b` llevan esquinas superiores de 2 rem y suben
     sobre la anterior al entrar (`sheet`). **Tacto** (`src/lib/touchFx.ts`, solo `(hover: none)` y sin «reducir
     movimiento»): onda desde el punto del dedo en botones, pestañas y enlaces de la hoja del menú (`data-press` +
@@ -237,6 +239,9 @@ actualizados.
     versión anterior dio 91, 91 y 90), CLS 0, accesibilidad 100 en todas las páginas. Está en el límite del umbral (0,9): una
     sola ejecución puede dar 89 y avisar (`numberOfRuns` es 1 en `lighthouserc.json`). Lo que más le costó fue el teléfono
     del hero en móvil, la cinta (HTML) y el fondo animado; si baja, mira primero eso.
+  - **Rediseño del 22 de diciembre, mismo método:** portada 91, 91 y 91 (antes 91, 92 y 91), `/proyectos/` 91. Dos cosas
+    sostienen esa cifra en móvil: el titular del hero ocupa más que la parte visible del teléfono (si no, el LCP pasa a ser
+    la captura) y las capturas de la portada se piden tras la carga (`useAfterLoad`). Quitar una sola la baja a 88–89.
   - **Alturas estimadas de `content-visibility`** (`tokens.css`): vueltas a medir el 1 de diciembre a 390, 768 y 1280 px de
     ancho. La sección de proyectos en escritorio ya no usa estimación (siempre se pinta). Pendiente conocido (anterior): en
     anchos ≥ 1300 px las estimaciones pueden quedarse algo cortas o largas y un enlace a un ancla con scroll suave puede

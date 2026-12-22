@@ -4,6 +4,7 @@ import { NetworkProvider } from './context/NetworkContext'
 import type { Lang, Page } from './routes'
 import { es } from './i18n/es'
 import { en } from './i18n/en'
+import { projectsByDate } from './data/projects'
 import App from './App'
 
 export { indexablePages, langs, paths } from './routes'
@@ -20,3 +21,7 @@ export function render(lang: Lang, page: Page): string {
 }
 
 export const dictionaries = { es, en }
+
+/** Proyectos por fecha, para los datos estructurados de /proyectos/. */
+export const projectList = (lang: Lang) =>
+  projectsByDate.map((p) => ({ name: dictionaries[lang].projects.items[p.id].name, page: p.casePage }))

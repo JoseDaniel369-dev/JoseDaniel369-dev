@@ -4,6 +4,8 @@ import { expect, type Page } from '@playwright/test'
 export const sitePages = [
   { key: 'home', path: '/', lang: 'es', h1: 'Webs, apps y automatizaciones' },
   { key: 'home', path: '/en/', lang: 'en', h1: 'Custom websites, apps and automation' },
+  { key: 'projects', path: '/proyectos/', lang: 'es', h1: 'Todos los proyectos' },
+  { key: 'projects', path: '/en/projects/', lang: 'en', h1: 'All projects' },
   { key: 'se7en', path: '/proyectos/se7en/', lang: 'es', h1: 'Se7en Antequera' },
   { key: 'se7en', path: '/en/projects/se7en/', lang: 'en', h1: 'Se7en Antequera' },
   { key: 'jfood', path: '/proyectos/jfood/', lang: 'es', h1: 'JfooD' },

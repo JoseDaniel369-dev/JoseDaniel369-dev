@@ -1,170 +1,223 @@
-/* Apilado (móvil, o sin soporte de animaciones ligadas al scroll): un proyecto debajo de otro. */
-.hscroll {
-  margin-top: clamp(2rem, 5vw, 3rem);
-}
-
+/* ───────── Rejilla de la portada ─────────
+   Móvil: una columna, sin carrusel, para que ningún proyecto quede escondido de lado. Desde 760 px, dos columnas con el
+   más reciente a todo el ancho; si los demás son impares, el último también ocupa la fila. */
 .projects {
   display: grid;
-  gap: 1rem;
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-.hscroll__progress {
-  display: none;
+  gap: clamp(1.8rem, 3.5vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
+  margin-top: clamp(1.8rem, 4vw, 3rem);
 }
 
 .project {
   display: flex;
+  min-width: 0;
 }
 
+@media (min-width: 760px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project--lead,
+  .project:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+
+  /* La última en solitario va apaisada: con la portada a todo el ancho sería altísima. */
+  .project:last-child:nth-child(even) .project__card--card {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .project:last-child:nth-child(even) .project__card--card > * {
+    flex: 1 1 0;
+  }
+}
+
+.projects__all {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 599px) {
+  .projects__all {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ───────── Tarjeta ───────── */
 .project__card {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 1.6rem;
-  padding: clamp(1.2rem, 3vw, 2rem);
+  gap: 1.1rem;
+  min-width: 0;
 }
 
-@media (min-width: 900px) {
-  .project--featured .project__card {
-    flex-direction: row;
-    align-items: center;
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-
-  /* Zigzag: la imagen cambia de lado de un proyecto al siguiente. */
-  .project--featured.project--flip .project__card {
-    flex-direction: row-reverse;
-  }
-
-  .project--featured .project__text {
-    flex: 1;
-  }
-}
-
-/* En móvil la imagen manda: va primero. */
-.project__visual {
-  display: grid;
-  flex: none;
-  gap: 0.8rem;
-  width: 100%;
-}
-
-@media (min-width: 900px) {
-  .project__visual {
-    width: min(48%, 34rem);
-  }
-
-  .project__visual--phone {
-    width: min(34%, 18rem);
-  }
-}
-
-.project__visual--phone {
-  justify-items: center;
-  margin: 0 auto;
-}
-
-.project__visual--phone .phone {
-  width: min(100%, 16rem);
-}
-
-.project__caption {
-  color: var(--muted);
-  font-size: 0.82rem;
-  text-align: center;
-}
-
-/* Notas de Lighthouse bajo la captura. */
-.project__scores {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-}
-
-.project__scores li {
-  padding: 0.15rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.project__scores b {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 800;
+.project__stage {
+  position: relative;
+  overflow: clip;
+  border-radius: 1.75rem;
 }
 
 .project__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.9rem;
+  gap: 0.45rem;
   min-width: 0;
 }
 
-.project__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-/* Con `.chip` delante: tokens.css se carga después y, con la misma especificidad, pisaría estas variantes. */
-.chip.chip--solid {
-  background: var(--ink);
-  color: var(--cloud);
-}
-
-.chip.chip--outline {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-}
-
-.chip.chip--amber {
-  background: color-mix(in srgb, var(--avion) 22%, transparent);
-  color: var(--warn-text);
-}
-
-.project__text h3 {
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
+.project__name {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   font-weight: 800;
   font-stretch: 90%;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
-.project:not(.project--featured) .project__text h3 {
-  font-size: 1.9rem;
+.project__meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .project__summary {
   max-width: 36rem;
-  color: var(--muted);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
+  line-height: 1.5;
 }
 
+.project__caption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* El enlace del título cubre la tarjeta entera: se puede tocar en cualquier punto y el lector solo oye un enlace. */
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.project__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 1.75rem;
+}
+
+.project__link:focus-visible {
+  outline: none;
+}
+
+.project__link:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.project__link svg {
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  color: var(--accent-text);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project__card--card:hover .project__link svg {
+    transform: translateX(0.3rem);
+  }
+
+  .project__card:hover .cover__device {
+    translate: 0 -0.6rem;
+  }
+}
+
+.cover__device {
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ───────── El más reciente ─────────
+   El color del proyecto llena la tarjeta entera, texto incluido (--brand-ink lo calcula inkOn). */
+.project__card--lead {
+  --ink: var(--brand-ink);
+  --muted: var(--brand-ink);
+  --line: color-mix(in srgb, var(--brand-ink) 45%, transparent);
+  --focus: var(--brand-ink);
+  gap: 0;
+  overflow: clip;
+  border-radius: 2rem;
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.project__card--lead .project__stage {
+  border-radius: 0;
+}
+
+.project__card--lead .project__text {
+  gap: 0.8rem;
+  padding: 1.4rem 1.25rem 1.5rem;
+}
+
+.project__card--lead .project__name {
+  font-size: clamp(3.4rem, 8.6vw, 6rem);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.project__card--lead .project__summary {
+  font-size: clamp(1.12rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+}
+
+.project__flag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--r-pill);
+  background: var(--brand-ink);
+  color: var(--brand);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.project__card--lead .btn--primary {
+  background: var(--brand-ink);
+  color: var(--brand);
+}
+
+.project__card--lead .btn--outline {
+  border-color: var(--brand-ink);
+  background: transparent;
+}
+
+@media (min-width: 900px) {
+  .project__card--lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .project__card--lead .project__text {
+    gap: 1.1rem;
+    padding: 2.5rem clamp(2rem, 4vw, 3.5rem) 2.5rem 1rem;
+  }
+}
+
+/* ───────── Ficha completa (/proyectos/) ───────── */
 .project__facts {
   display: grid;
-  gap: 0.7rem;
-  max-width: 36rem;
-  margin: 0.2rem 0 0;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-
-/* El portfolio ocupa la fila entera: sus datos van en dos columnas y la ficha no se estira. */
-@media (min-width: 760px) {
-  .project:not(.project--featured) .project__facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: none;
-    gap: 2rem;
-  }
+  gap: 0.8rem;
+  max-width: 40rem;
+  margin: 0.6rem 0 0;
 }
 
 .project__facts dt {
@@ -185,6 +238,10 @@
   gap: 0.4rem;
 }
 
+.project__card--full .project__tech {
+  margin-top: 0.6rem;
+}
+
 .project__tech li {
   padding: 0.15rem 0.65rem;
   border: 1px solid var(--line);
@@ -197,166 +254,14 @@
 .project__cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.5rem;
+  gap: 0.7rem;
+  margin-top: 0.7rem;
 }
 
-
-/* ───────── Pista horizontal fijada (escritorio) ─────────
-   La sección es alta y su contenido se queda fijo (sticky) mientras la pista de proyectos se desplaza de lado: cada
-   píxel de scroll vertical mueve un píxel la pista, así que el recorrido es el que el usuario espera. La animación
-   ligada al scroll empieza cuando el contenedor se fija y termina cuando se suelta.
-   Solo se activa con ventana grande (cada panel necesita sitio), sin «reducir movimiento» y con soporte de
-   animaciones ligadas al scroll. En cualquier otro caso queda el apilado de arriba. */
-@keyframes hs-move {
-  to {
-    transform: translateX(calc(100cqw - var(--track-w)));
-  }
-}
-
-@keyframes hs-progress {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@media (min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* La sección fijada es tan alta que no se «salta»: pintarla siempre evita saltos al llegar. */
-    #proyectos {
-      content-visibility: visible;
-    }
-
-    .hscroll {
-      --pw: min(88vw, 70rem);
-      --gap: 2rem;
-      --pad: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
-      --track-w: calc(var(--n) * var(--pw) + (var(--n) - 1) * var(--gap) + 2 * var(--pad));
-      --pin-h: calc(100vh - var(--bar-h));
-      position: relative;
-      /* Alto de la sección = lo que mide el contenido fijado + lo que hay que recorrer de lado. */
-      height: calc(var(--pin-h) + var(--track-w) - 100vw);
-      view-timeline: --hs block;
-    }
-
-    .hscroll__pin {
-      position: sticky;
-      top: var(--bar-h);
-      display: flex;
-      align-items: center;
-      height: var(--pin-h);
-      overflow: clip;
-      container-type: inline-size;
-    }
-
-    .projects {
-      position: relative;
-      display: flex;
-      flex: none;
-      align-items: center;
-      gap: var(--gap);
-      width: var(--track-w);
-      max-width: none;
-      margin: 0;
-      padding: 0 var(--pad);
-      animation: hs-move linear both;
-      animation-timeline: --hs;
-      animation-range: cover calc(100vh - var(--bar-h)) cover calc(100% - 100vh);
-    }
-
-    .project {
-      flex: 0 0 var(--pw);
-    }
-
-    /* El móvil de la maqueta se ajusta al alto disponible para que el panel quepa en la ventana. */
-    .project__visual--phone .phone {
-      width: min(100%, 16rem, calc(var(--pin-h) * 0.4));
-    }
-
-    .hscroll__progress {
-      position: absolute;
-      right: var(--pad);
-      bottom: 1.2rem;
-      left: var(--pad);
-      display: block;
-      height: 3px;
-      border-radius: 3px;
-      background: var(--line);
-    }
-
-    .hscroll__progress i {
-      display: block;
-      height: 100%;
-      border-radius: inherit;
-      background: var(--accent-text);
-      transform-origin: left;
-      animation: hs-progress linear both;
-      animation-timeline: --hs;
-      animation-range: cover calc(100vh - var(--bar-h)) cover calc(100% - 100vh);
-    }
-  }
-}
-
-/* ───────── Carrusel deslizable (móvil, < 900 px) ─────────
-   Los proyectos pasan a tarjetas que se deslizan de lado con imán al borde (scroll-snap), con la siguiente asomando
-   para que se vea que hay más. La barra de debajo avanza con el dedo (--p lo escribe useSnapProgress). De 900 a 999 px
-   queda el apilado y desde 1000 px la pista fijada de arriba. */
-@media (max-width: 899px) {
-  .projects {
-    display: flex;
-    max-width: none;
-    margin: 0;
-    padding: 0 var(--gutter) 0.5rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding-inline: var(--gutter);
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    /* Línea de tiempo de la entrada de las tarjetas: se mide con el scroll de la página, no con el del carrusel. */
-    view-timeline: --pj block;
-  }
-
-  .projects::-webkit-scrollbar {
-    display: none;
-  }
-
-  .project {
-    flex: 0 0 min(86vw, 27rem);
-    scroll-snap-align: start;
-  }
-
-  .hscroll__progress {
-    display: block;
-    height: 3px;
-    margin: 0.9rem var(--gutter) 0;
-    border-radius: 3px;
-    background: var(--line);
-  }
-
-  .hscroll__progress i {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--accent-text);
-    transform: scaleX(calc(0.14 + var(--p, 0) * 0.86));
-    transform-origin: left;
-  }
-}
-
-@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .project {
-      --pop-r: -2.5deg;
-      transform-origin: 0% 100%;
-      animation: pop linear both;
-      animation-timeline: --pj;
-      animation-range: entry 0% entry 70%;
-    }
-
-    .project:nth-child(even) {
-      --pop-r: 2.5deg;
-      transform-origin: 100% 100%;
-      animation-range: entry 10% entry 80%;
-    }
+@media (max-width: 479px) {
+  .project__card--lead .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding-block: 1.1rem;
   }
 }

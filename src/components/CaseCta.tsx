@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
+import { nextCase } from '../data/projects'
 import type { BriefPreset } from '../lib/brief'
 import { caseTitleVT } from '../lib/viewTransition'
 import type { CasePage } from '../routes'
@@ -9,16 +10,17 @@ import './Case.css'
 interface Props {
   /** Qué rellenar en el formulario al pedir algo parecido. */
   preset: BriefPreset
-  /** El otro caso de estudio, para seguir leyendo. */
-  next: CasePage
+  /** Caso que se está leyendo: el siguiente sale del orden por fecha. */
+  current: CasePage
   /** Texto del botón principal, propio de cada caso («Quiero una web así»…). */
   cta: string
 }
 
 /** Cierre de cada caso: invita a pedir algo parecido y lleva al otro caso. */
-export function CaseCta({ preset, next, cta }: Props) {
-  const { t, href, sec } = useI18n()
+export function CaseCta({ preset, current, cta }: Props) {
+  const { t, href } = useI18n()
   const c = t.caseCta
+  const next = nextCase(current)
 
   return (
     <section className="section casecta" aria-labelledby="casecta-title">
@@ -30,7 +32,7 @@ export function CaseCta({ preset, next, cta }: Props) {
             <QuoteLink className="btn btn--primary btn--lg" preset={preset} data-magnetic>
               {cta}
             </QuoteLink>
-            <a className="btn btn--outline btn--lg" href={sec('proyectos')}>
+            <a className="btn btn--outline btn--lg" href={href('projects')}>
               {c.all}
             </a>
           </div>

@@ -11,7 +11,8 @@ const sizes: Record<Kind, { widths: [number, number]; w: number; h: number }> = 
 }
 
 interface Props {
-  project: 'se7en' | 'crosslist'
+  /** id del proyecto: carpeta de public/shots/. */
+  project: string
   /** Nombre de la captura: home, horarios, clase… */
   name: string
   kind: Kind

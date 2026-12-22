@@ -10,6 +10,13 @@ export const en: Dict = {
       ogDescription:
         'Independent developer. Direct contact, tailor-made solutions and a no-obligation initial assessment for your company or agency.',
     },
+    projects: {
+      title: 'Projects: published websites and apps | Jose Daniel García León',
+      description:
+        'Every website and app I have designed and built, for clients and my own, with its goal, my role, the technologies and links to check them.',
+      ogTitle: 'Projects by Jose Daniel García León',
+      ogDescription: 'Published websites and apps, for clients and my own, with links to check them.',
+    },
     se7en: {
       title: 'Case study: the Se7en Antequera website | Jose Daniel García León',
       description:
@@ -74,26 +81,9 @@ export const en: Dict = {
     ctaTalk: "Let's talk about your project",
     ctaProjects: 'See projects',
     response: 'Reply within 24 working hours · No-obligation initial assessment',
-    proofLabel: 'Published work',
-    proof: [
-      { label: 'Se7en Antequera: a client’s website, 96 out of 100 for mobile speed', page: 'se7en' as const },
-      { label: 'JfooD: my own open-source app', page: 'jfood' as const },
-    ],
     photoAlt: 'Photo of Jose Daniel',
-    screensLabel: 'Choose what the phone shows',
-    sceneWords: { web: 'websites', app: 'apps', flow: 'automation' },
-    scenes: { web: 'Web', app: 'App', flow: 'Automation' },
-    shotAlt: 'Real screenshot of the Se7en Antequera website on a phone',
-    captionReal: "Real screenshot of a client's website",
-    captionMock: 'Illustrative mockup of my app',
-    captionFlow: 'Illustrative mockup of an automation',
-    flow: {
-      title: 'Enquiries',
-      received: 'Enquiry received',
-      sorted: 'AI sorts it',
-      row: 'New row in the sheet',
-      mail: 'Email notification',
-    },
+    screensLabel: 'Choose the project the phone shows',
+    sceneWords: { web: 'websites', app: 'apps' },
   },
   marquee: { label: 'Technologies I work with' },
   why: {
@@ -248,7 +238,10 @@ export const en: Dict = {
   projects: {
     eyebrow: 'Projects',
     title: 'Real projects you can check',
-    lead: 'One job for a client and two products of my own, all published and with a case study. If something is a mockup, I say so.',
+    lead: 'The latest thing I shipped comes first. You can open and check all of it, and if something is a mockup, I say so.',
+    latest: 'Latest',
+    all: 'See all projects',
+    app: 'Open the app',
     techLabel: 'Project technologies',
     goalLabel: 'Goal',
     roleLabel: 'My role',
@@ -257,14 +250,13 @@ export const en: Dict = {
     site: 'Visit the site',
     download: 'Download APK',
     badges: { client: 'Client', own: 'Personal project', oss: 'Open source', preview: 'Preview version' },
-    shotAlt: 'Real screenshot of the Se7en Antequera website home page on a computer',
-    mockLabel: 'Illustrative mockup of the JfooD app on a phone',
-    crosslistShotAlt: 'Real screenshot of CrossList in target mode, with the current product on a departures board',
-    crosslistCaption: 'Real screenshot of the app’s sample list',
     items: {
       se7en: {
         name: 'Se7en Antequera',
         kind: 'Business website',
+        short: 'The website of a martial arts center: fast, and with the free first class one tap away.',
+        caption: 'Real screenshot of a client’s website',
+        shots: { home: 'Real screenshot of the Se7en Antequera website on a phone', desktop: 'Real screenshot of the Se7en Antequera website home page on a computer' },
         summary:
           'The website of a martial arts center in Antequera: fast, optimized for Google, and with its web marketing run by me.',
         goal: 'That a visitor on a phone sees which class is next and books the first one, for free, in one tap.',
@@ -273,6 +265,9 @@ export const en: Dict = {
       jfood: {
         name: 'JfooD',
         kind: 'Android app',
+        short: 'A free nutrition tracker that works offline and recognizes food with AI.',
+        caption: 'Illustrative mockup of the app, with sample data',
+        shots: { diary: 'Illustrative mockup of the JfooD app on a phone' },
         summary:
           'A free, offline-first nutrition tracker. No ads, no subscription and no account, with AI food recognition.',
         goal: 'A nutrition app that works offline and without accounts, and that uses AI as an optional help.',
@@ -281,6 +276,9 @@ export const en: Dict = {
       crosslist: {
         name: 'CrossList',
         kind: 'Web app (PWA)',
+        short: 'The shopping list that walks you through the supermarket product by product, even without coverage.',
+        caption: 'Real screenshot of the app, with a sample list',
+        shots: { objetivo: 'Real screenshot of CrossList in target mode, with the current product on a departures board', lista: 'Real screenshot of the full CrossList list, sorted by supermarket section' },
         summary:
           'A free, offline-first shopping list that walks you through the supermarket product by product. No ads, no subscription and no sign-up, with a real-time shared household.',
         goal: 'A list that does not make you reread all of it in every aisle: one target at a time, in the order you walk through your store.',
@@ -289,12 +287,23 @@ export const en: Dict = {
       portfolio: {
         name: 'This portfolio',
         kind: 'Website',
+        short: 'This very site, in two languages and with accessibility tests on every change.',
+        caption: '',
+        shots: {},
         summary:
           'This very site: prerendered in two languages, with accessibility tests and Lighthouse in continuous integration.',
         goal: 'That a company understands what I do and can contact me in a couple of taps.',
         role: 'Design and development.',
       },
     },
+  },
+  projectsPage: {
+    title: 'All projects',
+    lead: 'Websites, apps and client work, from newest to oldest.',
+    filterLabel: 'Filter projects',
+    filters: { all: 'All', web: 'Websites', app: 'Apps', client: 'For clients' },
+    one: 'project',
+    many: 'projects',
   },
   process: {
     eyebrow: 'Process',
@@ -681,20 +690,17 @@ export const en: Dict = {
     hint: 'Use the arrow keys to move and Enter to choose.',
     groups: { go: 'Go to', actions: 'Actions', projects: 'Projects' },
     goFaq: 'Frequently asked questions',
-    goSe7en: 'Case study: Se7en Antequera',
-    goJfood: 'Case study: JfooD',
-    goCrosslist: 'Case study: CrossList',
+    goProjects: 'All projects',
+    goCase: 'Case study',
     goLegal: 'Legal notice and privacy',
     quote: 'Get a quote',
     langTo: 'Switch to Spanish',
     airplaneOn: 'Turn on airplane mode',
     airplaneOff: 'Turn off airplane mode',
     call: 'Call by phone',
-    openSe7en: 'Open the Se7en Antequera website',
-    jfoodCode: 'View the JfooD code',
-    jfoodApk: 'Download the JfooD APK',
-    crosslistApp: 'Open the CrossList app',
-    crosslistCode: 'View the CrossList code',
+    openProject: 'Open',
+    codeOf: 'View the code of',
+    downloadOf: 'Download the APK of',
     needsNetwork: 'Needs a connection',
   },
   faq: {

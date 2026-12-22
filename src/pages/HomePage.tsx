@@ -20,6 +20,9 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <Suspense>
+        <Projects />
+      </Suspense>
       <Marquee />
       <Suspense>
         <WhyWeb />
@@ -29,9 +32,6 @@ export function HomePage() {
       </Suspense>
       <Suspense>
         <Clients />
-      </Suspense>
-      <Suspense>
-        <Projects />
       </Suspense>
       <Suspense>
         <Process />

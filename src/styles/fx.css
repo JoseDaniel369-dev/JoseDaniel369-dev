@@ -313,7 +313,7 @@
    Cada elemento entra con su propia línea de tiempo ligada al scroll: sube, se endereza desde un giro leve y gana
    escala. En una columna (móvil) entran de uno en uno; los impares giran a un lado y los pares al otro.
    Solo para bloques que NO estén en la primera pantalla (nunca en el hero ni en la cabecera de un caso: pueden ser
-   el LCP). Los carruseles de móvil usan su propia línea de tiempo con nombre (Projects.css, Principles.css): dentro
+   el LCP). El carrusel de móvil usa su propia línea de tiempo con nombre (Principles.css): dentro
    de un contenedor con scroll, `view()` mediría el scroll de ese contenedor y no el de la página. */
 @keyframes pop {
   from {

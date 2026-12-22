@@ -6,6 +6,8 @@
       "url": [
         "http://localhost/index.html",
         "http://localhost/en/index.html",
+        "http://localhost/proyectos/index.html",
+        "http://localhost/en/projects/index.html",
         "http://localhost/proyectos/se7en/index.html",
         "http://localhost/en/projects/se7en/index.html",
         "http://localhost/proyectos/jfood/index.html",

@@ -1,0 +1,75 @@
+/* Escenario de una portada: el color lo pone la tarjeta (--brand). Las pantallas asoman desde abajo y se recortan por
+   el borde. Todo se mide en cqw, así la misma portada sirve a cualquier ancho. */
+.cover {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: clip;
+  background: var(--brand);
+}
+
+.cover__device,
+.cover__browser {
+  position: absolute;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cover .phone {
+  --r-phone: clamp(1.4rem, 10cqw, 2.75rem);
+  width: 100%;
+}
+
+/* Mientras llega la captura, la pantalla es oscura (la de las maquetas es clara). */
+.cover:not(.cover--mock) .phone__screen {
+  background: #0a0505;
+}
+
+/* La hora es decoración y a este tamaño estorba. */
+.cover .phone__status {
+  display: none;
+}
+
+.cover--solo .cover__device {
+  top: 9%;
+  left: 29cqw;
+  width: 42cqw;
+}
+
+.cover--duo .cover__device {
+  top: 8%;
+  left: 7cqw;
+  z-index: 1;
+  width: 44cqw;
+  transform: rotate(-4deg);
+}
+
+.cover--duo .cover__device + .cover__device {
+  top: 22%;
+  left: 49cqw;
+  z-index: 0;
+  transform: rotate(5deg);
+}
+
+.cover--desktop .cover__browser {
+  top: 10%;
+  left: 6cqw;
+  width: 80cqw;
+}
+
+.cover--desktop .cover__device {
+  top: 30%;
+  left: 66cqw;
+  width: 29cqw;
+}
+
+/* La maqueta es HTML con medidas en rem: necesita su ancho natural, así que se recorta en vez de encogerse. */
+.cover--mock .cover__device {
+  top: 9%;
+  left: calc(50% - 7.75rem);
+  width: 15.5rem;
+}
+
+.cover--mock .phone {
+  --r-phone: 2.6rem;
+}

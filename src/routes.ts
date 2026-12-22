@@ -4,7 +4,7 @@
 export type Lang = 'es' | 'en'
 
 /** `notFound` es la página 404: no tiene URL propia (la sirve el hosting en cualquier ruta desconocida). */
-export type Page = 'home' | 'se7en' | 'jfood' | 'crosslist' | 'legal' | 'notFound'
+export type Page = 'home' | 'projects' | 'se7en' | 'jfood' | 'crosslist' | 'legal' | 'notFound'
 
 /** Ruta base del sitio con barra final (p. ej. '/' o '/JoseDaniel369-dev/'). */
 export const BASE = import.meta.env.BASE_URL
@@ -12,6 +12,7 @@ export const BASE = import.meta.env.BASE_URL
 /** Rutas relativas a BASE de las páginas indexables, por idioma. */
 export const paths = {
   home: { es: '', en: 'en/' },
+  projects: { es: 'proyectos/', en: 'en/projects/' },
   se7en: { es: 'proyectos/se7en/', en: 'en/projects/se7en/' },
   jfood: { es: 'proyectos/jfood/', en: 'en/projects/jfood/' },
   crosslist: { es: 'proyectos/crosslist/', en: 'en/projects/crosslist/' },
