@@ -8,31 +8,41 @@ I enjoy turning ideas and real-world problems into functional, scalable and well
 
 I work with modern technologies across frontend, backend and mobile development, with a strong focus on TypeScript and the JavaScript ecosystem.
 
-🌐 **[Portfolio](https://josedaniel369-dev.github.io/JoseDaniel369-dev/)** · 📍 Málaga, Spain
+🌐 **[Portfolio](https://josedaniel369-dev.github.io/JoseDaniel369-dev/en/)** · 💼 **[LinkedIn](https://www.linkedin.com/in/josedanielgarcialeon)** · 📍 Málaga, Spain
 
 ---
 
 ## 🚀 Featured Projects
 
+### [CrossList](https://github.com/JoseDaniel369-dev/crosslist)
+
+A free, offline-first shopping list PWA that guides you through the supermarket product by product.
+
+It pins the next product on screen, learns the route of each store and shares the list with your household in real time, even without coverage. Backed by more than 500 automated tests.
+
+**Tech:** React · TypeScript · Vite · Firebase · Tailwind CSS · Playwright
+
+[Try the app](https://croist-930bd.web.app) · [Case study](https://josedaniel369-dev.github.io/JoseDaniel369-dev/en/projects/crosslist/)
+
+### [Se7en Antequera](https://se7enresilienceteam.com/)
+
+Client work: the website of a martial arts center in Antequera, from design and development to SEO and launch.
+
+**Tech:** Astro · TypeScript · Tailwind CSS · GSAP · Playwright · Cloudflare
+
+[Visit the website](https://se7enresilienceteam.com/) · [Case study](https://josedaniel369-dev.github.io/JoseDaniel369-dev/en/projects/se7en/)
+
 ### [JfooD](https://github.com/JoseDaniel369-dev/JfooD)
 
-A personal, offline-first nutrition tracking application for Android.
+A free, offline-first nutrition tracker for Android, with no ads and no account.
 
 Built to provide a complete nutrition tracking experience with local data storage, nutritional calculations and AI-powered food recognition.
 
 **Tech:** React Native · Expo · TypeScript · Fastify · SQLite
 
-### [CrossList](https://github.com/JoseDaniel369-dev/crosslist)
+[Download the APK](https://github.com/JoseDaniel369-dev/JfooD/releases/latest) · [Case study](https://josedaniel369-dev.github.io/JoseDaniel369-dev/en/projects/jfood/)
 
-A free, offline-first shopping list PWA that guides you through the supermarket product by product.
-
-It pins the next product on screen, learns the route of each store and shares the list with your household in real time, even without coverage. Try it at [croist-930bd.web.app](https://croist-930bd.web.app).
-
-**Tech:** React · TypeScript · Vite · Firebase · Tailwind CSS · Playwright
-
-### Web Development
-
-I also build modern, responsive websites focused on performance, usability and business needs, using technologies such as Astro and TypeScript.
+➡️ **[See all projects](https://josedaniel369-dev.github.io/JoseDaniel369-dev/en/projects/)**
 
 ---
 
@@ -85,3 +95,4 @@ Open to freelance projects, collaborations and opportunities to build useful dig
 ## 📫 Contact
 
 - **Email:** [josedanielgarcialeon4@gmail.com](mailto:josedanielgarcialeon4@gmail.com)
+- **LinkedIn:** [josedanielgarcialeon](https://www.linkedin.com/in/josedanielgarcialeon)
