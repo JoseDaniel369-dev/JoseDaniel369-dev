@@ -265,7 +265,7 @@ h4 {
 #por-que-una-web { contain-intrinsic-block-size: auto 2600px; }
 #servicios { contain-intrinsic-block-size: auto 3695px; }
 #clientes { contain-intrinsic-block-size: auto 732px; }
-#proyectos { contain-intrinsic-block-size: auto 2097px; }
+#proyectos { contain-intrinsic-block-size: auto 2067px; }
 #proceso { contain-intrinsic-block-size: auto 1309px; }
 #sobre-mi { contain-intrinsic-block-size: auto 905px; }
 #stack { contain-intrinsic-block-size: auto 1067px; }
@@ -276,7 +276,7 @@ h4 {
   #por-que-una-web { contain-intrinsic-block-size: auto 2067px; }
   #servicios { contain-intrinsic-block-size: auto 2982px; }
   #clientes { contain-intrinsic-block-size: auto 740px; }
-  #proyectos { contain-intrinsic-block-size: auto 1797px; }
+  #proyectos { contain-intrinsic-block-size: auto 1720px; }
   #proceso { contain-intrinsic-block-size: auto 1056px; }
   #sobre-mi { contain-intrinsic-block-size: auto 838px; }
   #stack { contain-intrinsic-block-size: auto 1026px; }
@@ -286,7 +286,7 @@ h4 {
 
 /* Desde 900 px el proyecto principal va en dos columnas. */
 @media (min-width: 900px) {
-  #proyectos { contain-intrinsic-block-size: auto 1501px; }
+  #proyectos { contain-intrinsic-block-size: auto 1415px; }
   #sobre-mi { contain-intrinsic-block-size: auto 859px; }
 }
 
@@ -294,7 +294,7 @@ h4 {
   #por-que-una-web { contain-intrinsic-block-size: auto 2332px; }
   #servicios { contain-intrinsic-block-size: auto 1789px; }
   #clientes { contain-intrinsic-block-size: auto 759px; }
-  #proyectos { contain-intrinsic-block-size: auto 1791px; }
+  #proyectos { contain-intrinsic-block-size: auto 1681px; }
   #proceso { contain-intrinsic-block-size: auto 736px; }
   #sobre-mi { contain-intrinsic-block-size: auto 798px; }
   #stack { contain-intrinsic-block-size: auto 886px; }

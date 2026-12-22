@@ -237,8 +237,8 @@ export const en: Dict = {
   },
   projects: {
     eyebrow: 'Projects',
-    title: 'Real projects you can check',
-    lead: 'The latest thing I shipped comes first. You can open and check all of it, and if something is a mockup, I say so.',
+    title: 'Better seen than told',
+    lead: 'Open any of these projects and try it on your phone.',
     latest: 'Latest',
     all: 'See all projects',
     app: 'Open the app',

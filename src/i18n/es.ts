@@ -237,8 +237,8 @@ export const es = {
   },
   projects: {
     eyebrow: 'Proyectos',
-    title: 'Proyectos reales que puedes comprobar',
-    lead: 'Lo último que he publicado, primero. Todo se puede abrir y comprobar, y si algo es una maqueta, lo indico.',
+    title: 'Mejor que contártelo, que lo veas',
+    lead: 'Abre cualquiera de estos proyectos y pruébalo desde tu móvil.',
     latest: 'Lo último',
     all: 'Ver todos los proyectos',
     app: 'Abrir la app',
