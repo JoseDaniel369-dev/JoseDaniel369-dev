@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 interface NetworkValue {
   /** Modo avión simulado: la web entera se comporta como si no hubiera red. */
@@ -32,8 +32,15 @@ export function NetworkProvider({ children }: { children: ReactNode }) {
   return <NetworkContext.Provider value={value}>{children}</NetworkContext.Provider>
 }
 
+const noSubscription = () => () => {}
+
+/**
+ * Las secciones de la portada se hidratan por separado y ?offline=1 puede activarse antes de que terminen. Mientras un
+ * componente se hidrata ve «en línea», igual que el HTML prerenderizado: si no, React descarta la sección y la rehace.
+ */
 export function useNetwork(): NetworkValue {
   const ctx = useContext(NetworkContext)
   if (!ctx) throw new Error('useNetwork debe usarse dentro de NetworkProvider')
-  return ctx
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false)
+  return hydrated ? ctx : { ...ctx, offline: false }
 }

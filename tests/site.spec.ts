@@ -60,6 +60,15 @@ test.describe('Carga limpia', () => {
     })
   }
 
+  test('abrir la portada en modo avión no rompe la hidratación', async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto('/?offline=1')
+    await ready(page)
+    await expect(page.locator('#contacto')).toContainText('se guarda en cola')
+    expect(errors).toEqual([])
+  })
+
   test('los botones del hero se ven sin hacer scroll en un portátil de 1366×650', async ({ page }, info) => {
     test.skip(!isDesktop(info.project.name))
     await page.setViewportSize({ width: 1366, height: 650 })
